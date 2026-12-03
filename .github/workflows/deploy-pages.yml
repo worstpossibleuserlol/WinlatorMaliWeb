@@ -37,6 +37,7 @@ jobs:
               Path("assets/favicon.svg"),
               Path("assets/winlator-logo.svg"),
               Path("data/devices.json"),
+              Path("data/runtimes.json"),
           ]
           missing = [str(path) for path in required if not path.is_file()]
           if missing:
@@ -69,6 +70,21 @@ jobs:
           if any(not isinstance(url, str) or not url.startswith(("https://", "http://")) for d in devices for url in d.get("sourceUrls", [])):
               raise SystemExit("Every source URL must be an HTTP(S) URL.")
 
+          runtime_catalog = json.loads(Path("data/runtimes.json").read_text(encoding="utf-8"))
+          groups = runtime_catalog.get("groups")
+          if runtime_catalog.get("schema_version") != 1 or not isinstance(groups, list) or len(groups) != 4:
+              raise SystemExit("Runtime catalog must use schema version 1 and contain four categories.")
+          runtime_items = [item for group in groups for item in group.get("items", [])]
+          runtime_ids = [item.get("id") for item in runtime_items]
+          if len(runtime_items) != 14 or any(not isinstance(item, str) or not item for item in runtime_ids) or len(set(runtime_ids)) != len(runtime_ids):
+              raise SystemExit("Runtime catalog must contain 14 entries with unique IDs.")
+          if any(not item.get("name") or not item.get("role") or not item.get("status_label") or not item.get("source_urls") for item in runtime_items):
+              raise SystemExit("Each runtime entry must include a name, role, status label and source URL.")
+          if any(not isinstance(url, str) or not url.startswith("https://") for item in runtime_items for url in item.get("source_urls", [])):
+              raise SystemExit("Runtime catalog sources must use HTTPS.")
+          if not any(item.get("id") == "android-system" and item.get("recommended_default") is True for item in runtime_items):
+              raise SystemExit("Runtime catalog must preserve Android System as the recommended graphics default.")
+
           print("Website validation passed: 100 numbered entries (1 project target, 20 community reports, 79 device reports).")
           PY
 
@@ -78,7 +94,7 @@ jobs:
           mkdir -p _site/assets _site/data
           cp index.html _site/index.html
           cp assets/styles.css assets/app.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
-          cp data/devices.json _site/data/devices.json
+          cp data/devices.json data/runtimes.json _site/data/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
