@@ -146,6 +146,11 @@ $("#hash-button").addEventListener("click", async () => {
     setHashResult("Choose a file before calculating its hash.", "error");
     return;
   }
+  const maxBytes = 512 * 1024 * 1024;
+  if (file.size > maxBytes) {
+    setHashResult("This browser checker is limited to files up to 512 MiB to avoid excessive memory use. Use a trusted local SHA-256 tool for larger files.", "error");
+    return;
+  }
   if (expected && !/^[a-f0-9]{64}$/.test(expected)) {
     setHashResult("The expected SHA-256 must contain exactly 64 hexadecimal characters.", "error");
     return;
