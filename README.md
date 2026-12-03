@@ -4,7 +4,7 @@ WinlatorMaliWeb is the project website for **Winlator Mali**. It collects device
 
 ## Device list
 
-The website uses one numbered list of 21 entries. The Infinix NOTE Edge is first because it is the project's device target. The next 21 entries come from device/GPU combinations listed as working in the FristOneRR PanVK 3.7.0 community compatibility table.
+The website uses one numbered list of 21 entries. The Infinix NOTE Edge is first because it is the project's device target. The next 20 entries come from device/GPU combinations listed as working in the FristOneRR PanVK 3.7.0 community compatibility table.
 
 | No. | Device | SoC | Mali GPU | Note |
 |---:|---|---|---|---|
