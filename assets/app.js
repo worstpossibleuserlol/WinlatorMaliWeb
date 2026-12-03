@@ -1,7 +1,10 @@
 const state = {
   devices: [],
   gpu: "all",
+  manufacturer: "all",
+  sort: "number",
   query: "",
+  activeDevice: null,
   file: null
 };
 
@@ -10,6 +13,8 @@ const grid = $("#device-grid");
 const dialog = $("#device-dialog");
 const searchInput = $("#device-search");
 const gpuFilter = $("#gpu-filter");
+const manufacturerFilter = $("#manufacturer-filter");
+const sortOrder = $("#sort-order");
 const menuToggle = $("#menu-toggle");
 const siteNav = $("#site-nav");
 
@@ -35,7 +40,8 @@ function matches(device) {
   const query = state.query.trim().toLowerCase();
   const family = gpuFamily(device.gpu);
   const gpuMatches = state.gpu === "all" || family === state.gpu;
-  return gpuMatches && (!query || searchableText(device).includes(query));
+  const manufacturerMatches = state.manufacturer === "all" || device.manufacturer === state.manufacturer;
+  return gpuMatches && manufacturerMatches && (!query || searchableText(device).includes(query));
 }
 
 function addText(parent, tag, className, content) {
@@ -44,6 +50,22 @@ function addText(parent, tag, className, content) {
   node.textContent = content == null ? "" : String(content);
   parent.append(node);
   return node;
+}
+
+function populateManufacturerFilter() {
+  const manufacturers = [...new Set(state.devices.map((device) => device.manufacturer).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+  manufacturerFilter.replaceChildren();
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "All manufacturers";
+  manufacturerFilter.append(all);
+  for (const manufacturer of manufacturers) {
+    const option = document.createElement("option");
+    option.value = manufacturer;
+    option.textContent = manufacturer;
+    manufacturerFilter.append(option);
+  }
 }
 
 function populateGpuFilter() {
@@ -95,8 +117,8 @@ function createDeviceRow(device) {
     ? "Project target"
     : device.recordType === "upstream"
       ? "PanVK report"
-      : "Device reference";
-  const chip = addText(source, "span", "source-chip source-" + device.recordType, sourceLabel);
+      : "Device report";
+  const chip = addText(source, "span", "source-chip source-" + (device.recordType === "report" ? "reference" : device.recordType), sourceLabel);
   chip.title = device.sourceLabel || "";
   row.append(source);
 
@@ -110,6 +132,14 @@ function createDeviceRow(device) {
 
 function render() {
   const visible = state.devices.filter(matches);
+  const comparators = {
+    number: (a, b) => a.number - b.number,
+    name: (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+    manufacturer: (a, b) => a.manufacturer.localeCompare(b.manufacturer, undefined, { sensitivity: "base" }) || a.name.localeCompare(b.name),
+    soc: (a, b) => a.soc.localeCompare(b.soc, undefined, { numeric: true, sensitivity: "base" }) || a.name.localeCompare(b.name),
+    gpu: (a, b) => a.gpu.localeCompare(b.gpu, undefined, { numeric: true, sensitivity: "base" }) || a.name.localeCompare(b.name)
+  };
+  visible.sort(comparators[state.sort] || comparators.number);
   const fragment = document.createDocumentFragment();
 
   for (const device of visible) {
@@ -127,6 +157,8 @@ function render() {
 }
 
 function showDetails(device) {
+  state.activeDevice = device;
+  $("#report-copy-status").textContent = "";
   $("#dialog-status").textContent = device.sourceLabel || "Device notes";
   $("#dialog-title").textContent = device.name;
   $("#dialog-soc").textContent = device.soc || "Not specified";
@@ -143,7 +175,7 @@ function showDetails(device) {
     link.href = source;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Open source reference ↗";
+    link.textContent = "Open source report ↗";
     sources.append(link);
   }
 
@@ -153,18 +185,24 @@ function showDetails(device) {
 function updateFilters() {
   state.query = searchInput.value;
   state.gpu = gpuFilter.value;
+  state.manufacturer = manufacturerFilter.value;
+  state.sort = sortOrder.value;
   render();
 }
 
 function clearFilters() {
   searchInput.value = "";
   gpuFilter.value = "all";
+  manufacturerFilter.value = "all";
+  sortOrder.value = "number";
   updateFilters();
   searchInput.focus();
 }
 
 searchInput.addEventListener("input", updateFilters);
 gpuFilter.addEventListener("change", updateFilters);
+manufacturerFilter.addEventListener("change", updateFilters);
+sortOrder.addEventListener("change", updateFilters);
 $("#clear-filters").addEventListener("click", clearFilters);
 $("#empty-clear").addEventListener("click", clearFilters);
 
@@ -230,7 +268,7 @@ async function loadDevices() {
 
     if (data.devices[0].id !== "infinix-note-edge-x6887" || data.devices[0].recordType !== "project" ||
         data.devices.slice(1, 21).some((device) => device.recordType !== "upstream") ||
-        data.devices.slice(21).some((device) => device.recordType !== "reference")) {
+        data.devices.slice(21).some((device) => device.recordType !== "report")) {
       throw new Error("The device list source groups or ordering did not pass validation.");
     }
 
@@ -245,6 +283,7 @@ async function loadDevices() {
     state.devices = data.devices;
     $("#hero-total").textContent = String(data.devices.length);
     populateGpuFilter();
+    populateManufacturerFilter();
     render();
   } catch (error) {
     grid.setAttribute("aria-busy", "false");
@@ -256,6 +295,77 @@ async function loadDevices() {
 }
 
 loadDevices();
+
+
+function filteredDevices() {
+  const visible = state.devices.filter(matches);
+  const compare = {
+    number: (a, b) => a.number - b.number,
+    name: (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+    manufacturer: (a, b) => a.manufacturer.localeCompare(b.manufacturer, undefined, { sensitivity: "base" }) || a.name.localeCompare(b.name),
+    soc: (a, b) => a.soc.localeCompare(b.soc, undefined, { numeric: true, sensitivity: "base" }),
+    gpu: (a, b) => a.gpu.localeCompare(b.gpu, undefined, { numeric: true, sensitivity: "base" })
+  };
+  return visible.sort(compare[state.sort] || compare.number);
+}
+
+function csvCell(value) {
+  const text = Array.isArray(value) ? value.join(" | ") : String(value ?? "");
+  return '"' + text.replace(/"/g, '""') + '"';
+}
+
+$("#export-csv").addEventListener("click", () => {
+  const rows = [
+    ["Number", "Device", "Manufacturer", "SoC", "Mali GPU", "Report type", "Source", "Default graphics", "Driver status", "Notes", "Source URLs"],
+    ...filteredDevices().map((d) => [
+      d.number, d.name, d.manufacturer, d.soc, d.gpu, d.recordType,
+      d.sourceLabel, d.defaultGraphicsDriver, d.panvkStatus, d.note, d.sourceUrls
+    ])
+  ];
+  const csv = rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "winlator-mali-device-reports.csv";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+});
+
+function buildDeviceReport(device) {
+  return [
+    "# " + device.name,
+    "",
+    "- Directory number: " + device.number,
+    "- Manufacturer: " + device.manufacturer,
+    "- SoC: " + device.soc,
+    "- Mali GPU: " + device.gpu,
+    "- Classification: " + (device.recordType === "project" ? "Project target" : device.recordType === "upstream" ? "Upstream PanVK community report" : "Device report"),
+    "- Source: " + (device.sourceLabel || "Not specified"),
+    "- Default graphics: " + (device.defaultGraphicsDriver || "Android System"),
+    "- Driver status: " + (device.panvkStatus || "Not specified"),
+    "",
+    "## Notes",
+    device.note || "No additional notes.",
+    "",
+    "## Sources",
+    ...(device.sourceUrls || []).map((url) => "- " + url)
+  ].join("\n");
+}
+
+$("#copy-device-report").addEventListener("click", async () => {
+  if (!state.activeDevice) return;
+  const text = buildDeviceReport(state.activeDevice);
+  const status = $("#report-copy-status");
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard access is unavailable.");
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Report copied.";
+  } catch {
+    status.textContent = "Clipboard unavailable. Open a source link to view the report.";
+  }
+});
 
 function setHashResult(message, kind = "") {
   const result = $("#hash-result");
