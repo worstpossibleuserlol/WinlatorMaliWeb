@@ -19,10 +19,10 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="Winlator Mali home">
-        <img class="brand-logo" src="./assets/winlator-logo.svg" alt="Winlator logo mark" width="60" height="54">
+      <button class="brand brand-trigger" id="lab-entry" type="button" aria-label="Open Winlator Lab" aria-controls="winlator-lab" aria-expanded="false">
+        <img class="brand-logo" src="./assets/winlator-logo.svg" alt="" width="60" height="54">
         <span class="brand-label">Winlator Mali</span>
-      </a>
+      </button>
 
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1138,6 +1138,162 @@
       <button class="button button-secondary" id="compare-done" type="button">Done</button>
     </div>
   </dialog>
+
+
+  <section class="winlator-lab-screen" id="winlator-lab" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Winlator Lab">
+    <div class="lab-background-grid" aria-hidden="true"></div>
+    <header class="lab-topbar">
+      <button class="brand lab-brand-button" id="lab-exit" type="button" aria-label="Return to Winlator Mali home">
+        <img class="brand-logo" src="./assets/winlator-logo.svg" alt="" width="60" height="54">
+        <span class="brand-label">Winlator Mali</span>
+      </button>
+      <div class="lab-topbar-status">
+        <span class="lab-status-dot"></span>
+        <span>PRIVATE CORNER</span>
+        <span class="lab-topbar-divider">/</span>
+        <span>OFFLINE EXPERIENCE</span>
+      </div>
+    </header>
+
+    <div class="lab-content">
+      <section class="lab-hero">
+        <p class="lab-eyebrow"><span>W</span> WINLATOR MALI · HIDDEN EXPERIENCE</p>
+        <h1>WINLATOR <span>LAB</span></h1>
+        <p>A secret corner for Winlator enthusiasts.</p>
+        <div class="lab-hero-meta">
+          <span><i></i> SYSTEM ONLINE</span>
+          <span>RUNTIME KNOWLEDGE BASE</span>
+          <span>EST. FOR THE CURIOUS</span>
+        </div>
+      </section>
+
+      <section class="lab-section" aria-labelledby="lab-facts-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">01 / KNOW YOUR RUNTIMES</p>
+            <h2 id="lab-facts-title">Three names. Three different jobs.</h2>
+            <p>Understanding the layers makes it easier to diagnose what is actually happening.</p>
+          </div>
+        </div>
+        <div class="lab-facts-grid">
+          <article class="lab-fact-card">
+            <div class="lab-fact-mark">W</div>
+            <span class="lab-fact-kind">WINDOWS COMPATIBILITY</span>
+            <h3>Wine</h3>
+            <p>Wine implements Windows APIs on top of another operating system. It is a compatibility layer, not a full copy of Windows running in a virtual machine.</p>
+            <div class="lab-fact-footer"><span>CORE IDEA</span><strong>Windows API compatibility</strong></div>
+            <a href="https://www.winehq.org/about" target="_blank" rel="noopener noreferrer">Wine project facts ↗</a>
+          </article>
+          <article class="lab-fact-card">
+            <div class="lab-fact-mark">64</div>
+            <span class="lab-fact-kind">CPU TRANSLATION</span>
+            <h3>Box64</h3>
+            <p>Box64 runs x86-64 Linux programs on supported non-x86-64 Linux hosts, such as 64-bit ARM. Its dynamic recompiler can translate code blocks for the host CPU.</p>
+            <div class="lab-fact-footer"><span>CORE IDEA</span><strong>x86-64 Linux on ARM64</strong></div>
+            <a href="https://github.com/ptitSeb/box64" target="_blank" rel="noopener noreferrer">Box64 source ↗</a>
+          </article>
+          <article class="lab-fact-card">
+            <div class="lab-fact-mark">P</div>
+            <span class="lab-fact-kind">STEAM PLAY TOOL</span>
+            <h3>Proton</h3>
+            <p>Proton is Valve's Steam Play compatibility tool, based on Wine and additional components. The Proton packages listed elsewhere on this site are community Winlator packages, not official Valve Android builds.</p>
+            <div class="lab-fact-footer"><span>CORE IDEA</span><strong>Wine-based Steam compatibility</strong></div>
+            <a href="https://github.com/ValveSoftware/Proton" target="_blank" rel="noopener noreferrer">Valve Proton source ↗</a>
+          </article>
+        </div>
+        <p class="lab-footnote">They are not interchangeable: Wine handles Windows API compatibility, Box64 handles x86-64 Linux instruction translation, and Proton packages Wine with additional Steam Play components.</p>
+      </section>
+
+      <section class="lab-section" aria-labelledby="lab-tips-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">02 / DISCOVER SOMETHING</p>
+            <h2 id="lab-tips-title">Hidden tips</h2>
+            <p>Small reminders that can save a lot of troubleshooting time. Open any card to reveal the tip.</p>
+          </div>
+          <span class="lab-section-index">04 NOTES</span>
+        </div>
+        <div class="lab-tips-grid">
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 01</span><strong>Keep a known-good baseline</strong><span class="lab-tip-plus">+</span></summary>
+            <p>Start with Android System graphics, record the working runtime versions, then change one variable at a time. That makes regressions easier to identify and undo.</p>
+          </details>
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 02</span><strong>Know which layer failed</strong><span class="lab-tip-plus">+</span></summary>
+            <p>A Windows app can fail before graphics are involved. Check whether the container starts, whether the Wine process stays open, and only then investigate the rendering path.</p>
+          </details>
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 03</span><strong>Match the graphics API</strong><span class="lab-tip-plus">+</span></summary>
+            <p>DXVK is commonly used for Direct3D 9–11, VKD3D for Direct3D 12, and D7VK for Direct3D 7. Confirm the application's actual API and the exact build's requirements before choosing a wrapper.</p>
+          </details>
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 04</span><strong>Record the exact build</strong><span class="lab-tip-plus">+</span></summary>
+            <p>Write down the Winlator build, Wine or Proton version, CPU translator, graphics wrapper, driver path and device firmware. “Latest” is not a reproducible version number.</p>
+          </details>
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 05</span><strong>Download is not proof</strong><span class="lab-tip-plus">+</span></summary>
+            <p>A package that downloads or imports successfully has not automatically passed a real device test. Check its source, architecture, checksum when available, and compatibility notes.</p>
+          </details>
+          <details class="lab-tip">
+            <summary><span class="lab-tip-number">TIP 06</span><strong>Keep your prefix safe</strong><span class="lab-tip-plus">+</span></summary>
+            <p>Before major runtime changes, keep a backup or a clean test container. Do not erase the only copy of a setup that contains data you still need.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="lab-section lab-message-section" aria-labelledby="lab-messages-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">03 / A NOTE FROM THE HIDDEN SIDE</p>
+            <h2 id="lab-messages-title">Secret messages</h2>
+            <p>Some encouragement from the people who make this corner worth finding.</p>
+          </div>
+        </div>
+        <article class="lab-message-card" aria-live="polite">
+          <span class="lab-message-quote" aria-hidden="true">“</span>
+          <p id="lab-message-text">You found this? You're awesome. Also you're cool, User.</p>
+          <div class="lab-message-footer">
+            <span id="lab-message-author">A NOTE FROM THE COMMUNITY</span>
+            <button id="lab-next-message" type="button" class="lab-subtle-button">Another message <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </section>
+
+      <section class="lab-section" aria-labelledby="lab-challenge-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">04 / PROVE YOUR RUNTIME KNOWLEDGE</p>
+            <h2 id="lab-challenge-title">The mini challenge</h2>
+            <p>Three quick questions. No timer, no pressure—just runtime knowledge.</p>
+          </div>
+          <span class="lab-section-index">03 QUESTIONS</span>
+        </div>
+        <article class="lab-challenge-card" id="lab-challenge">
+          <div class="lab-challenge-top">
+            <span id="lab-question-count">QUESTION 01 / 03</span>
+            <div class="lab-challenge-progress" aria-hidden="true"><span id="lab-challenge-progress"></span></div>
+          </div>
+          <h3 id="lab-question">Which component provides Windows API compatibility?</h3>
+          <div class="lab-answer-grid" id="lab-answer-grid">
+            <button type="button" class="lab-answer" data-answer="0">Wine</button>
+            <button type="button" class="lab-answer" data-answer="1">Box64</button>
+            <button type="button" class="lab-answer" data-answer="2">PanVK</button>
+          </div>
+          <p id="lab-answer-feedback" class="lab-answer-feedback" role="status" aria-live="polite">Choose an answer to continue.</p>
+          <div class="lab-challenge-bottom">
+            <span id="lab-score">SCORE 0 / 3</span>
+            <button id="lab-next-question" type="button" class="lab-next-button" disabled>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="lab-footer">
+        <p>YOU FOUND THE HIDDEN SIDE OF WINLATOR MALI.</p>
+        <button class="lab-return-button" id="lab-return-home" type="button">Return to Winlator Mali <span aria-hidden="true">↗</span></button>
+        <span class="lab-footer-note">Tap the Winlator logo above to return home at any time.</span>
+      </footer>
+    </div>
+  </section>
 
   <button class="back-to-top-fab" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
