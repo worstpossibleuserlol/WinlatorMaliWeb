@@ -30,6 +30,10 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#devices">Devices</a>
         <a href="#graphics">Graphics</a>
+        <a href="#guide">Guide</a>
+        <a href="#troubleshooting">Help</a>
+        <a href="#glossary">Glossary</a>
+        <a href="#report-builder">Report</a>
         <a href="#verify">File check</a>
         <a href="#about">About</a>
         <a class="nav-github" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -232,6 +236,367 @@
         <div class="note-panel">
           <strong>Keep in mind</strong>
           <p>A GPU-family match does not prove that a specific phone or game works. Firmware, kernel interfaces, Vulkan support, wrapper, DXVK version and application requirements all matter.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="page-wrap section-block" id="guide">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GETTING STARTED</p>
+          <h2>A calmer way to start.</h2>
+          <p class="section-lead">You do not need to change every graphics option at once. Start with the normal Android path, check one thing at a time, and keep notes so you can undo a change.</p>
+        </div>
+      </div>
+
+      <div class="guide-steps">
+        <article class="guide-step">
+          <span class="guide-step-number">01</span>
+          <div>
+            <h3>Identify the exact device</h3>
+            <p>Check the full phone or tablet model, SoC, Mali GPU, Android version and system build. Similar product names can use different processors, so do not rely on the family name alone.</p>
+            <a href="#devices">Find your device in the directory ↗</a>
+          </div>
+        </article>
+        <article class="guide-step">
+          <span class="guide-step-number">02</span>
+          <div>
+            <h3>Keep Android System graphics as your baseline</h3>
+            <p>Start with the graphics driver supplied by the device. It gives you a known starting point. Treat third-party drivers and alternate render paths as separate experiments, not automatic upgrades.</p>
+            <a href="#graphics">Read the graphics notes ↗</a>
+          </div>
+        </article>
+        <article class="guide-step">
+          <span class="guide-step-number">03</span>
+          <div>
+            <h3>Make one clean test container</h3>
+            <p>Record the container settings and runtime versions before testing. Change one variable at a time; otherwise, it becomes difficult to tell which change helped or caused a new problem.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <span class="guide-step-number">04</span>
+          <div>
+            <h3>Test a real application from start to finish</h3>
+            <p>Check more than the first launch. Note whether the app opens, renders correctly, responds to input, plays audio, changes display mode, saves work and starts again after closing.</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <span class="guide-step-number">05</span>
+          <div>
+            <h3>Keep the result reproducible</h3>
+            <p>Write down the exact versions, what you expected, what actually happened and any useful logs. A result on one phone does not automatically apply to every Mali device.</p>
+            <a href="#report-builder">Build a test report ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="guide-callout">
+        <strong>One change at a time.</strong>
+        <p>Before testing a different driver or renderer, keep a record of the original setting and make sure you know how to return to it. Never treat a driver that merely installs as a driver that has passed a device test.</p>
+      </div>
+    </section>
+
+    <section class="soft-section" id="troubleshooting">
+      <div class="page-wrap section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TROUBLESHOOTING</p>
+            <h2>What should I check first?</h2>
+            <p class="section-lead">Start with the symptom and collect the details that help narrow it down. These are diagnostic pointers, not universal fixes.</p>
+          </div>
+        </div>
+
+        <div class="troubleshooting-list">
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">APP STARTUP</span>
+              <h3>The Windows app does not open</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Check the basics</strong>
+              <p>Record whether the container starts, whether other apps open, the app's 32-bit or 64-bit requirement, and the Wine / Box64 / Box86 versions shown by the build. Save the first relevant error from the log.</p>
+            </div>
+          </article>
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">DISPLAY</span>
+              <h3>The window is black or never appears</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Separate startup from rendering</strong>
+              <p>Note whether the process remains open, whether audio or input still works, the selected host renderer, display mode and resolution. Compare with the normal System graphics path before drawing conclusions about a driver.</p>
+            </div>
+          </article>
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">GRAPHICS</span>
+              <h3>Textures look wrong or objects disappear</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Capture the exact graphics stack</strong>
+              <p>Record the GPU, driver, graphics wrapper, Direct3D translation layer and version, plus the affected scene. A screenshot and a repeatable reproduction are more useful than “graphics broken”.</p>
+            </div>
+          </article>
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">PERFORMANCE</span>
+              <h3>It stutters or slows down</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Measure the same scene</strong>
+              <p>Record resolution, frame-rate cap, average frame rate and whether frame pacing is steady. Note device temperature, background activity and memory pressure. Compare the same scene and settings rather than comparing unrelated runs.</p>
+            </div>
+          </article>
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">AUDIO & INPUT</span>
+              <h3>Sound or controller input is missing</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Test each path independently</strong>
+              <p>Record the audio backend, output device, input method and whether the issue happens in every application or only one. Include whether touch, keyboard and controller input behave differently.</p>
+            </div>
+          </article>
+          <article class="troubleshooting-item">
+            <div class="trouble-symptom">
+              <span class="trouble-tag">REPEATABILITY</span>
+              <h3>It worked once, then failed after restart</h3>
+            </div>
+            <div class="trouble-detail">
+              <strong>Compare the before and after state</strong>
+              <p>Record whether the container was stopped cleanly, what changed since the successful run, and whether the issue survives a normal app restart. Keep the original logs and exact build identifier.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="fine-print">A symptom can have several causes. Do not replace system drivers, change security policy or assume a single GPU-family fix applies to every phone. Use the exact device and build evidence to investigate.</p>
+      </div>
+    </section>
+
+    <section class="page-wrap section-block" id="glossary">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PLAIN-LANGUAGE GLOSSARY</p>
+          <h2>The words, without the mystery.</h2>
+          <p class="section-lead">A quick guide to the components mentioned in device reports and graphics discussions.</p>
+        </div>
+      </div>
+
+      <div class="glossary-grid">
+        <article class="glossary-card">
+          <span class="glossary-term">Wine</span>
+          <p>A compatibility layer that implements Windows APIs so supported Windows programs can run without a full Windows installation.</p>
+          <a href="https://www.winehq.org/" target="_blank" rel="noopener noreferrer">Wine project ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">Box86 / Box64</span>
+          <p>CPU instruction translation components used to run compatible x86 or x86-64 software on an ARM-based device. They are not the Windows API layer.</p>
+          <a href="https://github.com/ptitSeb" target="_blank" rel="noopener noreferrer">Upstream projects ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">Vulkan</span>
+          <p>A graphics and compute API. Seeing Vulkan listed on a phone does not prove that every Vulkan renderer, extension or Windows graphics translation path is supported.</p>
+          <a href="https://www.vulkan.org/" target="_blank" rel="noopener noreferrer">Vulkan overview ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">OpenGL / EGL</span>
+          <p>Graphics interfaces used by applications and Android rendering paths. The exact driver implementation and available extensions still matter.</p>
+          <a href="https://www.khronos.org/opengl/" target="_blank" rel="noopener noreferrer">OpenGL overview ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">DXVK</span>
+          <p>A translation layer that maps supported Direct3D 8, 9, 10 and 11 workloads to Vulkan. Compatibility depends on its version and the target GPU / driver path.</p>
+          <a href="https://github.com/doitsujin/dxvk" target="_blank" rel="noopener noreferrer">DXVK source ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">VKD3D-Proton</span>
+          <p>A Direct3D 12 to Vulkan translation project used by compatible software. It is a different path from DXVK and has its own requirements.</p>
+          <a href="https://github.com/HansKristian-Work/vkd3d-proton" target="_blank" rel="noopener noreferrer">VKD3D-Proton source ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">PanVK</span>
+          <p>Mesa's Vulkan driver for supported Arm Mali GPUs. Community builds and device notes are useful references, but an upstream report is not a Winlator Mali test on your phone.</p>
+          <a href="https://docs.mesa3d.org/drivers/panfrost.html" target="_blank" rel="noopener noreferrer">Mesa Panfrost documentation ↗</a>
+        </article>
+        <article class="glossary-card">
+          <span class="glossary-term">Job Manager / CSF</span>
+          <p>Different Mali command-submission frontends. The exact GPU generation, kernel interface and userspace driver must match; a shared Mali brand name is not enough.</p>
+          <a href="https://github.com/zenithblue-oss/panvk-kbase-android/blob/main/docs/MALI-GPU-ARCHITECTURES.md" target="_blank" rel="noopener noreferrer">Mali architecture notes ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="soft-section" id="testing-method">
+      <div class="page-wrap section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HOW RESULTS ARE CLASSIFIED</p>
+            <h2>A label should mean something.</h2>
+            <p class="section-lead">The directory separates project targets, upstream reports and hardware-identification reports so a device name never gets mistaken for a verified compatibility result.</p>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-label status-project">Project target</span>
+            <h3>What the project is focusing on</h3>
+            <p>The Infinix NOTE Edge is the current project target. Its normal Android System graphics path is the baseline; the optional G610 CSF PanVK path is not validated on that handset.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label status-upstream">PanVK report</span>
+            <h3>What an upstream list says</h3>
+            <p>A community compatibility table reports a device / GPU combination. That is useful upstream evidence, but it is not an independent Winlator Mali test of the exact phone and build.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label status-report">Device report</span>
+            <h3>What the hardware listing tells us</h3>
+            <p>A device report identifies a model, SoC and GPU using the cited hardware reference. It does not claim the application, driver or game has been tested.</p>
+          </article>
+        </div>
+
+        <div class="result-legend">
+          <h3>Test result meanings</h3>
+          <div class="result-legend-grid">
+            <p><strong>NOT TESTED</strong><span>No test has been performed on the named configuration.</span></p>
+            <p><strong>PASS</strong><span>The expected behavior was observed on that exact device and build.</span></p>
+            <p><strong>FAIL</strong><span>The test was performed and did not pass.</span></p>
+            <p><strong>BLOCKED</strong><span>A missing prerequisite prevented the test.</span></p>
+            <p><strong>PARTIAL</strong><span>Only part of the expected behavior was verified.</span></p>
+          </div>
+        </div>
+
+        <div class="coverage-panel">
+          <h3>A useful test checks more than launch</h3>
+          <ol>
+            <li>APK installation, first launch and required data setup.</li>
+            <li>Container creation, persistence, start, stop and reopen.</li>
+            <li>Runtime component installation and version reporting.</li>
+            <li>Application launch and clean exit.</li>
+            <li>Graphics rendering, resolution changes and window / fullscreen behavior.</li>
+            <li>Audio output, touch / keyboard / controller input and repeat launches.</li>
+          </ol>
+          <a href="https://github.com/worstpossibleuserlol/Winlator-Mali/blob/feature/mali-useful-forks/testing/COMPATIBILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Open the project's compatibility test matrix ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-wrap section-block" id="report-builder">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COMMUNITY TEST REPORT</p>
+          <h2>Turn a test into a useful report.</h2>
+          <p class="section-lead">Fill in what you know, generate a clean Markdown report, and copy or download it. Nothing is sent to a server from this form.</p>
+        </div>
+      </div>
+
+      <form class="report-builder" id="report-builder-form">
+        <div class="report-builder-intro">
+          <strong>Report builder</strong>
+          <p>Not every field is required. Unknown details can stay blank—please do not guess a GPU ID, driver version or test result.</p>
+        </div>
+        <div class="report-fields">
+          <label>Device from the directory
+            <select id="report-device" required>
+              <option value="">Choose a device…</option>
+            </select>
+          </label>
+          <label>Application or game
+            <input id="report-app" type="text" maxlength="120" required placeholder="e.g. application name">
+          </label>
+          <label>Android version / build
+            <input id="report-android" type="text" maxlength="120" placeholder="e.g. Android version and build">
+          </label>
+          <label>Winlator Mali build / commit
+            <input id="report-build" type="text" maxlength="160" placeholder="Version, branch or commit">
+          </label>
+          <label>Runtime and graphics path
+            <input id="report-graphics" type="text" maxlength="180" placeholder="Wine, Box64, renderer, DXVK…">
+          </label>
+          <label>What did you test?
+            <select id="report-area">
+              <option>Install / first launch</option>
+              <option>Container create / start / stop</option>
+              <option>Runtime components</option>
+              <option>Application launch / exit</option>
+              <option>Graphics / display</option>
+              <option>Audio / input</option>
+              <option>Repeat launch / stability</option>
+            </select>
+          </label>
+          <label>Test result
+            <select id="report-status">
+              <option>NOT TESTED</option>
+              <option>PASS</option>
+              <option>FAIL</option>
+              <option>BLOCKED</option>
+              <option>PARTIAL</option>
+            </select>
+          </label>
+          <label class="report-wide">What did you expect to happen?
+            <textarea id="report-expected" rows="3" maxlength="1000" placeholder="Describe the expected behavior…"></textarea>
+          </label>
+          <label class="report-wide">What actually happened?
+            <textarea id="report-actual" rows="4" maxlength="2000" required placeholder="Describe the result. Include whether you could reproduce it…"></textarea>
+          </label>
+          <label class="report-wide">Evidence or log location (remove private information)
+            <textarea id="report-evidence" rows="2" maxlength="1000" placeholder="Relevant error text, screenshot description or log filename…"></textarea>
+          </label>
+        </div>
+        <div class="report-builder-actions">
+          <button class="button button-primary" type="submit">Generate report</button>
+          <button class="button button-secondary" type="reset">Clear fields</button>
+          <span id="report-builder-status" role="status" aria-live="polite">Your report stays in this page until you copy or download it.</span>
+        </div>
+        <div class="report-preview" id="report-preview-wrap" hidden>
+          <div class="report-preview-heading">
+            <strong>Your report</strong>
+            <span>Markdown · generated locally</span>
+          </div>
+          <textarea id="report-preview" rows="18" readonly spellcheck="false" aria-label="Generated Markdown report"></textarea>
+          <div class="report-builder-actions">
+            <button class="button button-secondary" id="copy-generated-report" type="button">Copy report</button>
+            <button class="button button-secondary" id="download-generated-report" type="button">Download .md</button>
+          </div>
+        </div>
+      </form>
+      <p class="fine-print">Before sharing logs, remove account names, email addresses, tokens, private file paths and other personal information. A report is only evidence for the exact configuration it describes.</p>
+    </section>
+
+    <section class="soft-section" id="faq">
+      <div class="page-wrap section-block">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">QUICK ANSWERS</p>
+            <h2>Frequently asked questions.</h2>
+            <p class="section-lead">A few common points about devices, drivers and compatibility reports.</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Does a device in this directory mean Winlator works on it?</summary>
+            <p>No. The directory contains one project target, upstream PanVK community reports and hardware-identification reports. Only a reproducible test on the named phone and build can establish a Winlator Mali result.</p>
+          </details>
+          <details>
+            <summary>Why is Android System graphics the starting point?</summary>
+            <p>It is the graphics path supplied by the phone firmware and provides a baseline. Optional renderers and third-party drivers have their own requirements and should be evaluated separately.</p>
+          </details>
+          <details>
+            <summary>Does PanVK automatically support every Mali GPU?</summary>
+            <p>No. PanVK support depends on GPU architecture, command-submission frontend, kernel interface, Android userspace and the specific build. Check the current upstream compatibility notes and keep the System driver available.</p>
+          </details>
+          <details>
+            <summary>Does a successful Vulkan check prove a game will work?</summary>
+            <p>No. A graphics API check and a full Windows application test cover different things. Test the application itself, including its display, input, audio, stability and clean exit.</p>
+          </details>
+          <details>
+            <summary>Why does the site not show a universal FPS estimate?</summary>
+            <p>Performance varies with the exact phone, application, resolution, runtime, graphics path, temperature and test scene. A single number without those details can be misleading.</p>
+          </details>
+          <details>
+            <summary>How can I help improve the device list?</summary>
+            <p>Use the report builder, include exact device and software versions, then share the generated report through the project issue tracker. Keep the result label honest and attach sanitized evidence where possible.</p>
+          </details>
         </div>
       </div>
     </section>
