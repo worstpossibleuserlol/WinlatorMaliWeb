@@ -13,6 +13,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - Export the current filtered and sorted results as a CSV file.
 - Copy a device report, including its source links and compatibility caveats, from the details panel.
 - Browse clear categories for the project target, PanVK community reports, hardware-identification reports and saved devices.
+- Friendly category explanations describe what each group means and what it does not prove.
 - Save devices locally in the current browser and compare up to three devices side by side.
 - Category counts and plain-language explanations make it clear what each report type does and does not prove.
 - A details panel with chipset, GPU, graphics defaults, caveats and source links.
@@ -37,7 +38,7 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, device report copying, details, navigation and SHA-256 checking.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, details, navigation and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
