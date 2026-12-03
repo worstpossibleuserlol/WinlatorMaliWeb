@@ -460,6 +460,7 @@ async function loadDevices() {
 
     state.devices = data.devices;
     populateReportDeviceOptions();
+    populateWorkbenchDeviceOptions();
     $("#hero-total").textContent = String(data.devices.length);
     populateGpuFilter();
     populateManufacturerFilter();
@@ -1023,3 +1024,493 @@ $("#copy-hash").addEventListener("click", async () => {
     setHashResult("Clipboard access was blocked. Select and copy the hash manually.", "error");
   }
 });
+
+
+
+// ---------------------------------------------------------------------------
+// Local workbench: setup planner, diagnostic helper and private test logbook.
+// No form in this section sends data to a server.
+// ---------------------------------------------------------------------------
+
+const workbenchStorageKey = "winlator-mali-test-history-v1";
+const workbenchMaxRecords = 100;
+let workbenchRecords = [];
+
+function workbenchText(value, limit = 1200) {
+  return typeof value === "string" ? value.trim().slice(0, limit) : "";
+}
+
+function safeRecord(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const allowed = ["NOT TESTED", "PASS", "PARTIAL", "FAIL", "BLOCKED"];
+  const record = {
+    id: workbenchText(raw.id, 80) || (Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
+    createdAt: workbenchText(raw.createdAt, 40) || new Date().toISOString(),
+    deviceId: workbenchText(raw.deviceId, 120),
+    deviceName: workbenchText(raw.deviceName, 160),
+    app: workbenchText(raw.app, 120),
+    area: workbenchText(raw.area, 100),
+    result: allowed.includes(raw.result) ? raw.result : "NOT TESTED",
+    build: workbenchText(raw.build, 180),
+    graphics: workbenchText(raw.graphics, 180),
+    notes: workbenchText(raw.notes, 1200)
+  };
+  if (!record.deviceName || !record.app || !record.notes) return null;
+  return record;
+}
+
+try {
+  const storedRecords = JSON.parse(localStorage.getItem(workbenchStorageKey) || "[]");
+  if (Array.isArray(storedRecords)) {
+    workbenchRecords = storedRecords.map(safeRecord).filter(Boolean).slice(0, workbenchMaxRecords);
+  }
+} catch {
+  workbenchRecords = [];
+}
+
+function populateWorkbenchDeviceOptions() {
+  ["planner-device", "session-device"].forEach((id) => {
+    const select = document.getElementById(id);
+    if (!select) return;
+    const previous = select.value;
+    select.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a device…";
+    select.append(placeholder);
+    state.devices.forEach((device) => {
+      const option = document.createElement("option");
+      option.value = device.id;
+      option.textContent = String(device.number).padStart(2, "0") + " — " + device.name;
+      select.append(option);
+    });
+    if (state.devices.some((device) => device.id === previous)) select.value = previous;
+  });
+}
+
+function downloadWorkbenchFile(filename, contents, mimeType) {
+  try {
+    const blob = new Blob([contents], { type: mimeType || "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function copyWorkbenchText(contents, statusNode, successMessage) {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard access unavailable");
+    await navigator.clipboard.writeText(contents);
+    statusNode.textContent = successMessage || "Copied to clipboard.";
+    return true;
+  } catch {
+    statusNode.textContent = "Clipboard access was blocked. Select the generated text and copy it manually.";
+    return false;
+  }
+}
+
+function plannerValue(id) {
+  const node = document.getElementById(id);
+  return node ? node.value.trim() : "";
+}
+
+const plannerForm = document.getElementById("planner-form");
+const plannerOutputWrap = document.getElementById("planner-output-wrap");
+const plannerOutput = document.getElementById("planner-output");
+
+function buildSetupWorksheet() {
+  const device = state.devices.find((item) => item.id === plannerValue("planner-device"));
+  if (!device) {
+    document.getElementById("planner-status").textContent = "Choose a device from the loaded directory.";
+    return;
+  }
+
+  const app = plannerValue("planner-app");
+  if (!app) {
+    document.getElementById("planner-status").textContent = "Enter the application or game name.";
+    return;
+  }
+
+  const layer = plannerValue("planner-layer");
+  const translator = plannerValue("planner-translator");
+  const driver = plannerValue("planner-driver");
+  const api = plannerValue("planner-api");
+  const wrapper = plannerValue("planner-wrapper");
+  const warnings = [
+    "This worksheet records a test plan. It does not install components or certify compatibility.",
+    "Verify every architecture and runtime version against the exact Winlator Mali build before changing a container.",
+    "Keep a clean baseline and change one variable at a time. Record how to restore the original settings."
+  ];
+
+  if (driver === "PanVK CSF research path") {
+    warnings.push("PanVK CSF is a research path and is not validated on the Infinix NOTE Edge project target. Confirm the exact GPU ID, kernel interface and userspace driver requirements before any test.");
+  } else if (driver === "PanVK Job Manager community build") {
+    warnings.push("PanVK Job Manager builds are community driver packages. Check the exact GPU-family list, kernel compatibility and release notes; a GPU-family label alone is not enough.");
+  }
+  if (layer === "Proton community package") {
+    warnings.push("The Proton links in this project are community Winlator packages, not official Valve Android runtime builds. Verify the Android/Bionic package format and source before use.");
+  }
+  if (api === "Direct3D 12" && wrapper !== "VKD3D / VKD3D-Proton") {
+    warnings.push("You selected Direct3D 12 but did not select VKD3D / VKD3D-Proton as the translation layer. Confirm the application's actual graphics API and required path; do not assume this combination is correct.");
+  }
+  if (["Direct3D 8 / 9", "Direct3D 10 / 11"].includes(api) && wrapper === "VKD3D / VKD3D-Proton") {
+    warnings.push("VKD3D is generally associated with Direct3D 12. Check the application's actual API and the intended translation layer before testing.");
+  }
+  if (driver === "Android System (baseline)") {
+    warnings.push("Android System is recorded as the baseline graphics path in this project. This is a reference starting point, not a guarantee that every application will run.");
+  }
+
+  const category = device.recordType === "project" ? "Project target"
+    : device.recordType === "upstream" ? "Upstream community report" : "Hardware-identification report";
+  const lines = [
+    "# Winlator Mali setup worksheet",
+    "",
+    "- Created: " + new Date().toISOString(),
+    "- Device: " + device.name,
+    "- Manufacturer: " + device.manufacturer,
+    "- SoC: " + device.soc,
+    "- Mali GPU: " + device.gpu,
+    "- Directory category: " + category,
+    "- Device note: " + (device.note || "No additional note listed."),
+    "- Application / game: " + app,
+    "- Application architecture: " + plannerValue("planner-architecture"),
+    "- Windows compatibility layer: " + (layer || "Not selected"),
+    "- CPU translation component: " + (translator || "Not selected"),
+    "- Graphics driver path: " + driver,
+    "- Application graphics API: " + api,
+    "- Graphics translation layer: " + wrapper,
+    "- Resolution / display mode: " + (plannerValue("planner-resolution") || "Not specified"),
+    "- Device directory default: " + (device.defaultGraphicsDriver || "Android System"),
+    "",
+    "## Checks before the test",
+    "- [ ] Confirm the application's architecture from a reliable source.",
+    "- [ ] Confirm that each selected runtime package matches the app build and Android/Bionic environment.",
+    "- [ ] Record the exact runtime versions and source URLs.",
+    "- [ ] Keep a clean container or backup before changing runtime or graphics components.",
+    "- [ ] Start with the device's normal graphics path unless a specific test requires otherwise.",
+    "- [ ] Change only one setting at a time and record the result.",
+    "",
+    "## Compatibility cautions",
+    ...warnings.map((warning) => "- " + warning),
+    "",
+    "## Additional notes",
+    plannerValue("planner-notes") || "Not provided.",
+    "",
+    "## Test result",
+    "Not tested yet. Use the Test History tool after performing the test.",
+    "",
+    "## Device directory source",
+    ...(Array.isArray(device.sourceUrls) ? device.sourceUrls.map((url) => "- " + url) : ["- Source not listed"])
+  ];
+
+  plannerOutput.value = lines.join("\n");
+  plannerOutputWrap.hidden = false;
+  document.getElementById("planner-status").textContent = "Worksheet generated. Review every selected value before using it.";
+}
+
+if (plannerForm) {
+  plannerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    buildSetupWorksheet();
+  });
+  plannerForm.addEventListener("reset", () => {
+    plannerOutputWrap.hidden = true;
+    document.getElementById("planner-status").textContent = "Planner cleared.";
+  });
+}
+document.getElementById("planner-copy").addEventListener("click", () => {
+  copyWorkbenchText(plannerOutput.value, document.getElementById("planner-status"), "Worksheet copied.");
+});
+document.getElementById("planner-download").addEventListener("click", () => {
+  const ok = downloadWorkbenchFile("winlator-mali-setup-worksheet.md", plannerOutput.value, "text/markdown;charset=utf-8");
+  document.getElementById("planner-status").textContent = ok ? "Worksheet download prepared." : "The browser could not create the download. Copy the worksheet instead.";
+});
+
+// Symptom-first diagnostic helper.
+const diagnosticGuides = {
+  startup: {
+    title: "App or container will not start",
+    checks: [
+      "Separate container startup from application startup: record which one fails first.",
+      "Check whether another known-good application opens in the same container.",
+      "Confirm the app's CPU architecture and the selected Wine / CPU translation versions.",
+      "Capture the first relevant error line and the exact build identifier.",
+      "Try a clean test container only after preserving the original container and its data."
+    ],
+    capture: ["Container start result", "Application architecture", "Wine and Box64 / FEXCore versions", "First error line"]
+  },
+  "black-screen": {
+    title: "Black screen or missing window",
+    checks: [
+      "Record whether the process remains open and whether audio or input still responds.",
+      "Write down the selected graphics driver, renderer, wrapper and display mode.",
+      "Compare against the normal Android System graphics path in a separate clean test.",
+      "Capture the affected screen and the relevant graphics log; do not switch several drivers at once."
+    ],
+    capture: ["Process still running or exited", "Renderer and graphics wrapper", "Resolution and window mode", "Screenshot and log excerpt"]
+  },
+  graphics: {
+    title: "Visual glitches or missing textures",
+    checks: [
+      "Record the exact scene and whether the problem appears every time.",
+      "Identify the application's Direct3D / OpenGL / Vulkan API where known.",
+      "Record the graphics driver, translation layer and exact versions.",
+      "Compare one graphics setting at a time and keep the baseline result."
+    ],
+    capture: ["GPU and driver path", "Graphics API and wrapper", "Exact affected scene", "Screenshot and repeatability"]
+  },
+  performance: {
+    title: "Stuttering or inconsistent performance",
+    checks: [
+      "Repeat the same scene with the same resolution, frame cap and container settings.",
+      "Record average FPS only when measured, and note whether frame pacing is steady.",
+      "Note whether the issue occurs immediately or only after the device has been running for a while.",
+      "Close unrelated background tasks normally and repeat the same controlled test; avoid changing multiple settings together."
+    ],
+    capture: ["Resolution and frame-rate cap", "Measured FPS and measurement method", "Scene and test duration", "Runtime versions and observed device state"]
+  },
+  "input-audio": {
+    title: "Audio or controller input is missing",
+    checks: [
+      "Test audio and input separately so one failure does not hide the other.",
+      "Record the selected audio backend and output route where available.",
+      "Check whether keyboard, touch and controller input behave differently.",
+      "Compare a second application and capture the exact button or audio path that fails."
+    ],
+    capture: ["Audio backend and output route", "Input device and connection type", "Application-specific or system-wide", "Steps to reproduce"]
+  },
+  download: {
+    title: "Runtime package download or installation fails",
+    checks: [
+      "Confirm the release still exists at the upstream source and note its publication version.",
+      "Check that the package is intended for the app's Android/Bionic environment and target architecture.",
+      "Compare the downloaded file's SHA-256 with a checksum published by the trusted release source, when available.",
+      "Keep the original package and error details; do not install a renamed or unexplained file."
+    ],
+    capture: ["Upstream release URL", "Package name and architecture", "SHA-256 result if supplied", "Exact download or import error"]
+  },
+  restart: {
+    title: "It works once, then fails after restart",
+    checks: [
+      "Record whether the container and application were closed normally.",
+      "Compare the runtime versions and settings before and after the successful run.",
+      "Check whether the issue also occurs after a normal app restart without changing settings.",
+      "Keep a copy of the original logs and avoid deleting the prefix before preserving needed data."
+    ],
+    capture: ["Last known-good build and settings", "Shutdown sequence", "First failing restart log", "Whether a second clean test reproduces it"]
+  }
+};
+
+let activeDiagnostic = null;
+function renderDiagnosticGuide() {
+  const key = document.getElementById("diagnosis-symptom").value;
+  const output = document.getElementById("diagnostic-output");
+  const copyButton = document.getElementById("diagnostic-copy");
+  output.replaceChildren();
+  activeDiagnostic = diagnosticGuides[key] || null;
+  copyButton.disabled = !activeDiagnostic;
+  document.getElementById("diagnostic-status").textContent = "";
+  if (!activeDiagnostic) {
+    addText(output, "p", "empty-history", "Choose a symptom to see the checks.");
+    return;
+  }
+  addText(output, "h4", "", activeDiagnostic.title);
+  addText(output, "strong", "diagnostic-subheading", "Checks to work through");
+  const checks = document.createElement("ol");
+  activeDiagnostic.checks.forEach((item) => addText(checks, "li", "", item));
+  output.append(checks);
+  addText(output, "strong", "diagnostic-subheading", "Useful evidence to record");
+  const capture = document.createElement("ul");
+  activeDiagnostic.capture.forEach((item) => addText(capture, "li", "", item));
+  output.append(capture);
+  addText(output, "p", "fine-print", "These checks help organize evidence. They are not a guaranteed fix for every device or application.");
+}
+
+document.getElementById("diagnosis-symptom").addEventListener("change", renderDiagnosticGuide);
+document.getElementById("diagnostic-copy").addEventListener("click", () => {
+  if (!activeDiagnostic) return;
+  const text = [
+    "# Winlator Mali diagnostic checklist",
+    "",
+    activeDiagnostic.title,
+    "",
+    "## Checks",
+    ...activeDiagnostic.checks.map((item, index) => (index + 1) + ". " + item),
+    "",
+    "## Evidence to record",
+    ...activeDiagnostic.capture.map((item) => "- " + item)
+  ].join("\n");
+  copyWorkbenchText(text, document.getElementById("diagnostic-status"), "Diagnostic checklist copied.");
+});
+
+// Test history is stored locally and capped to the latest 100 records.
+function persistWorkbenchRecords() {
+  try {
+    localStorage.setItem(workbenchStorageKey, JSON.stringify(workbenchRecords));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function renderWorkbenchRecords() {
+  const list = document.getElementById("session-history");
+  const count = document.getElementById("session-count");
+  const exportJson = document.getElementById("session-export-json");
+  const exportCsv = document.getElementById("session-export-csv");
+  const clear = document.getElementById("session-clear");
+  list.replaceChildren();
+  count.textContent = workbenchRecords.length + (workbenchRecords.length === 1 ? " record" : " records");
+  exportJson.disabled = workbenchRecords.length === 0;
+  exportCsv.disabled = workbenchRecords.length === 0;
+  clear.disabled = workbenchRecords.length === 0;
+
+  if (!workbenchRecords.length) {
+    addText(list, "p", "empty-history", "Your saved test records will appear here.");
+    return;
+  }
+
+  workbenchRecords.forEach((record) => {
+    const card = document.createElement("article");
+    card.className = "session-card";
+    const head = document.createElement("div");
+    head.className = "session-card-heading";
+    const title = document.createElement("div");
+    addText(title, "h4", "", record.app);
+    addText(title, "small", "", record.deviceName + " · " + new Date(record.createdAt).toLocaleString());
+    const status = addText(head, "span", "session-result session-result-" + record.result.toLowerCase().replaceAll(" ", "-"), record.result);
+    head.append(title, status);
+    card.append(head);
+
+    const details = document.createElement("div");
+    details.className = "session-card-details";
+    [
+      ["Test area", record.area],
+      ["Build / runtimes", record.build || "Not recorded"],
+      ["Graphics path", record.graphics || "Not recorded"]
+    ].forEach(([label, value]) => {
+      const item = document.createElement("div");
+      addText(item, "span", "", label);
+      addText(item, "strong", "", value);
+      details.append(item);
+    });
+    card.append(details);
+    addText(card, "p", "session-notes", record.notes);
+
+    const actions = document.createElement("div");
+    actions.className = "session-card-actions";
+    const remove = addText(actions, "button", "text-link", "Delete record");
+    remove.type = "button";
+    remove.addEventListener("click", () => {
+      workbenchRecords = workbenchRecords.filter((item) => item.id !== record.id);
+      const saved = persistWorkbenchRecords();
+      renderWorkbenchRecords();
+      document.getElementById("session-history-status").textContent = saved
+        ? "Record deleted from this browser."
+        : "Record removed from this page, but browser storage could not be updated.";
+    });
+    card.append(actions);
+    list.append(card);
+  });
+}
+
+document.getElementById("session-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const device = state.devices.find((item) => item.id === document.getElementById("session-device").value);
+  const app = workbenchText(document.getElementById("session-app").value, 120);
+  const notes = workbenchText(document.getElementById("session-notes").value, 1200);
+  if (!device || !app || !notes) {
+    document.getElementById("session-status").textContent = "Choose a directory device, enter an application and describe the observed result.";
+    return;
+  }
+
+  const record = safeRecord({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    createdAt: new Date().toISOString(),
+    deviceId: device.id,
+    deviceName: device.name,
+    app,
+    area: document.getElementById("session-area").value,
+    result: document.getElementById("session-result").value,
+    build: document.getElementById("session-build").value,
+    graphics: document.getElementById("session-graphics").value,
+    notes
+  });
+  if (!record) {
+    document.getElementById("session-status").textContent = "The record is incomplete. Check the required fields.";
+    return;
+  }
+  workbenchRecords = [record, ...workbenchRecords.filter((item) => item.id !== record.id)].slice(0, workbenchMaxRecords);
+  const saved = persistWorkbenchRecords();
+  renderWorkbenchRecords();
+  document.getElementById("session-status").textContent = saved
+    ? "Test record saved in this browser. Export a backup to move it to another device."
+    : "Record added for this page, but browser storage is unavailable. Export it before closing this page.";
+  document.getElementById("session-history-status").textContent = "";
+  event.target.reset();
+});
+
+document.getElementById("session-export-json").addEventListener("click", () => {
+  const ok = downloadWorkbenchFile("winlator-mali-test-history.json", JSON.stringify({
+    format: "winlator-mali-test-history",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    records: workbenchRecords
+  }, null, 2), "application/json;charset=utf-8");
+  document.getElementById("session-history-status").textContent = ok ? "JSON backup prepared." : "Could not create the backup download.";
+});
+
+function csvValue(value) {
+  return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+}
+document.getElementById("session-export-csv").addEventListener("click", () => {
+  const columns = ["createdAt", "deviceName", "app", "area", "result", "build", "graphics", "notes"];
+  const rows = [columns.join(",")].concat(workbenchRecords.map((record) => columns.map((key) => csvValue(record[key])).join(",")));
+  const ok = downloadWorkbenchFile("winlator-mali-test-history.csv", rows.join("\n"), "text/csv;charset=utf-8");
+  document.getElementById("session-history-status").textContent = ok ? "CSV export prepared." : "Could not create the CSV download.";
+});
+
+document.getElementById("session-clear").addEventListener("click", () => {
+  if (!workbenchRecords.length || !window.confirm("Delete all locally saved Winlator Mali test records from this browser? Export a backup first if you need one.")) return;
+  workbenchRecords = [];
+  const saved = persistWorkbenchRecords();
+  renderWorkbenchRecords();
+  document.getElementById("session-history-status").textContent = saved
+    ? "All local test records were cleared."
+    : "Records were cleared from this page, but browser storage could not be updated.";
+});
+
+document.getElementById("session-import-file").addEventListener("change", async (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const status = document.getElementById("session-history-status");
+  try {
+    if (file.size > 1024 * 1024) throw new Error("Backup file is larger than 1 MiB.");
+    const parsed = JSON.parse(await file.text());
+    const incoming = Array.isArray(parsed) ? parsed : parsed.records;
+    if (!Array.isArray(incoming)) throw new Error("This file does not contain a test-record list.");
+    if (incoming.length > 1000) throw new Error("The backup contains too many records.");
+    const valid = incoming.map(safeRecord).filter(Boolean);
+    if (!valid.length && incoming.length) throw new Error("No valid test records were found.");
+    const byId = new Map(workbenchRecords.map((record) => [record.id, record]));
+    valid.forEach((record) => byId.set(record.id, record));
+    workbenchRecords = [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, workbenchMaxRecords);
+    const saved = persistWorkbenchRecords();
+    renderWorkbenchRecords();
+    status.textContent = "Imported " + valid.length + " valid record(s)" + (saved ? " and merged them into this browser's history." : "; browser storage is unavailable, so export the merged list now.");
+  } catch (error) {
+    status.textContent = "Import failed: " + error.message;
+  } finally {
+    event.target.value = "";
+  }
+});
+
+renderWorkbenchRecords();
