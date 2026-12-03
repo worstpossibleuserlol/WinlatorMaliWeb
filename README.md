@@ -7,6 +7,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 ## What is on the site
 
 - A single numbered 100-entry device directory: the Winlator Mali NOTE Edge target first, 20 upstream PanVK community reports, and 79 UNISOC device reports.
+- A Runtime Center covering Wine, Proton, Box64, WOWBox64, FEXCore, Direct3D translation layers and Mali graphics paths, with compatibility caveats and upstream source links.
 - Search across device model, manufacturer, chipset, Mali GPU and notes.
 - GPU-family and manufacturer filters generated from the current device data.
 - Sort results by device name, manufacturer, chipset or GPU.
@@ -41,10 +42,11 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, getting-started guide, troubleshooting, glossary, compatibility methodology, local Markdown test-report builder, FAQ, details, navigation and SHA-256 checking.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, runtime catalog search/categories, getting-started guide, troubleshooting, glossary, compatibility methodology, local Markdown test-report builder, FAQ, details, navigation and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
+- `data/runtimes.json` — mirror of the Winlator Mali source branch runtime and graphics matrix.
 - `.github/workflows/deploy-pages.yml` — catalogue validation and GitHub Pages deployment.
 
 ## Run locally
