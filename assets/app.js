@@ -118,7 +118,7 @@ function createDeviceRow(device) {
     : device.recordType === "upstream"
       ? "PanVK report"
       : "Device report";
-  const chip = addText(source, "span", "source-chip source-" + (device.recordType === "report" ? "reference" : device.recordType), sourceLabel);
+  const chip = addText(source, "span", "source-chip source-" + device.recordType, sourceLabel);
   chip.title = device.sourceLabel || "";
   row.append(source);
 
@@ -323,14 +323,14 @@ $("#export-csv").addEventListener("click", () => {
     ])
   ];
   const csv = rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
-  const url = URL.createObjectURL(new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+  const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = "winlator-mali-device-reports.csv";
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 function buildDeviceReport(device) {
