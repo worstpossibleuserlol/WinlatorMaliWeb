@@ -549,3 +549,33 @@ svg { display: block; }
   .runtime-card { padding: 14px; }
   .runtime-status { max-width: 70%; }
 }
+
+.runtime-package-heading { color: var(--ink-soft); font-size: 10px; }
+.runtime-package-list { display: grid; gap: 7px; }
+.runtime-package { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #f9fbfd; }
+.runtime-package-copy { display: grid; gap: 3px; }
+.runtime-package-copy > strong { color: var(--ink); font-size: 10px; line-height: 1.4; }
+.runtime-package-copy > small { color: var(--blue-dark); font-size: 9px; line-height: 1.5; }
+.runtime-package-copy > p { margin: 2px 0 0; color: var(--muted); font-size: 9px; line-height: 1.55; }
+.runtime-package-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.runtime-package-actions a { color: var(--blue-dark); font-size: 9px; font-weight: 800; }
+.runtime-package-actions a.runtime-package-download { padding: 5px 8px; border: 1px solid #b8d7e4; border-radius: 6px; background: var(--blue-soft); }
+.runtime-package-actions a:hover, .runtime-catalog-source-actions a:hover { text-decoration: underline; }
+.runtime-package-empty { color: var(--muted); font-size: 10px; }
+.runtime-package-empty-note { color: var(--subtle); font-size: 9px; }
+.runtime-catalog-source-panel { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.runtime-catalog-source-heading strong { color: var(--ink); font-size: 12px; }
+.runtime-catalog-source-heading p { margin: 4px 0 12px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.runtime-catalog-source-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.runtime-catalog-source { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.runtime-catalog-source-copy { min-width: 0; display: grid; gap: 3px; }
+.runtime-catalog-source-copy > strong { color: var(--ink); font-size: 10px; }
+.runtime-catalog-source-copy > small { color: var(--blue-dark); font-size: 9px; font-weight: 750; }
+.runtime-catalog-source-copy > p { margin: 2px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.runtime-catalog-source-actions { flex: 0 0 auto; display: grid; gap: 5px; text-align: right; }
+.runtime-catalog-source-actions a { color: var(--blue-dark); font-size: 9px; font-weight: 750; white-space: nowrap; }
+@media (max-width: 760px) {
+  .runtime-catalog-source-list { grid-template-columns: 1fr; }
+  .runtime-catalog-source { display: grid; }
+  .runtime-catalog-source-actions { display: flex; flex-wrap: wrap; text-align: left; }
+}
