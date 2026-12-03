@@ -452,6 +452,7 @@ async function loadDevices() {
     }
 
     state.devices = data.devices;
+    populateReportDeviceOptions();
     $("#hero-total").textContent = String(data.devices.length);
     populateGpuFilter();
     populateManufacturerFilter();
@@ -467,6 +468,118 @@ async function loadDevices() {
 
 loadDevices();
 
+
+const reportForm = $("#report-builder-form");
+const reportDevice = $("#report-device");
+const reportPreview = $("#report-preview");
+const reportPreviewWrap = $("#report-preview-wrap");
+
+function populateReportDeviceOptions() {
+  if (!reportDevice) return;
+  const current = reportDevice.value;
+  reportDevice.replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Choose a device…";
+  reportDevice.append(placeholder);
+  state.devices.forEach((device) => {
+    const option = document.createElement("option");
+    option.value = device.id;
+    option.textContent = String(device.number).padStart(2, "0") + " — " + device.name;
+    reportDevice.append(option);
+  });
+  if (state.devices.some((device) => device.id === current)) reportDevice.value = current;
+}
+
+function reportFieldValue(id) {
+  return $("#" + id).value.trim();
+}
+
+function buildCommunityReport() {
+  const device = state.devices.find((item) => item.id === reportDevice.value);
+  if (!device) {
+    $("#report-builder-status").textContent = "Choose a device from the directory first.";
+    return false;
+  }
+
+  const lines = [
+    "# Winlator Mali test report",
+    "",
+    "- Date: " + new Date().toISOString().slice(0, 10),
+    "- Device: " + device.name + " (#" + device.number + ")",
+    "- Manufacturer: " + device.manufacturer,
+    "- SoC: " + device.soc,
+    "- GPU: " + device.gpu,
+    "- Device category: " + (device.recordType === "project" ? "Project target" : device.recordType === "upstream" ? "PanVK community report" : "Device report"),
+    "- Application / game: " + reportFieldValue("report-app"),
+    "- Android version / build: " + (reportFieldValue("report-android") || "Not provided"),
+    "- Winlator Mali build / commit: " + (reportFieldValue("report-build") || "Not provided"),
+    "- Runtime / graphics path: " + (reportFieldValue("report-graphics") || "Not provided"),
+    "- Test area: " + $("#report-area").value,
+    "- Result: " + $("#report-status").value,
+    "",
+    "## Expected result",
+    reportFieldValue("report-expected") || "Not provided",
+    "",
+    "## Actual result",
+    reportFieldValue("report-actual"),
+    "",
+    "## Evidence / sanitized log notes",
+    reportFieldValue("report-evidence") || "Not provided",
+    "",
+    "## Device-list source",
+    ...(device.sourceUrls || []).map((url) => "- " + url),
+    "",
+    "## Reproducibility reminder",
+    "This report describes only the exact device and software configuration above. A device-list entry or upstream community report is not an independent Winlator Mali test."
+  ];
+  reportPreview.value = lines.join("\n");
+  reportPreviewWrap.hidden = false;
+  $("#report-builder-status").textContent = "Report generated locally. Review it before sharing.";
+  return true;
+}
+
+if (reportForm) {
+  reportForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!reportForm.reportValidity()) return;
+    buildCommunityReport();
+  });
+
+  reportForm.addEventListener("reset", () => {
+    window.setTimeout(() => {
+      reportPreviewWrap.hidden = true;
+      reportPreview.value = "";
+      $("#report-builder-status").textContent = "Fields cleared. Your information was not uploaded.";
+    }, 0);
+  });
+}
+
+$("#copy-generated-report").addEventListener("click", async () => {
+  if (!reportPreview.value) return;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(reportPreview.value);
+    $("#report-builder-status").textContent = "Report copied to clipboard.";
+  } catch {
+    reportPreview.focus();
+    reportPreview.select();
+    $("#report-builder-status").textContent = "Clipboard access was blocked. The report is selected so you can copy it manually.";
+  }
+});
+
+$("#download-generated-report").addEventListener("click", () => {
+  if (!reportPreview.value) return;
+  const url = URL.createObjectURL(new Blob([reportPreview.value], { type: "text/markdown;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "winlator-mali-test-report.md";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $("#report-builder-status").textContent = "Markdown report downloaded. Review it before sharing.";
+});
 
 function filteredDevices() {
   const visible = state.devices.filter(matches);
