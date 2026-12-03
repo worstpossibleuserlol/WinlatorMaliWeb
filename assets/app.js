@@ -14,7 +14,7 @@ const menuToggle = $("#menu-toggle");
 const siteNav = $("#site-nav");
 
 function gpuFamily(gpu) {
-  const match = String(gpu || "").match(/(?:Mali-|Immortalis-)?(G\d{2,3})/i);
+  const match = String(gpu || "").match(/(G\d{2,3}|T\d{3}|\b\d{3}\b)/i);
   return match ? match[1].toUpperCase() : "";
 }
 
@@ -48,7 +48,7 @@ function addText(parent, tag, className, content) {
 
 function populateGpuFilter() {
   const families = [...new Set(state.devices.map((device) => gpuFamily(device.gpu)).filter(Boolean))]
-    .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   gpuFilter.replaceChildren();
   const all = document.createElement("option");
   all.value = "all";
@@ -91,12 +91,12 @@ function createDeviceRow(device) {
 
   const source = document.createElement("div");
   source.className = "row-source";
-  const chip = addText(
-    source,
-    "span",
-    "source-chip " + (device.recordType === "project" ? "source-project" : "source-upstream"),
-    device.recordType === "project" ? "Project target" : "PanVK report"
-  );
+  const sourceLabel = device.recordType === "project"
+    ? "Project target"
+    : device.recordType === "upstream"
+      ? "PanVK report"
+      : "Device reference";
+  const chip = addText(source, "span", "source-chip source-" + device.recordType, sourceLabel);
   chip.title = device.sourceLabel || "";
   row.append(source);
 
@@ -214,8 +214,8 @@ async function loadDevices() {
     }
 
     const data = await response.json();
-    if (!Array.isArray(data.devices) || data.devices.length !== 21) {
-      throw new Error("The device list did not pass its 21-entry integrity check.");
+    if (!Array.isArray(data.devices) || data.devices.length !== 100) {
+      throw new Error("The device list did not pass its 100-entry integrity check.");
     }
 
     const numbers = data.devices.map((device) => device.number);
@@ -228,16 +228,18 @@ async function loadDevices() {
       throw new Error("The device list contains missing or duplicate IDs.");
     }
 
-    if (data.devices[0].id !== "infinix-note-edge-x6887" ||
-        data.devices[0].recordType !== "project" ||
-        data.devices.slice(1).some((device) => device.recordType !== "upstream")) {
-      throw new Error("The device list source order did not pass validation.");
+    if (data.devices[0].id !== "infinix-note-edge-x6887" || data.devices[0].recordType !== "project" ||
+        data.devices.slice(1, 21).some((device) => device.recordType !== "upstream") ||
+        data.devices.slice(21).some((device) => device.recordType !== "reference")) {
+      throw new Error("The device list source groups or ordering did not pass validation.");
     }
 
     if (data.devices.some((device) =>
-      !device.name || !device.soc || !device.gpu || !Array.isArray(device.sourceUrls) || !device.sourceUrls.length
+      !device.name || !device.manufacturer || !device.soc || !device.gpu || !device.note ||
+      !Array.isArray(device.sourceUrls) || !device.sourceUrls.length ||
+      device.sourceUrls.some((url) => typeof url !== "string" || !/^https?:\/\//i.test(url))
     )) {
-      throw new Error("One or more device entries are missing required details.");
+      throw new Error("One or more device entries are missing required details or valid source links.");
     }
 
     state.devices = data.devices;
