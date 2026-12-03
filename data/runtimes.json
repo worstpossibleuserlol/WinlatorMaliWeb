@@ -46,7 +46,29 @@
           "source_urls": [
             "https://www.winehq.org/"
           ],
-          "delivery": "remote-catalog"
+          "delivery": "remote-catalog",
+          "catalog_packages": [
+            {
+              "id": "wine-11-9-arm64ec",
+              "name": "Wine 11.9 ARM64EC",
+              "catalog_id": "winnative",
+              "architecture": "ARM64EC · Android/Winlator community build",
+              "channel": "Community catalog package",
+              "artifact_type": "windows-runtime",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Wine/wine-11.9-arm64ec.wcp",
+              "note": "Community Android/Winlator package listing. Runtime behavior depends on the container, application and device."
+            },
+            {
+              "id": "wine-11-9-x86-64",
+              "name": "Wine 11.9 x86_64",
+              "catalog_id": "winnative",
+              "architecture": "x86_64 · Box64 path",
+              "channel": "Community catalog package",
+              "artifact_type": "windows-runtime",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Wine/wine-11.9-x86_64.wcp",
+              "note": "Community x86_64 package; requires a compatible x86_64 container and CPU-translation configuration."
+            }
+          ]
         },
         {
           "id": "proton",
@@ -78,7 +100,39 @@
             "https://github.com/ValveSoftware/Proton",
             "https://github.com/ValveSoftware/Proton/releases"
           ],
-          "delivery": "community-catalog-dependent"
+          "delivery": "community-catalog-dependent",
+          "catalog_packages": [
+            {
+              "id": "proton-11-0-5-arm64ec",
+              "name": "Proton 11.0-5 ARM64EC",
+              "catalog_id": "winnative",
+              "architecture": "ARM64EC · Android/Winlator community build",
+              "channel": "Community catalog package",
+              "artifact_type": "windows-runtime",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Proton/Proton-11.0-5-arm64ec.wcp",
+              "note": "Community Winlator package listing. Not an official Valve Android release and not independently tested on a Winlator Mali handset."
+            },
+            {
+              "id": "proton-11-0-5-x86-64",
+              "name": "Proton 11.0-5 x86_64",
+              "catalog_id": "winnative",
+              "architecture": "x86_64 · Box64 path",
+              "channel": "Community catalog package",
+              "artifact_type": "windows-runtime",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Proton/Proton-11.0-5-x86_64.wcp",
+              "note": "Community Winlator package for an x86_64 container path. Not a native ARM64 build; confirm that your selected CPU translation layer supports the target app."
+            },
+            {
+              "id": "proton-11-1-ge-arm64ec-steam",
+              "name": "Proton 11.1 GE ARM64EC Steam",
+              "catalog_id": "winnative",
+              "architecture": "ARM64EC · Android/Winlator community build",
+              "channel": "Community GE-labelled package",
+              "artifact_type": "windows-runtime",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Proton/Proton-11.1-ge-arm64ec-steam.wcp",
+              "note": "Community GE/Steam-labelled Winlator package. This is not a Valve-issued Android runtime and has not been tested on every Mali device."
+            }
+          ]
         }
       ]
     },
@@ -119,7 +173,29 @@
           "source_urls": [
             "https://github.com/ptitSeb/box64"
           ],
-          "delivery": "bundled-app-archives-and-remote-catalog"
+          "delivery": "bundled-app-archives-and-remote-catalog",
+          "catalog_packages": [
+            {
+              "id": "box64-0-4-5-bionic",
+              "name": "Box64 0.4.5 Bionic",
+              "catalog_id": "winnative",
+              "architecture": "ARM64 host · Android Bionic",
+              "channel": "Nightly catalog package",
+              "artifact_type": "cpu-translator",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/bionic-box64-nightly-0.4.5-31e4c36c1/Bionic-Box64-0.4.5-31e4c36c1.wcp",
+              "note": "Community Bionic build. It is an x86-64 CPU translator, not a Wine runtime or GPU driver. Performance is device and workload dependent."
+            },
+            {
+              "id": "box64-0-4-5",
+              "name": "Box64 0.4.5",
+              "catalog_id": "winnative",
+              "architecture": "ARM64 host",
+              "channel": "Nightly catalog package",
+              "artifact_type": "cpu-translator",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/box64-nightly-0.4.5-d4bb630a7/Box64-0.4.5-d4bb630a7.wcp",
+              "note": "Community nightly build. Keep a known-good version available for rollback."
+            }
+          ]
         },
         {
           "id": "wowbox64",
@@ -146,7 +222,19 @@
           "source_urls": [
             "https://github.com/ptitSeb/box64"
           ],
-          "delivery": "bundled-app-archives-and-remote-catalog"
+          "delivery": "bundled-app-archives-and-remote-catalog",
+          "catalog_packages": [
+            {
+              "id": "wowbox64-0-4-5",
+              "name": "WOWBox64 0.4.5",
+              "catalog_id": "winnative",
+              "architecture": "WoW64 support component",
+              "channel": "Nightly catalog package",
+              "artifact_type": "cpu-compatibility",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/wowbox64-nightly-0.4.5-9d0e5b1c0/WOWBox64-0.4.5-9d0e5b1c0.wcp",
+              "note": "Separate WoW64 compatibility component. Its version is independent of the installed Box64 version."
+            }
+          ]
         },
         {
           "id": "fexcore",
@@ -171,7 +259,29 @@
           "source_urls": [
             "https://github.com/FEX-Emu/FEX"
           ],
-          "delivery": "remote-catalog-dependent-no-bundled-archive"
+          "delivery": "remote-catalog-dependent-no-bundled-archive",
+          "catalog_packages": [
+            {
+              "id": "fexcore-2611",
+              "name": "FEXCore 2611",
+              "catalog_id": "winnative",
+              "architecture": "ARM64 host helper",
+              "channel": "Nightly catalog package",
+              "artifact_type": "cpu-translator-support",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-nightly-2611-be66e03d6/FEXCore-2611-be66e03d6.wcp",
+              "note": "Optional FEXCore package. The pinned app recognizes FEXCore but has no bundled FEXCore archive; verify expected library files and package layout."
+            },
+            {
+              "id": "fexcore-2611-unix",
+              "name": "FEXCore 2611 Unix sidecar",
+              "catalog_id": "winnative",
+              "architecture": "ARM64 host helper · Unix sidecar",
+              "channel": "Nightly catalog package",
+              "artifact_type": "cpu-translator-support",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2611-efe2bb7c6/FEXCore-2611-efe2bb7c6-unix.wcp",
+              "note": "Companion package variant. Confirm its pairing and instructions before installation."
+            }
+          ]
         },
         {
           "id": "box86",
@@ -193,7 +303,8 @@
           "source_urls": [
             "https://github.com/ptitSeb/box86"
           ],
-          "delivery": "no-separate-app-package"
+          "delivery": "no-separate-app-package",
+          "catalog_packages": []
         }
       ]
     },
@@ -233,7 +344,29 @@
             "https://github.com/doitsujin/dxvk",
             "https://github.com/FristOneRR/FristOneRR-Panvk-Driver#device-compatibility"
           ],
-          "delivery": "parent-branch-archives-and-remote-catalog"
+          "delivery": "parent-branch-archives-and-remote-catalog",
+          "catalog_packages": [
+            {
+              "id": "dxvk-3-2",
+              "name": "DXVK 3.2",
+              "catalog_id": "bannerlator",
+              "architecture": "Winlator component package",
+              "channel": "Community catalog package",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/The412Banner/Nightlies/releases/download/Dxvk/dxvk-3.2.wcp",
+              "note": "Translates supported Direct3D 8–11 paths to Vulkan. A compatible Vulkan driver and Mali GPU path are required; newer is not automatically better."
+            },
+            {
+              "id": "dxvk-sarek-1-14-1",
+              "name": "DXVK Sarek 1.14.1",
+              "catalog_id": "bannerlator",
+              "architecture": "Winlator component package",
+              "channel": "Community Sarek build",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/The412Banner/Nightlies/releases/download/DXVK-SAREK/dxvk-sarek-v1.14.1.wcp",
+              "note": "Sarek appears in upstream Mali community guidance for selected GPU families. Check the current device-family compatibility table before using it."
+            }
+          ]
         },
         {
           "id": "vkd3d",
@@ -260,7 +393,29 @@
           "source_urls": [
             "https://gitlab.winehq.org/wine/vkd3d"
           ],
-          "delivery": "parent-branch-archives-and-remote-catalog"
+          "delivery": "parent-branch-archives-and-remote-catalog",
+          "catalog_packages": [
+            {
+              "id": "vkd3d-3-1-arm64ec",
+              "name": "VKD3D 3.1 ARM64EC",
+              "catalog_id": "winnative",
+              "architecture": "ARM64EC",
+              "channel": "Nightly catalog package",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/vkd3d-arm64ec-nightly-55efc532/Vkd3d-3.1-arm64ec-55efc532.wcp",
+              "note": "Translates Direct3D 12 to Vulkan. Requires compatible Vulkan features and an ARM64EC-compatible application/runtime path."
+            },
+            {
+              "id": "vkd3d-3-1-x86-64",
+              "name": "VKD3D 3.1 x86_64",
+              "catalog_id": "winnative",
+              "architecture": "x86_64 · Box64 path",
+              "channel": "Nightly catalog package",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/vkd3d-nightly-55efc532/Vkd3d-3.1-55efc532.wcp",
+              "note": "Direct3D 12 to Vulkan. Installing it does not bypass Vulkan feature or Mali driver limitations."
+            }
+          ]
         },
         {
           "id": "d7vk",
@@ -281,7 +436,29 @@
           "source_urls": [
             "https://github.com/AlpyneDreams/d8vk"
           ],
-          "delivery": "remote-catalog-dependent-no-bundled-archive"
+          "delivery": "remote-catalog-dependent-no-bundled-archive",
+          "catalog_packages": [
+            {
+              "id": "d7vk-3-2",
+              "name": "D7VK 3.2",
+              "catalog_id": "winnative",
+              "architecture": "Winlator component package",
+              "channel": "Nightly catalog package",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-nightly-66b1e81aa/D7vk-3.2-66b1e81aa.wcp",
+              "note": "Legacy Direct3D 7 to Vulkan translation path, intended only for software that requires that API."
+            },
+            {
+              "id": "d7vk-3-2-arm64ec",
+              "name": "D7VK 3.2 ARM64EC",
+              "catalog_id": "winnative",
+              "architecture": "ARM64EC",
+              "channel": "Nightly catalog package",
+              "artifact_type": "direct3d-translation",
+              "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-arm64ec-nightly-66b1e81aa/D7vk-3.2-arm64ec-66b1e81aa.wcp",
+              "note": "ARM64EC build variant; not a general fix for all Direct3D applications."
+            }
+          ]
         },
         {
           "id": "wined3d",
@@ -308,7 +485,8 @@
           "source_urls": [
             "https://www.winehq.org/"
           ],
-          "delivery": "parent-branch-archives-not-app-catalog-type"
+          "delivery": "parent-branch-archives-not-app-catalog-type",
+          "catalog_packages": []
         }
       ]
     },
@@ -339,7 +517,8 @@
           "source_urls": [
             "https://github.com/brunodev85/winlator"
           ],
-          "delivery": "device-firmware"
+          "delivery": "device-firmware",
+          "catalog_packages": []
         },
         {
           "id": "panvk-job-manager",
@@ -366,7 +545,20 @@
           "source_urls": [
             "https://github.com/FristOneRR/FristOneRR-Panvk-Driver"
           ],
-          "delivery": "user-imported-community-driver-package"
+          "delivery": "user-imported-community-driver-package",
+          "catalog_packages": [
+            {
+              "id": "fristone-panvk-3-7-0",
+              "name": "FristOneRR PanVK 3.7.0",
+              "catalog_id": "fristone-panvk",
+              "architecture": "Only compatible Mali Job Manager GPU families listed upstream",
+              "channel": "Community Mali driver release",
+              "artifact_type": "mali-vulkan-driver",
+              "url": "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases/download/v3.7.0/PanVK-FristOneRR-V.3.7.0.zip",
+              "checksum_url": "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases/download/v3.7.0/SHA256SUMS_v370.txt",
+              "note": "This is a Mali Vulkan driver package, not Wine, Proton or Box64. Check the exact GPU-family, Android kernel and release device notes before importing."
+            }
+          ]
         },
         {
           "id": "panvk-csf",
@@ -390,7 +582,8 @@
           "source_urls": [
             "https://github.com/zenithblue-oss/panvk-kbase-android"
           ],
-          "delivery": "research-source-only-no-validated-note-edge-package"
+          "delivery": "research-source-only-no-validated-note-edge-package",
+          "catalog_packages": []
         },
         {
           "id": "vortek-gladio",
@@ -415,9 +608,76 @@
           "source_urls": [
             "https://github.com/adesyaefull/WinlatorMaliPlus"
           ],
-          "delivery": "app-submodule-source-integration"
+          "delivery": "app-submodule-source-integration",
+          "catalog_packages": []
         }
       ]
+    }
+  ],
+  "catalog_sources": [
+    {
+      "id": "bannerlator",
+      "name": "Bannerlator Nightlies",
+      "repository_url": "https://github.com/The412Banner/winlator-contents",
+      "catalog_url": "https://raw.githubusercontent.com/The412Banner/winlator-contents/main/contents.json",
+      "app_source": "Wine & Proton Downloader · Bannerlator Nightlies",
+      "contains": [
+        "Wine",
+        "Proton",
+        "Box64",
+        "WOWBox64",
+        "FEXCore",
+        "DXVK",
+        "VKD3D",
+        "D7VK"
+      ],
+      "note": "Community Winlator component catalog. Listings can change; each package still needs an Android architecture and device compatibility check."
+    },
+    {
+      "id": "winnative",
+      "name": "WinNative Components",
+      "repository_url": "https://github.com/nicholasx417/WinNative-Components",
+      "catalog_url": "https://raw.githubusercontent.com/nicholasx417/WinNative-Components/main/contents.json",
+      "app_source": "Wine & Proton Downloader · WinNative Components",
+      "contains": [
+        "Wine",
+        "Proton",
+        "Box64",
+        "WOWBox64",
+        "FEXCore",
+        "DXVK",
+        "VKD3D",
+        "D7VK"
+      ],
+      "note": "Community Winlator component catalog with stable and nightly package variants. Select a package matching the Android/Bionic runtime and target architecture."
+    },
+    {
+      "id": "stevenmxz",
+      "name": "StevenMXZ Contents",
+      "repository_url": "https://github.com/StevenMXZ/Winlator-Contents",
+      "catalog_url": "https://raw.githubusercontent.com/StevenMXZ/Winlator-Contents/main/contents.json",
+      "app_source": "Wine & Proton Downloader · StevenMXZ Contents",
+      "contains": [
+        "Wine",
+        "Proton",
+        "Box64",
+        "WOWBox64",
+        "FEXCore",
+        "DXVK",
+        "VKD3D"
+      ],
+      "note": "Community Winlator content catalog. Package versions and availability are maintained upstream."
+    },
+    {
+      "id": "fristone-panvk",
+      "name": "FristOneRR PanVK releases",
+      "repository_url": "https://github.com/FristOneRR/FristOneRR-Panvk-Driver",
+      "catalog_url": "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases",
+      "app_source": "Mali driver release/import reference",
+      "contains": [
+        "PanVK Job Manager"
+      ],
+      "note": "Community Mali Vulkan driver releases, separate from Wine/Proton/CPU runtimes. Check exact GPU-family and kernel notes before import."
     }
   ]
 }
