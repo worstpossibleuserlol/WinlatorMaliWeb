@@ -1,8 +1,4 @@
 {
-  "schemaVersion": 2,
-  "lastReviewed": "2026-12-03",
-  "deviceCount": 21,
-  "description": "A single numbered list of Mali devices for Winlator compatibility reference.",
   "devices": [
     {
       "number": 1,
@@ -338,6 +334,1270 @@
       "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
+      ]
+    },
+    {
+      "number": 22,
+      "id": "motorola-moto-e20",
+      "name": "Motorola Moto E20",
+      "manufacturer": "Motorola",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 23,
+      "id": "samsung-galaxy-a03",
+      "name": "Samsung Galaxy A03",
+      "manufacturer": "Samsung",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 24,
+      "id": "oukitel-ot5s",
+      "name": "OUKITEL OT5S",
+      "manufacturer": "OUKITEL",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 25,
+      "id": "oukitel-ot11",
+      "name": "OUKITEL OT11",
+      "manufacturer": "OUKITEL",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 26,
+      "id": "htc-a101-plus",
+      "name": "HTC A101 Plus",
+      "manufacturer": "HTC",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 27,
+      "id": "htc-a104",
+      "name": "HTC A104",
+      "manufacturer": "HTC",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 28,
+      "id": "htc-wildfire-e4-plus",
+      "name": "HTC Wildfire E4 Plus",
+      "manufacturer": "HTC",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 29,
+      "id": "blackview-oscal-c70",
+      "name": "Blackview Oscal C70",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 30,
+      "id": "blackview-oscal-pad-16",
+      "name": "Blackview Oscal Pad 16",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 31,
+      "id": "blackview-tab-60",
+      "name": "Blackview Tab 60",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 32,
+      "id": "nokia-g11",
+      "name": "Nokia G11",
+      "manufacturer": "Nokia",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 33,
+      "id": "nokia-g11-plus",
+      "name": "Nokia G11 Plus",
+      "manufacturer": "Nokia",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 34,
+      "id": "nokia-g21",
+      "name": "Nokia G21",
+      "manufacturer": "Nokia",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 35,
+      "id": "nokia-g22",
+      "name": "Nokia G22",
+      "manufacturer": "Nokia",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 36,
+      "id": "itel-p40-plus",
+      "name": "itel P40+",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 37,
+      "id": "itel-p55t",
+      "name": "itel P55T",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 38,
+      "id": "itel-p65c",
+      "name": "itel P65C",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 39,
+      "id": "tecno-spark-8c",
+      "name": "TECNO Spark 8C",
+      "manufacturer": "TECNO",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T606",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T606; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 40,
+      "id": "acer-sospiro-a52-ultra",
+      "name": "Acer Sospiro A52 Ultra",
+      "manufacturer": "Acer",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 41,
+      "id": "acer-sospiro-ax85",
+      "name": "Acer Sospiro AX85",
+      "manufacturer": "Acer",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 42,
+      "id": "blackview-tab-9",
+      "name": "Blackview Tab 9",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 43,
+      "id": "hisense-a5-cc",
+      "name": "Hisense A5 CC",
+      "manufacturer": "Hisense",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 44,
+      "id": "hisense-q5",
+      "name": "Hisense Q5",
+      "manufacturer": "Hisense",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 45,
+      "id": "honor-play-20",
+      "name": "Honor Play 20",
+      "manufacturer": "Honor",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 46,
+      "id": "realme-c21y",
+      "name": "realme C21Y",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 47,
+      "id": "nokia-t20",
+      "name": "Nokia T20",
+      "manufacturer": "Nokia",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T610",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T610; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 48,
+      "id": "realme-c30",
+      "name": "realme C30",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T612",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T612; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 49,
+      "id": "realme-c31",
+      "name": "realme C31",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T612",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T612; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 50,
+      "id": "realme-c33",
+      "name": "realme C33",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T612",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T612; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 51,
+      "id": "realme-narzo-50a-prime",
+      "name": "realme Narzo 50A Prime",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T612",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T612; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 52,
+      "id": "realme-c53",
+      "name": "realme C53",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T612",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T612; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 53,
+      "id": "blu-g45",
+      "name": "BLU G45",
+      "manufacturer": "BLU",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 54,
+      "id": "cubot-note-60",
+      "name": "Cubot Note 60",
+      "manufacturer": "Cubot",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 55,
+      "id": "dcode-bold-3-pro",
+      "name": "Dcode Bold 3 Pro",
+      "manufacturer": "Dcode",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 56,
+      "id": "hmd-luma",
+      "name": "HMD Luma",
+      "manufacturer": "HMD",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 57,
+      "id": "itel-a100-global",
+      "name": "itel A100 (Global)",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 58,
+      "id": "itel-a200",
+      "name": "itel A200",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 59,
+      "id": "itel-a200-plus",
+      "name": "itel A200+",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 60,
+      "id": "itel-p65",
+      "name": "itel P65",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 61,
+      "id": "itel-power-80",
+      "name": "itel Power 80",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 62,
+      "id": "itel-city-100",
+      "name": "itel City 100",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 63,
+      "id": "itel-city-200",
+      "name": "itel City 200",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 64,
+      "id": "xiaomi-poco-c71",
+      "name": "Xiaomi POCO C71",
+      "manufacturer": "Xiaomi",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 65,
+      "id": "xiaomi-poco-c81",
+      "name": "Xiaomi POCO C81",
+      "manufacturer": "Xiaomi",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 66,
+      "id": "tecno-spark-go-1",
+      "name": "TECNO Spark Go 1",
+      "manufacturer": "TECNO",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 67,
+      "id": "xiaomi-redmi-a5",
+      "name": "Xiaomi Redmi A5",
+      "manufacturer": "Xiaomi",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T615",
+      "gpu": "Mali-G57 MP1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T615; the listed graphics processor for that platform is Mali-G57 MP1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 68,
+      "id": "blackview-color-8",
+      "name": "Blackview Color 8",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 69,
+      "id": "blackview-oscal-modern-8",
+      "name": "Blackview Oscal Modern 8",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 70,
+      "id": "blu-bold-k30",
+      "name": "BLU Bold K30",
+      "manufacturer": "BLU",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 71,
+      "id": "coolpad-cool-50",
+      "name": "Coolpad Cool 50",
+      "manufacturer": "Coolpad",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 72,
+      "id": "coolpad-cp12s",
+      "name": "Coolpad CP12S",
+      "manufacturer": "Coolpad",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 73,
+      "id": "cubot-a30",
+      "name": "Cubot A30",
+      "manufacturer": "Cubot",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 74,
+      "id": "itel-s23-plus",
+      "name": "itel S23+",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 75,
+      "id": "realme-c35",
+      "name": "realme C35",
+      "manufacturer": "realme",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T616",
+      "gpu": "Mali-G57 MC1",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T616; the listed graphics processor for that platform is Mali-G57 MC1. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 76,
+      "id": "alldocube-iplay-40",
+      "name": "Alldocube iPlay 40",
+      "manufacturer": "Alldocube",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 77,
+      "id": "cubot-tab-30",
+      "name": "Cubot TAB 30",
+      "manufacturer": "Cubot",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 78,
+      "id": "teclast-m40",
+      "name": "Teclast M40",
+      "manufacturer": "Teclast",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 79,
+      "id": "teclast-t40-plus",
+      "name": "Teclast T40 Plus",
+      "manufacturer": "Teclast",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 80,
+      "id": "zte-blade-v30",
+      "name": "ZTE Blade V30",
+      "manufacturer": "ZTE",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 81,
+      "id": "zte-blade-v40s",
+      "name": "ZTE Blade V40s",
+      "manufacturer": "ZTE",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 82,
+      "id": "zte-blade-v40-pro",
+      "name": "ZTE Blade V40 Pro",
+      "manufacturer": "ZTE",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 83,
+      "id": "zte-axon-20-4g",
+      "name": "ZTE Axon 20 4G",
+      "manufacturer": "ZTE",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 84,
+      "id": "samsung-galaxy-tab-a8",
+      "name": "Samsung Galaxy Tab A8",
+      "manufacturer": "Samsung",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 85,
+      "id": "advan-gx",
+      "name": "Advan GX",
+      "manufacturer": "Advan",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T618",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T618; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 86,
+      "id": "motorola-moto-g20",
+      "name": "Motorola Moto G20",
+      "manufacturer": "Motorola",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T700",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T700; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 87,
+      "id": "motorola-moto-e40",
+      "name": "Motorola Moto E40",
+      "manufacturer": "Motorola",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T700",
+      "gpu": "Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T700; the listed graphics processor for that platform is Mali-G52 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 88,
+      "id": "hisense-p50-5g",
+      "name": "Hisense P50 5G",
+      "manufacturer": "Hisense",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 89,
+      "id": "hisense-h60",
+      "name": "Hisense H60",
+      "manufacturer": "Hisense",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 90,
+      "id": "coolpad-cool-60",
+      "name": "Coolpad Cool 60",
+      "manufacturer": "Coolpad",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 91,
+      "id": "coolpad-q1-ct",
+      "name": "Coolpad Q1-CT",
+      "manufacturer": "Coolpad",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 92,
+      "id": "blackview-rock-2",
+      "name": "Blackview Rock 2",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 93,
+      "id": "blackview-rock-2-pro",
+      "name": "Blackview Rock 2 Pro",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 94,
+      "id": "hmd-crest",
+      "name": "HMD Crest",
+      "manufacturer": "HMD",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T760",
+      "gpu": "Mali-G57 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T760; the listed graphics processor for that platform is Mali-G57 MP4. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 95,
+      "id": "blackview-zeno-10",
+      "name": "Blackview Zeno 10",
+      "manufacturer": "Blackview",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T765",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T765; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 96,
+      "id": "blu-bold-k22",
+      "name": "BLU Bold K22",
+      "manufacturer": "BLU",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T765",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T765; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 97,
+      "id": "hmd-vibe-2-5g",
+      "name": "HMD Vibe 2 5G",
+      "manufacturer": "HMD",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T765",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T765; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 98,
+      "id": "lava-shark",
+      "name": "Lava Shark",
+      "manufacturer": "Lava",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC Tiger T765",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC Tiger T765; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#5G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 99,
+      "id": "itel-super-26-ultra",
+      "name": "itel Super 26 Ultra",
+      "manufacturer": "itel",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC T7300",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC T7300; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
+      ]
+    },
+    {
+      "number": 100,
+      "id": "ulefone-tab-a12-pro",
+      "name": "Ulefone Tab A12 Pro",
+      "manufacturer": "Ulefone",
+      "recordType": "reference",
+      "sourceLabel": "UNISOC device and chipset reference",
+      "soc": "UNISOC T7300",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The UNISOC systems-on-chip reference lists this device with UNISOC T7300; the listed graphics processor for that platform is Mali-G57 MC2. This is a device-identification reference only, not an independent Winlator Mali or PanVK compatibility test. Confirm the exact regional model variant before relying on this profile.",
+      "panvkStatus": "Not independently tested; no PanVK compatibility claim",
+      "sourceUrls": [
+        "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
       ]
     }
   ]
