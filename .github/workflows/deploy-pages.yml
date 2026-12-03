@@ -8,19 +8,14 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out website source
         uses: actions/checkout@v6
@@ -67,7 +62,7 @@ jobs:
           if any(not d.get("name") or not d.get("soc") or not d.get("gpu") or not d.get("sourceUrls") for d in devices):
               raise SystemExit("Each entry must include a device, SoC, GPU and source URL.")
 
-          print("Website validation passed: 20 numbered device entries.")
+          print("Website validation passed: 21 numbered entries (1 project target, 20 community reports).")
           PY
 
       - name: Assemble static website
@@ -84,6 +79,16 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
