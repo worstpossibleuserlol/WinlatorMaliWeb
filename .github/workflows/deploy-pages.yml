@@ -60,12 +60,13 @@ jobs:
               "planner-form", "planner-output", "session-form",
               "session-history", "session-import-file", "diagnosis-symptom",
               "preflight-form", "preflight-result-list", "reading-progress-bar",
+              "lab-entry", "winlator-lab", "lab-exit", "lab-message-text", "lab-challenge", "lab-next-question",
           ]
           missing_sections = [item for item in required_sections if f'id="{item}"' not in html]
           missing_controls = [item for item in required_controls if f'id="{item}"' not in html]
           if missing_sections or missing_controls:
               raise SystemExit("Missing workbench sections or controls: " + ", ".join(missing_sections + missing_controls))
-          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls"):
+          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls", "enterWinlatorLab", "exitWinlatorLab", "nextSecretMessage", "renderMiniChallenge"):
               if marker not in javascript:
                   raise SystemExit("Missing workbench script feature: " + marker)
 
@@ -129,7 +130,11 @@ jobs:
           if not any(item.get("id") == "android-system" and item.get("recommended_default") is True for item in runtime_items):
               raise SystemExit("Runtime catalog must preserve Android System as the recommended graphics default.")
 
-          print("Website validation passed: 100 device entries, 14 runtime components, 17 package links, setup planner, diagnostic helper and local test history.")
+          if "You found this? You're awesome. Also you're cool, User." not in html:
+              raise SystemExit("The site-owner secret message is missing.")
+          if "WineHQ" not in html or "Box64" not in html or "Proton" not in html:
+              raise SystemExit("Winlator Lab runtime fact cards are incomplete.")
+          print("Website validation passed: 100 device entries, 14 runtime components, runtime tools, Winlator Lab and owner message.")
           PY
 
       - name: Assemble static website
