@@ -10,26 +10,37 @@ The goal is to make Mali-device information easier to understand. Mali GPUs cove
 
 | Group | Count | Meaning |
 |---|---:|---|
-| Project-recommended device | 1 | Infinix NOTE Edge; recommended with Android System graphics as the default |
-| Community-reported working devices | 25 | Device/GPU combinations listed as working by the referenced FristOneRR PanVK project |
+| Recommended devices | 10 | One project-selected target plus nine devices selected from upstream community PanVK working reports |
+| Other community-reported working devices | 16 | Remaining entries from the upstream working-device list; not in the ten-device shortlist |
 | Experimental candidates | 50 | Additional device targets; not independently tested by Winlator Mali |
-| **Total listed device entries** | **76** | One project-recommended device, 25 community reports, and 50 experimental candidates |
+| **Total listed device entries** | **76** | Ten recommended, sixteen other community-reported, and fifty experimental entries |
 
-The 25 community-reported devices are presented under the recommended-device section because the upstream PanVK compatibility table marks those device/GPU combinations as working. This is a reference-based recommendation, not a claim that WinlatorMaliWeb has tested every device itself. The Infinix NOTE Edge is listed separately because its recommendation uses Android's built-in System graphics driver, not the optional unvalidated CSF PanVK path.
+The recommendation list distinguishes the Infinix NOTE Edge from the other nine devices. NOTE Edge is a project-selected recommendation using Android System graphics by default; its optional G610 CSF PanVK driver is not validated on that handset. The other nine were selected from device/GPU combinations marked working by FristOneRR PanVK 3.7.0. Those are upstream community reports, not independent testing or certification by Winlator Mali.
 
 ## Recommended devices
 
-### 1. Infinix NOTE Edge (X6887) — project-recommended
+The following is the ten-device recommendation shortlist. Android System graphics remains the default baseline in the project profiles. The nine PanVK entries below were selected because the upstream compatibility table reports their device/GPU combinations as working; exact firmware and game compatibility can still vary.
 
-| Device | SoC | GPU | Default graphics path |
-|---|---|---|---|
-| **Infinix NOTE Edge (X6887)** | MediaTek Dimensity 7100 | Arm Mali-G610 (MC2 reported) | **Android System graphics driver** |
+| No. | Device | SoC | Mali GPU | Basis / notes |
+|---:|---|---|---|---|
+| 1 | Infinix NOTE Edge (X6887) | MediaTek Dimensity 7100 | Mali-G610 (MC2 reported) | Project-selected; Android System graphics default; CSF PanVK unvalidated |
+| 2 | Infinix NOTE 50 Pro | MediaTek Helio G100 Ultimate | Mali-G57 MC2 | Upstream PanVK reports working |
+| 3 | Infinix NOTE 30 5G | MediaTek Dimensity 6080 | Mali-G57 MC2 | Upstream PanVK reports working |
+| 4 | TECNO CAMON 20 Pro 5G | MediaTek Dimensity 8050 | Mali-G77 MC9 | Upstream PanVK reports working |
+| 5 | POCO X3 GT | MediaTek Dimensity 1100 | Mali-G77 MC9 | Upstream PanVK reports working |
+| 6 | Samsung Galaxy S21 (Exynos variant) | Samsung Exynos 2100 | Mali-G78 MP14 | Upstream PanVK reports working; PANVK_ATOM_STRIDE=56 |
+| 7 | Redmi Note 12 Pro 5G | MediaTek Dimensity 1080 | Mali-G68 MC4 | Upstream PanVK reports working |
+| 8 | Samsung Galaxy M33 5G | Samsung Exynos 1280 | Mali-G68 MP4 | Upstream PanVK reports working |
+| 9 | Samsung Galaxy Tab S9 FE+ | Samsung Exynos 1380 | Mali-G68 MP5 | Upstream PanVK reports working |
+| 10 | Samsung Galaxy A54 5G | Samsung Exynos 1380 | Mali-G68 MP5 | Upstream PanVK reports working; PANVK_ATOM_STRIDE=56 |
 
-The Infinix NOTE Edge is included as a project-recommended device target. Keep the built-in Android System graphics driver as its default graphics path. The reported Mali-G610 GPU belongs to the newer CSF-capable GPU generation; however, the optional G610 CSF PanVK path remains a candidate and has not been validated on this exact handset. The recommendation does **not** certify the optional PanVK driver, and it does not mean that every game has been tested on the phone.
+**Infinix NOTE Edge details:** Its reported Mali-G610 maps to the CSF-capable generation, but its optional G610 CSF PanVK path remains unvalidated on this exact handset. Use Android System graphics by default. This recommendation does not certify the optional driver or every game.
 
-### 2. Community-reported working PanVK devices
+**Model-specific PanVK notes:** The Samsung Galaxy S21 recommendation applies to the Exynos 2100 variant, not Snapdragon models. The upstream table specifies `PANVK_ATOM_STRIDE=56` for Galaxy S21 and Galaxy A54 5G. Do not apply a model-specific environment variable to unrelated devices.
 
-The following 25 devices are listed as working in the referenced **FristOneRR PanVK 3.7.0** compatibility table. The upstream project also lists Winlator Mali 1.2+ with Adrenotools in its supported-app information. Device results can still vary with software versions and settings.
+## Other community-reported working devices
+
+These 16 named entries remain in the upstream community compatibility list, but are not part of the ten-device recommendation shortlist.
 
 | Device | SoC | Mali GPU | Upstream report |
 |---|---|---|---|
@@ -38,19 +49,10 @@ The following 25 devices are listed as working in the referenced **FristOneRR Pa
 | Samsung Galaxy A17 4G | MediaTek Helio G99 | Mali-G57 MC2 | Upstream reports working |
 | realme 10 4G | MediaTek Helio G99 | Mali-G57 MC2 | Upstream reports working |
 | POCO M5 | MediaTek Helio G99 | Mali-G57 MC2 | Upstream reports working |
-| Infinix NOTE 50 Pro | MediaTek Helio G100 Ultimate | Mali-G57 MC2 | Upstream reports working |
-| Infinix NOTE 30 5G | MediaTek Dimensity 6080 | Mali-G57 MC2 | Upstream reports working |
 | Samsung Galaxy A15 5G | MediaTek Dimensity 6100+ | Mali-G57 MC2 | Upstream reports working |
 | vivo Y29s | MediaTek Dimensity 6300 | Mali-G57 MC2 | Upstream reports working |
 | Redmi Note 11 SE 5G | MediaTek Dimensity 700 | Mali-G57 MC2 | Upstream reports working |
 | TECNO Spark 10C | Unisoc T606 | Mali-G57 MP1 | Upstream reports working |
-| TECNO CAMON 20 Pro 5G | MediaTek Dimensity 8050 | Mali-G77 MC9 | Upstream reports working |
-| POCO X3 GT | MediaTek Dimensity 1100 | Mali-G77 MC9 | Upstream reports working |
-| Samsung Galaxy S21 (Exynos) | Samsung Exynos 2100 | Mali-G78 MP14 | Upstream reports working; upstream specifies PANVK_ATOM_STRIDE=56 |
-| Redmi Note 12 Pro 5G | MediaTek Dimensity 1080 | Mali-G68 MC4 | Upstream reports working |
-| Samsung Galaxy M33 5G | Samsung Exynos 1280 | Mali-G68 MP4 | Upstream reports working |
-| Samsung Galaxy Tab S9 FE+ | Samsung Exynos 1380 | Mali-G68 MP5 | Upstream reports working |
-| Samsung Galaxy A54 5G | Samsung Exynos 1380 | Mali-G68 MP5 | Upstream reports working; upstream specifies PANVK_ATOM_STRIDE=56 |
 | Samsung Galaxy A26 5G | Samsung Exynos 1380 | Mali-G68 MP5 | Upstream reports working |
 | Redmi Note 10S | MediaTek Helio G95 | Mali-G76 MC4 | Upstream reports working |
 | POCO M5s | MediaTek Helio G95 | Mali-G76 MC4 | Upstream reports working |
@@ -58,8 +60,6 @@ The following 25 devices are listed as working in the referenced **FristOneRR Pa
 | OPPO A38 | MediaTek Helio G85 | Mali-G52 MC2 | Upstream reports working |
 | Redmi 13C | MediaTek Helio G85 | Mali-G52 MC2 | Upstream reports working |
 | RGVITA tablet | Unisoc T618 | Mali-G52 MC2 | Upstream reports working |
-
-**Important limitations:** The upstream list reports a working PanVK device/GPU combination. It does not certify all games, all Android firmware versions, or all Winlator configurations. The Samsung Galaxy S21 and Galaxy A54 entries include an upstream-specific `PANVK_ATOM_STRIDE=56` note. The TECNO CAMON 17 Pro entry is limited to DXVK 1.x according to the upstream table. Check the current upstream documentation before changing driver or DXVK settings.
 
 ## Experimental devices
 
