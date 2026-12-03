@@ -5,6 +5,9 @@ const state = {
   sort: "number",
   query: "",
   activeDevice: null,
+  category: "all",
+  saved: new Set(),
+  compared: new Set(),
   file: null
 };
 
@@ -17,6 +20,15 @@ const manufacturerFilter = $("#manufacturer-filter");
 const sortOrder = $("#sort-order");
 const menuToggle = $("#menu-toggle");
 const siteNav = $("#site-nav");
+const compareDialog = $("#compare-dialog");
+const savedStorageKey = "winlator-mali-saved-devices";
+
+try {
+  const stored = JSON.parse(localStorage.getItem(savedStorageKey) || "[]");
+  if (Array.isArray(stored)) state.saved = new Set(stored.filter((id) => typeof id === "string"));
+} catch {
+  state.saved = new Set();
+}
 
 function gpuFamily(gpu) {
   const match = String(gpu || "").match(/(G\d{2,3}|T\d{3}|\b\d{3}\b)/i);
@@ -41,7 +53,9 @@ function matches(device) {
   const family = gpuFamily(device.gpu);
   const gpuMatches = state.gpu === "all" || family === state.gpu;
   const manufacturerMatches = state.manufacturer === "all" || device.manufacturer === state.manufacturer;
-  return gpuMatches && manufacturerMatches && (!query || searchableText(device).includes(query));
+  const categoryMatches = state.category === "all" ||
+    (state.category === "saved" ? state.saved.has(device.id) : device.recordType === state.category);
+  return gpuMatches && manufacturerMatches && categoryMatches && (!query || searchableText(device).includes(query));
 }
 
 function addText(parent, tag, className, content) {
@@ -122,10 +136,28 @@ function createDeviceRow(device) {
   chip.title = device.sourceLabel || "";
   row.append(source);
 
-  const details = addText(row, "button", "row-details", "Details");
+  const actions = document.createElement("div");
+  actions.className = "row-actions";
+  const saved = state.saved.has(device.id);
+  const save = addText(actions, "button", "row-save", saved ? "★" : "☆");
+  save.type = "button";
+  save.setAttribute("aria-pressed", String(saved));
+  save.setAttribute("aria-label", (saved ? "Remove " : "Save ") + device.name + (saved ? " from saved devices" : " to saved devices"));
+  save.title = saved ? "Saved on this device" : "Save this device";
+  save.addEventListener("click", () => toggleSaved(device));
+
+  const compared = state.compared.has(device.id);
+  const compare = addText(actions, "button", "row-compare", compared ? "Selected" : "Compare");
+  compare.type = "button";
+  compare.setAttribute("aria-pressed", String(compared));
+  compare.setAttribute("aria-label", (compared ? "Remove " : "Add ") + device.name + (compared ? " from" : " to") + " comparison");
+  compare.addEventListener("click", () => toggleCompared(device));
+
+  const details = addText(actions, "button", "row-details", "Details");
   details.type = "button";
   details.setAttribute("aria-label", "Open details for " + device.name);
   details.addEventListener("click", () => showDetails(device));
+  row.append(actions);
 
   return row;
 }
@@ -147,6 +179,8 @@ function render() {
   }
 
   grid.replaceChildren(fragment);
+  updateCategoryUI();
+  updateCompareUI();
   $("#visible-count").textContent = String(visible.length);
   $("#results-label").textContent = visible.length === state.devices.length
     ? "Showing all " + state.devices.length + " entries"
@@ -195,6 +229,7 @@ function clearFilters() {
   gpuFilter.value = "all";
   manufacturerFilter.value = "all";
   sortOrder.value = "number";
+  state.category = "all";
   updateFilters();
   searchInput.focus();
 }
@@ -242,6 +277,142 @@ document.addEventListener("keydown", (event) => {
 $("#dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
+});
+
+
+function categoryDevices(category) {
+  if (category === "all") return state.devices.length;
+  if (category === "saved") return state.devices.filter((device) => state.saved.has(device.id)).length;
+  return state.devices.filter((device) => device.recordType === category).length;
+}
+
+function categoryDescription(category) {
+  const descriptions = {
+    all: "All devices. Save useful entries to build a shortlist for later.",
+    project: "The main Winlator Mali target. This is the project's own focus device, not a general compatibility promise.",
+    upstream: "These devices appear in an upstream PanVK community list. That is not the same as a Winlator Mali test.",
+    report: "These reports help identify the phone, chipset and GPU. They do not confirm that Winlator or a driver works.",
+    saved: "Your personal shortlist. Saved devices are kept only in this browser on this device."
+  };
+  return descriptions[category] || descriptions.all;
+}
+
+function updateCategoryUI() {
+  document.querySelectorAll("[data-category]").forEach((button) => {
+    const active = button.dataset.category === state.category;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("[data-category-count]").forEach((node) => {
+    node.textContent = String(categoryDevices(node.dataset.categoryCount));
+  });
+  $("#category-description").textContent = categoryDescription(state.category);
+}
+
+function saveSavedDevices() {
+  try {
+    localStorage.setItem(savedStorageKey, JSON.stringify([...state.saved]));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function toggleSaved(device) {
+  if (state.saved.has(device.id)) state.saved.delete(device.id);
+  else state.saved.add(device.id);
+  const persisted = saveSavedDevices();
+  $("#compare-status").textContent = persisted
+    ? (state.saved.has(device.id) ? "Added to your saved devices." : "Removed from your saved devices.")
+    : "Your browser blocked saving. This change may not remain after closing the page.";
+  render();
+}
+
+function updateCompareUI() {
+  $("#compare-count").textContent = String(state.compared.size);
+  $("#compare-open").disabled = state.compared.size < 2;
+  if (state.compared.size === 0) $("#compare-status").textContent = "Select up to 3 devices to compare.";
+  else if (state.compared.size === 1) $("#compare-status").textContent = "Choose one more device to compare.";
+  else $("#compare-status").textContent = state.compared.size + " devices selected. You can compare up to 3.";
+}
+
+function toggleCompared(device) {
+  if (state.compared.has(device.id)) {
+    state.compared.delete(device.id);
+  } else if (state.compared.size >= 3) {
+    $("#compare-status").textContent = "You can compare up to 3 devices at a time.";
+    return;
+  } else {
+    state.compared.add(device.id);
+  }
+  render();
+}
+
+function reportTypeLabel(device) {
+  return device.recordType === "project" ? "Project target"
+    : device.recordType === "upstream" ? "PanVK community report" : "Device report";
+}
+
+function openComparison() {
+  const selected = state.devices.filter((device) => state.compared.has(device.id));
+  if (selected.length < 2 || selected.length > 3) return;
+  const wrap = $("#compare-table-wrap");
+  wrap.replaceChildren();
+  const table = document.createElement("table");
+  table.className = "compare-table";
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  const blank = document.createElement("th");
+  blank.scope = "col";
+  blank.textContent = "Details";
+  headRow.append(blank);
+  selected.forEach((device) => {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = device.name;
+    headRow.append(th);
+  });
+  head.append(headRow);
+  table.append(head);
+  const body = document.createElement("tbody");
+  const fields = [
+    ["Manufacturer", (d) => d.manufacturer],
+    ["System-on-chip", (d) => d.soc],
+    ["Mali GPU", (d) => d.gpu],
+    ["Category", reportTypeLabel],
+    ["Default graphics", (d) => d.defaultGraphicsDriver || "Android System"],
+    ["Driver / compatibility status", (d) => d.panvkStatus || "Not specified"],
+    ["Notes", (d) => d.note || "No additional notes."]
+  ];
+  fields.forEach(([label, value]) => {
+    const row = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = label;
+    row.append(th);
+    selected.forEach((device) => {
+      const td = document.createElement("td");
+      td.textContent = value(device);
+      row.append(td);
+    });
+    body.append(row);
+  });
+  table.append(body);
+  wrap.append(table);
+  if (typeof compareDialog.showModal === "function") compareDialog.showModal();
+}
+
+document.querySelectorAll("[data-category]").forEach((button) => {
+  button.addEventListener("click", () => {
+    state.category = button.dataset.category;
+    render();
+  });
+});
+$("#compare-open").addEventListener("click", openComparison);
+$("#compare-close").addEventListener("click", () => compareDialog.close());
+$("#compare-done").addEventListener("click", () => compareDialog.close());
+compareDialog.addEventListener("click", (event) => {
+  if (event.target === compareDialog) compareDialog.close();
 });
 
 async function loadDevices() {
