@@ -48,6 +48,13 @@ jobs:
 
           html = Path("index.html").read_text(encoding="utf-8")
           javascript = Path("assets/app.js").read_text(encoding="utf-8")
+          stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
+          if '<strong id="hero-total">100</strong><span>device profiles</span>' not in html:
+              raise SystemExit("Hero device count label or markup regressed.")
+          if "letter-spacing: .055em;" not in stylesheet or "min-width: 3.12ch;" not in stylesheet:
+              raise SystemExit("Hero count digit spacing styles are missing.")
+          if "background: var(--line);" not in stylesheet or ".reading-progress span {" not in stylesheet:
+              raise SystemExit("Reading progress indicator styling is incomplete.")
           required_sections = ["workbench", "diagnostics"]
           required_controls = [
               "planner-form", "planner-output", "session-form",
