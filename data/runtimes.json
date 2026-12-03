@@ -110,7 +110,7 @@
               "channel": "Community catalog package",
               "artifact_type": "windows-runtime",
               "url": "https://github.com/nicholasx417/WinNative-Components/releases/download/Proton/Proton-11.0-5-arm64ec.wcp",
-              "note": "Community Winlator package listing. Not an official Valve Android release and not independently tested on a Winlator Mali handset."
+              "note": "Community Winlator package listing. not an official Valve Android release and not independently tested on a Winlator Mali handset."
             },
             {
               "id": "proton-11-0-5-x86-64",
