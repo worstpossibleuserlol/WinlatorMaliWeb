@@ -654,15 +654,18 @@ svg { display: block; }
 
 
 /* Refinements: clearer hero count, responsive pre-flight checker and subtle motion. */
-.summary-total { column-gap: 17px; }
+.summary-total { column-gap: 26px; }
 .summary-total strong {
   display: inline-block;
   min-width: 3.12ch;
-  letter-spacing: .025em;
+  letter-spacing: .055em;
+  margin-right: 8px;
+  flex: 0 0 auto;
+  white-space: nowrap;
   font-kerning: none;
   font-feature-settings: "tnum" 1;
 }
-.summary-total span { padding-bottom: 7px; }
+.summary-total span { padding-bottom: 7px; flex: 1 1 auto; min-width: 0; }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 3px solid rgba(7, 135, 191, .32);
@@ -689,7 +692,7 @@ svg { display: block; }
   height: 3px;
   overflow: hidden;
   pointer-events: none;
-  background: transparent;
+  background: var(--line);
 }
 .reading-progress span {
   display: block;
