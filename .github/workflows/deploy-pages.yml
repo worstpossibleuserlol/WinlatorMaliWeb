@@ -62,14 +62,14 @@ jobs:
               raise SystemExit("The project target must be the first entry.")
           if any(d.get("recordType") != "upstream" for d in devices[1:21]):
               raise SystemExit("Entries 2–21 must be upstream community reports.")
-          if any(d.get("recordType") != "reference" for d in devices[21:]):
-              raise SystemExit("Entries 22–100 must be device reference profiles.")
+          if any(d.get("recordType") != "report" for d in devices[21:]):
+              raise SystemExit("Entries 22–100 must be device reports.")
           if any(not d.get("name") or not d.get("manufacturer") or not d.get("soc") or not d.get("gpu") or not d.get("note") or not d.get("sourceUrls") for d in devices):
               raise SystemExit("Each entry must include a device, manufacturer, SoC, GPU, note and source URL.")
           if any(not isinstance(url, str) or not url.startswith(("https://", "http://")) for d in devices for url in d.get("sourceUrls", [])):
               raise SystemExit("Every source URL must be an HTTP(S) URL.")
 
-          print("Website validation passed: 100 numbered entries (1 project target, 20 community reports, 79 reference profiles).")
+          print("Website validation passed: 100 numbered entries (1 project target, 20 community reports, 79 device reports).")
           PY
 
       - name: Assemble static website
