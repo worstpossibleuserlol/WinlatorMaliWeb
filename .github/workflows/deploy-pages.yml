@@ -51,8 +51,8 @@ jobs:
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
           if '<strong id="hero-total">100</strong><span>device profiles</span>' not in html:
               raise SystemExit("Hero device count label or markup regressed.")
-          if "letter-spacing: .055em;" not in stylesheet or "min-width: 3.12ch;" not in stylesheet:
-              raise SystemExit("Hero count digit spacing styles are missing.")
+          if "letter-spacing: normal;" not in stylesheet or ".summary-total { gap: 12px; column-gap: 12px; }" not in stylesheet:
+              raise SystemExit("Hero count must use normal digit spacing and a compact label gap.")
           if "background: var(--line);" not in stylesheet or ".reading-progress span {" not in stylesheet:
               raise SystemExit("Reading progress indicator styling is incomplete.")
           required_sections = ["workbench", "diagnostics"]
@@ -132,7 +132,7 @@ jobs:
 
           if "You found this? You're awesome. Also you're cool, User." not in html:
               raise SystemExit("The site-owner secret message is missing.")
-          if "WineHQ" not in html or "Box64" not in html or "Proton" not in html:
+          if "winehq.org/about" not in html or "Box64" not in html or "Proton" not in html:
               raise SystemExit("Winlator Lab runtime fact cards are incomplete.")
           print("Website validation passed: 100 device entries, 14 runtime components, runtime tools, Winlator Lab and owner message.")
           PY
