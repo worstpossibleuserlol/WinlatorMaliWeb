@@ -23,6 +23,8 @@ const siteNav = $("#site-nav");
 const runtimeGrid = $("#runtime-grid");
 const runtimeSearch = $("#runtime-search");
 const runtimeFilters = $("#runtime-filters");
+const runtimeCatalogSourceList = $("#runtime-catalog-source-list");
+let runtimeCatalogSources = [];
 let runtimeGroups = [];
 let runtimeCategory = "all";
 const compareDialog = $("#compare-dialog");
@@ -712,6 +714,55 @@ function createRuntimeCard(item) {
     card.append(versionList);
   }
 
+  const packages = Array.isArray(item.catalog_packages) ? item.catalog_packages : [];
+  const packageHeading = addText(card, "strong", "runtime-package-heading",
+    packages.length ? "Community packages listed" : "Package availability");
+  if (packages.length) {
+    const packageList = document.createElement("div");
+    packageList.className = "runtime-package-list";
+    packages.forEach((pkg) => {
+      const packageCard = document.createElement("div");
+      packageCard.className = "runtime-package";
+      const packageCopy = document.createElement("div");
+      packageCopy.className = "runtime-package-copy";
+      addText(packageCopy, "strong", "", pkg.name);
+      addText(packageCopy, "small", "", pkg.architecture + " · " + pkg.channel);
+      addText(packageCopy, "p", "", pkg.note);
+      const packageActions = document.createElement("div");
+      packageActions.className = "runtime-package-actions";
+      const catalog = runtimeCatalogSources.find((source) => source.id === pkg.catalog_id);
+      if (catalog) {
+        const sourceLink = document.createElement("a");
+        sourceLink.href = catalog.repository_url;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Catalog ↗";
+        packageActions.append(sourceLink);
+      }
+      const download = document.createElement("a");
+      download.className = "runtime-package-download";
+      download.href = pkg.url;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      download.textContent = pkg.artifact_type === "mali-vulkan-driver" ? "Open driver ZIP ↗" : "Open package ↗";
+      packageActions.append(download);
+      if (pkg.checksum_url) {
+        const checksum = document.createElement("a");
+        checksum.href = pkg.checksum_url;
+        checksum.target = "_blank";
+        checksum.rel = "noopener noreferrer";
+        checksum.textContent = "SHA-256 list ↗";
+        packageActions.append(checksum);
+      }
+      packageCard.append(packageCopy, packageActions);
+      packageList.append(packageCard);
+    });
+    card.append(packageHeading, packageList);
+  } else {
+    packageHeading.classList.add("runtime-package-empty");
+    addText(card, "p", "runtime-package-empty-note", "No direct package link is listed here. Check the configured community catalogs for current availability.");
+  }
+
   const notes = Array.isArray(item.notes) ? item.notes : [];
   if (notes.length) {
     const list = document.createElement("ul");
@@ -734,6 +785,36 @@ function createRuntimeCard(item) {
   return card;
 }
 
+
+function renderRuntimeCatalogSources() {
+  runtimeCatalogSourceList.replaceChildren();
+  runtimeCatalogSources.forEach((source) => {
+    const row = document.createElement("article");
+    row.className = "runtime-catalog-source";
+    const copy = document.createElement("div");
+    copy.className = "runtime-catalog-source-copy";
+    addText(copy, "strong", "", source.name);
+    addText(copy, "small", "", source.app_source);
+    addText(copy, "p", "", source.note);
+    const actions = document.createElement("div");
+    actions.className = "runtime-catalog-source-actions";
+    const catalogLink = document.createElement("a");
+    catalogLink.href = source.catalog_url;
+    catalogLink.target = "_blank";
+    catalogLink.rel = "noopener noreferrer";
+    catalogLink.textContent = source.id === "fristone-panvk" ? "Browse releases ↗" : "Open contents.json ↗";
+    actions.append(catalogLink);
+    const repositoryLink = document.createElement("a");
+    repositoryLink.href = source.repository_url;
+    repositoryLink.target = "_blank";
+    repositoryLink.rel = "noopener noreferrer";
+    repositoryLink.textContent = "Repository ↗";
+    actions.append(repositoryLink);
+    row.append(copy, actions);
+    runtimeCatalogSourceList.append(row);
+  });
+}
+
 function renderRuntimes() {
   const query = (runtimeSearch.value || "").trim().toLowerCase();
   const items = getRuntimeItems().filter((item) => {
@@ -741,7 +822,8 @@ function renderRuntimes() {
     const haystack = [
       item.name, item.role, item.categoryTitle, item.status_label,
       item.app_integration, item.package_source,
-      ...(item.package_versions || []), ...(item.notes || [])
+      ...(item.package_versions || []), ...(item.notes || []),
+      ...(item.catalog_packages || []).flatMap((pkg) => [pkg.name, pkg.architecture, pkg.channel, pkg.note, pkg.catalog_id])
     ].join(" ").toLowerCase();
     return categoryMatches && (!query || haystack.includes(query));
   });
@@ -761,13 +843,26 @@ async function loadRuntimes() {
     if (!response.ok) throw new Error("Could not load runtime catalog (HTTP " + response.status + ").");
     const data = await response.json();
     const groups = data.groups;
-    if (data.schema_version !== 1 || !Array.isArray(groups) || groups.length !== 4) {
+    const catalogSources = data.catalog_sources;
+    if (data.schema_version !== 1 || !Array.isArray(groups) || groups.length !== 4 || !Array.isArray(catalogSources) || catalogSources.length !== 4) {
       throw new Error("Runtime catalog failed its category validation.");
     }
     const items = groups.flatMap((group) => group.items || []);
     const ids = items.map((item) => item.id);
     if (items.length !== 14 || new Set(ids).size !== ids.length) {
       throw new Error("Runtime catalog failed its 14-entry integrity check.");
+    }
+    const catalogSourceIds = catalogSources.map((source) => source.id);
+    if (new Set(catalogSourceIds).size !== catalogSourceIds.length || catalogSources.some((source) =>
+      !source.name || !source.app_source || !/^https:\/\//i.test(source.repository_url) || !/^https:\/\//i.test(source.catalog_url))) {
+      throw new Error("Runtime catalog source links failed validation.");
+    }
+    const packages = items.flatMap((item) => item.catalog_packages || []);
+    const packageIds = packages.map((pkg) => pkg.id);
+    if (new Set(packageIds).size !== packageIds.length || packages.some((pkg) =>
+      !pkg.name || !catalogSourceIds.includes(pkg.catalog_id) || !/^https:\/\//i.test(pkg.url) ||
+      (pkg.checksum_url && !/^https:\/\//i.test(pkg.checksum_url)))) {
+      throw new Error("Runtime package options failed validation.");
     }
     if (items.some((item) => !item.name || !item.role || !item.status_label ||
       !Array.isArray(item.source_urls) ||
@@ -781,11 +876,14 @@ async function loadRuntimes() {
       throw new Error("Runtime catalog is missing a required runtime or the Android System default.");
     }
     runtimeGroups = groups;
+    runtimeCatalogSources = catalogSources;
+    renderRuntimeCatalogSources();
     renderRuntimeFilters();
     renderRuntimes();
   } catch (error) {
     runtimeGrid.setAttribute("aria-busy", "false");
     runtimeGrid.replaceChildren();
+    runtimeCatalogSourceList.replaceChildren();
     addText(runtimeGrid, "p", "loading-row", error.message + " Please refresh the website.");
     $("#runtime-results-label").textContent = "Runtime catalog unavailable";
     $("#runtime-total").textContent = "—";
