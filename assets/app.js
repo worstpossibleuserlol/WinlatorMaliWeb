@@ -1069,7 +1069,7 @@ try {
 }
 
 function populateWorkbenchDeviceOptions() {
-  ["planner-device", "session-device"].forEach((id) => {
+  ["planner-device", "session-device", "preflight-device"].forEach((id) => {
     const select = document.getElementById(id);
     if (!select) return;
     const previous = select.value;
@@ -1514,3 +1514,187 @@ document.getElementById("session-import-file").addEventListener("change", async 
 });
 
 renderWorkbenchRecords();
+
+
+// Compatibility pre-flight: consistency checks and missing-evidence prompts only.
+const preflightForm = document.getElementById("preflight-form");
+const preflightResults = document.getElementById("preflight-results");
+const preflightReport = document.getElementById("preflight-report");
+let latestPreflightReport = "";
+
+function runPreflightCheck() {
+  const value = (id) => document.getElementById(id).value;
+  const device = state.devices.find((item) => item.id === value("preflight-device"));
+  if (!device) {
+    document.getElementById("preflight-status").textContent = "Choose a device from the loaded directory.";
+    return;
+  }
+
+  const architecture = value("preflight-architecture");
+  const api = value("preflight-api");
+  const wrapper = value("preflight-wrapper");
+  const translator = value("preflight-translator");
+  const driver = value("preflight-driver");
+  const warnings = [];
+  const completed = [];
+
+  if (architecture === "Not confirmed" || architecture === "Multiple architectures") {
+    warnings.push(["RESEARCH", "Application architecture is not pinned to one target. Check the publisher's requirements before selecting a CPU translation path."]);
+  } else {
+    completed.push(["CHECKED", "Application architecture recorded as " + architecture + ". Confirm it against the publisher's documentation."]);
+  }
+
+  if (architecture === "x86-64" && translator === "Not selected") {
+    warnings.push(["MISSING", "A CPU translation component has not been selected for this x86-64 application plan. Check the exact app build and its supported translation path."]);
+  } else if (architecture === "x86 (32-bit)") {
+    warnings.push(["VERIFY", "Confirm how the exact Winlator Mali build handles 32-bit x86 code. Do not assume that choosing a 64-bit translator alone covers every 32-bit requirement."]);
+  } else if (architecture === "ARM64 / ARM64EC" && translator !== "Not selected") {
+    warnings.push(["REVIEW", "Confirm that the selected x86 translation component is actually required for this ARM64 / ARM64EC application."]);
+  } else if (translator !== "Not selected") {
+    completed.push(["RECORDED", "CPU translation selection recorded as " + translator + ". This does not verify its version or compatibility."]);
+  } else {
+    warnings.push(["MISSING", "No CPU translation component is recorded. Check whether this application needs one in the selected runtime."]);
+  }
+
+  if (api === "Direct3D 12" && wrapper !== "VKD3D / VKD3D-Proton") {
+    warnings.push(["MISMATCH", "The selected API is Direct3D 12, but the selected wrapper is not VKD3D / VKD3D-Proton. Verify the application's actual API and its documented translation path."]);
+  } else if (api === "Direct3D 7" && !["D7VK", "WineD3D"].includes(wrapper)) {
+    warnings.push(["MISMATCH", "The selected API is Direct3D 7. Check whether D7VK or the application's documented WineD3D path is appropriate; the current wrapper selection does not match that common route."]);
+  } else if (["Direct3D 8 / 9", "Direct3D 10 / 11"].includes(api) && !["DXVK", "WineD3D"].includes(wrapper)) {
+    warnings.push(["MISMATCH", "The selected API is Direct3D 8–11. Check whether DXVK or WineD3D is the intended path; the chosen wrapper is not the usual pairing for this API range."]);
+  } else if (api === "Direct3D 12") {
+    completed.push(["PAIRING", "Direct3D 12 and VKD3D are paired in this plan. This is a configuration consistency check, not a device compatibility result."]);
+  } else if (api === "Direct3D 7" && ["D7VK", "WineD3D"].includes(wrapper)) {
+    completed.push(["PAIRING", "Direct3D 7 and the selected wrapper are a plausible route to investigate. Check the exact application and package notes."]);
+  } else if (["Direct3D 8 / 9", "Direct3D 10 / 11"].includes(api) && ["DXVK", "WineD3D"].includes(wrapper)) {
+    completed.push(["PAIRING", "The selected wrapper is a common route for this Direct3D range. Confirm version requirements and renderer support."]);
+  } else if (["OpenGL", "Vulkan"].includes(api)) {
+    if (["DXVK", "VKD3D / VKD3D-Proton", "D7VK"].includes(wrapper)) {
+      warnings.push(["REVIEW", "The chosen API is " + api + ", while the selected wrapper translates a Direct3D path. Confirm which graphics API the application actually uses."]);
+    } else {
+      completed.push(["API", "The selected API is " + api + ". Record the actual renderer and extension requirements during testing."]);
+    }
+  } else {
+    warnings.push(["RESEARCH", "Graphics API or wrapper pairing is not fully specified. Check the application's documentation before testing."]);
+  }
+
+  if (driver === "PanVK CSF research path") {
+    warnings.push(["CAUTION", "PanVK CSF is a research driver path. It is not a validated compatibility result for this device; keep Android System as the baseline and verify exact GPU, kernel and userspace requirements."]);
+  } else if (driver === "PanVK Job Manager community build") {
+    warnings.push(["CAUTION", "PanVK Job Manager is a community driver path. Check the exact GPU-family list, kernel interface, release notes and checksum before considering an import."]);
+  } else if (driver === "Vortek / Gladio path") {
+    warnings.push(["REVIEW", "Vortek / Gladio behavior depends on the host graphics API and device integration. Record the exact build and verify the path on the target device."]);
+  } else if (driver === "Android System (baseline)") {
+    completed.push(["BASELINE", "Android System is selected as the baseline graphics path."]);
+  } else {
+    warnings.push(["MISSING", "Graphics driver path is not confirmed. Record the exact active driver before testing."]);
+  }
+
+  const evidenceChecks = [
+    ["SOURCE", "Application requirements checked", document.getElementById("preflight-source").checked],
+    ["BACKUP", "Clean container or restore path prepared", document.getElementById("preflight-backup").checked],
+    ["LOGS", "Relevant logs can be collected", document.getElementById("preflight-logs").checked]
+  ];
+  evidenceChecks.forEach(([tag, label, checked]) => {
+    if (checked) completed.push([tag, label + "."]);
+    else warnings.push(["TODO", label + " — mark this only after it is actually prepared."]);
+  });
+
+  const resultList = document.getElementById("preflight-result-list");
+  resultList.replaceChildren();
+  const allRows = warnings.map((item) => ({kind:"warning", tag:item[0], text:item[1]}))
+    .concat(completed.map((item) => ({kind:"good", tag:item[0], text:item[1]})));
+  allRows.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "preflight-result-item " + (item.kind === "warning" ? "is-warning" : "is-good");
+    addText(row, "span", "", item.tag);
+    addText(row, "p", "", item.text);
+    resultList.append(row);
+  });
+
+  const resultTitle = document.getElementById("preflight-result-title");
+  const resultSummary = document.getElementById("preflight-result-summary");
+  const resultLabel = document.getElementById("preflight-result-label");
+  resultTitle.textContent = warnings.length ? "Review before testing" : "Preparation checks recorded";
+  resultSummary.textContent = completed.length + " recorded checks · " + warnings.length + " items to review";
+  resultLabel.textContent = warnings.length ? "REVIEW" : "CHECKS RECORDED";
+  resultLabel.className = "preflight-result-label " + (warnings.length ? "has-warnings" : "ready-checks");
+
+  const category = device.recordType === "project" ? "Project target"
+    : device.recordType === "upstream" ? "Upstream community report" : "Hardware-identification report";
+  latestPreflightReport = [
+    "# Winlator Mali compatibility pre-flight",
+    "",
+    "- Date: " + new Date().toISOString(),
+    "- Device: " + device.name,
+    "- SoC: " + device.soc,
+    "- GPU: " + device.gpu,
+    "- Directory record type: " + category,
+    "- Application architecture: " + architecture,
+    "- Graphics API: " + api,
+    "- Graphics wrapper: " + wrapper,
+    "- CPU translation: " + translator,
+    "- Mali graphics path: " + driver,
+    "",
+    "## Items to review",
+    ...(warnings.length ? warnings.map((item) => "- [" + item[0] + "] " + item[1]) : ["- No automated consistency warning was raised."]),
+    "",
+    "## Recorded checks",
+    ...(completed.length ? completed.map((item) => "- [" + item[0] + "] " + item[1]) : ["- None recorded."]),
+    "",
+    "## Scope",
+    "This is a planning and consistency report, not a compatibility certification, benchmark, driver detector or package verifier.",
+    "",
+    "## Device source links",
+    ...(Array.isArray(device.sourceUrls) ? device.sourceUrls.map((url) => "- " + url) : ["- No source link listed"])
+  ].join("\n");
+
+  preflightReport.value = latestPreflightReport;
+  preflightReport.hidden = true;
+  preflightResults.hidden = false;
+  document.getElementById("preflight-status").textContent = warnings.length
+    ? "Pre-flight finished. Review the cautions and missing evidence below."
+    : "Pre-flight finished. Your selected checks are recorded; compatibility is still unverified.";
+}
+
+preflightForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  runPreflightCheck();
+});
+preflightForm.addEventListener("reset", () => {
+  preflightResults.hidden = true;
+  document.getElementById("preflight-status").textContent = "Pre-flight check reset.";
+  latestPreflightReport = "";
+});
+document.getElementById("preflight-copy").addEventListener("click", async () => {
+  const ok = await copyWorkbenchText(latestPreflightReport, document.getElementById("preflight-status"), "Pre-flight report copied.");
+  if (!ok) {
+    preflightReport.hidden = false;
+    preflightReport.focus();
+    preflightReport.select();
+  }
+});
+document.getElementById("preflight-download").addEventListener("click", () => {
+  const ok = downloadWorkbenchFile("winlator-mali-preflight.md", latestPreflightReport, "text/markdown;charset=utf-8");
+  document.getElementById("preflight-status").textContent = ok ? "Pre-flight report download prepared." : "Could not create the download. Copy the report instead.";
+});
+
+// Reading progress and quick return-to-top control.
+const progressBar = document.getElementById("reading-progress-bar");
+const backToTop = document.getElementById("back-to-top-fab");
+let scrollUpdatePending = false;
+function updateReadingControls() {
+  const scrollingRange = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollingRange > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollingRange)) : 0;
+  progressBar.style.transform = "scaleX(" + progress + ")";
+  backToTop.classList.toggle("is-visible", window.scrollY > 520);
+  scrollUpdatePending = false;
+}
+window.addEventListener("scroll", () => {
+  if (scrollUpdatePending) return;
+  scrollUpdatePending = true;
+  window.requestAnimationFrame(updateReadingControls);
+}, { passive: true });
+window.addEventListener("resize", updateReadingControls, { passive: true });
+backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+updateReadingControls();
