@@ -78,6 +78,24 @@ jobs:
           runtime_ids = [item.get("id") for item in runtime_items]
           if len(runtime_items) != 14 or any(not isinstance(item, str) or not item for item in runtime_ids) or len(set(runtime_ids)) != len(runtime_ids):
               raise SystemExit("Runtime catalog must contain 14 entries with unique IDs.")
+          catalog_sources = runtime_catalog.get("catalog_sources")
+          if not isinstance(catalog_sources, list) or len(catalog_sources) != 4:
+              raise SystemExit("Runtime catalog must list four configured package sources.")
+          catalog_ids = [source.get("id") for source in catalog_sources]
+          if any(not isinstance(item, str) or not item for item in catalog_ids) or len(set(catalog_ids)) != len(catalog_ids):
+              raise SystemExit("Runtime catalog source IDs must be unique.")
+          if any(not source.get("name") or not source.get("repository_url") or not source.get("catalog_url") or not source.get("app_source") for source in catalog_sources):
+              raise SystemExit("Each catalog source needs a name, repository, catalog URL and app source label.")
+          if any(not url.startswith("https://") for source in catalog_sources for url in (source.get("repository_url", ""), source.get("catalog_url", ""))):
+              raise SystemExit("Runtime catalog source links must use HTTPS.")
+          packages = [package for item in runtime_items for package in item.get("catalog_packages", [])]
+          package_ids = [package.get("id") for package in packages]
+          if len(packages) != 17 or any(not isinstance(item, str) or not item for item in package_ids) or len(set(package_ids)) != len(package_ids):
+              raise SystemExit("Runtime catalog must contain 17 package links with unique IDs.")
+          if any(not package.get("name") or package.get("catalog_id") not in catalog_ids or not package.get("architecture") or not package.get("channel") or not package.get("note") or not package.get("url") for package in packages):
+              raise SystemExit("Each package entry must include a source, architecture, channel, note and URL.")
+          if any(not package.get("url", "").startswith("https://") or (package.get("checksum_url") and not package["checksum_url"].startswith("https://")) for package in packages):
+              raise SystemExit("Runtime package and checksum links must use HTTPS.")
           if any(not item.get("name") or not item.get("role") or not item.get("status_label") or not item.get("source_urls") for item in runtime_items):
               raise SystemExit("Each runtime entry must include a name, role, status label and source URL.")
           if any(not isinstance(url, str) or not url.startswith("https://") for item in runtime_items for url in item.get("source_urls", [])):
