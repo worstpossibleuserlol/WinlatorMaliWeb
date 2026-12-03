@@ -127,8 +127,8 @@ async function loadDevices() {
     const response = await fetch("./data/devices.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Could not load device data (HTTP " + response.status + ").");
     const data = await response.json();
-    if (!Array.isArray(data.devices) || data.devices.length !== 20) {
-      throw new Error("The device list did not pass its 20-entry integrity check.");
+    if (!Array.isArray(data.devices) || data.devices.length !== 21) {
+      throw new Error("The device list did not pass its 21-entry integrity check.");
     }
     const numbers = data.devices.map((device) => device.number);
     if (numbers.some((number, index) => number !== index + 1)) {
