@@ -48,12 +48,12 @@ jobs:
 
           catalog = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
           devices = catalog.get("devices")
-          if not isinstance(devices, list) or len(devices) != 20:
-              raise SystemExit("Device list must contain exactly 20 entries.")
+          if not isinstance(devices, list) or len(devices) != 21:
+              raise SystemExit("Device list must contain exactly 21 entries.")
 
           numbers = [device.get("number") for device in devices]
-          if numbers != list(range(1, 21)):
-              raise SystemExit("Device list must be numbered consecutively from 1 to 20.")
+          if numbers != list(range(1, 22)):
+              raise SystemExit("Device list must be numbered consecutively from 1 to 21.")
 
           ids = [device.get("id") for device in devices]
           if any(not isinstance(item, str) or not item for item in ids):
