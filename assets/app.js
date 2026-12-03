@@ -1698,3 +1698,193 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateReadingControls, { passive: true });
 backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 updateReadingControls();
+
+
+// Winlator Lab entry/exit: logo tap fades between the home site and hidden Lab.
+const labEntry = document.getElementById("lab-entry");
+const winlatorLab = document.getElementById("winlator-lab");
+const labExit = document.getElementById("lab-exit");
+const labReturnHome = document.getElementById("lab-return-home");
+let labCloseTimer = null;
+let labReturnFocus = null;
+
+function enterWinlatorLab() {
+  if (!winlatorLab || !labEntry || winlatorLab.classList.contains("is-active")) return;
+  if (labCloseTimer) {
+    window.clearTimeout(labCloseTimer);
+    labCloseTimer = null;
+  }
+  labReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : labEntry;
+  winlatorLab.hidden = false;
+  winlatorLab.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lab-open");
+  labEntry.setAttribute("aria-expanded", "true");
+  window.requestAnimationFrame(() => {
+    winlatorLab.classList.add("is-active");
+    labExit.focus({ preventScroll: true });
+  });
+}
+
+function exitWinlatorLab() {
+  if (!winlatorLab || winlatorLab.hidden || !winlatorLab.classList.contains("is-active")) return;
+  winlatorLab.classList.remove("is-active");
+  winlatorLab.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lab-open");
+  labEntry.setAttribute("aria-expanded", "false");
+  labCloseTimer = window.setTimeout(() => {
+    winlatorLab.hidden = true;
+    labCloseTimer = null;
+    if (labReturnFocus && labReturnFocus.isConnected) {
+      labReturnFocus.focus({ preventScroll: true });
+    } else {
+      labEntry.focus({ preventScroll: true });
+    }
+  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 420);
+}
+
+labEntry.addEventListener("click", enterWinlatorLab);
+labExit.addEventListener("click", exitWinlatorLab);
+labReturnHome.addEventListener("click", exitWinlatorLab);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !winlatorLab.hidden) {
+    event.preventDefault();
+    exitWinlatorLab();
+  }
+});
+
+// Secret messages rotate locally. The supplied user message is first and unchanged.
+const labMessages = [
+  { text: "You found this? You're awesome. Also you're cool, User.", author: "A NOTE FROM THE COMMUNITY" },
+  { text: "One clean baseline beats five mystery tweaks.", author: "A DEBUGGING REMINDER" },
+  { text: "A black screen is a clue, not a verdict. Check the logs.", author: "FROM THE TROUBLESHOOTING DESK" },
+  { text: "Make every test repeatable. Future you will appreciate it.", author: "FROM THE LAB ARCHIVE" },
+  { text: "A package that installs is only the beginning of the test.", author: "A RUNTIME REMINDER" },
+  { text: "Keep experimenting. Keep your backups. Keep your notes.", author: "FROM WINLATOR MALI" }
+];
+let currentLabMessage = 0;
+function nextSecretMessage() {
+  currentLabMessage = (currentLabMessage + 1) % labMessages.length;
+  const message = labMessages[currentLabMessage];
+  const textNode = document.getElementById("lab-message-text");
+  textNode.classList.add("is-changing");
+  window.setTimeout(() => {
+    textNode.textContent = message.text;
+    document.getElementById("lab-message-author").textContent = message.author;
+    textNode.classList.remove("is-changing");
+  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 150);
+}
+document.getElementById("lab-next-message").addEventListener("click", nextSecretMessage);
+
+// Three-question runtime challenge. Answers are educational, not a compatibility test.
+const labQuestions = [
+  {
+    question: "Which component provides Windows API compatibility?",
+    options: ["Wine", "Box64", "PanVK"],
+    answer: 0,
+    correct: "Correct. Wine provides the Windows API compatibility layer.",
+    wrong: "Not quite. Wine is the Windows API compatibility layer."
+  },
+  {
+    question: "What is Box64 mainly designed to run on a supported 64-bit ARM Linux host?",
+    options: ["x86-64 Linux programs", "Android APKs", "Mali GPU firmware"],
+    answer: 0,
+    correct: "Correct. Box64 translates x86-64 Linux programs for supported non-x86-64 hosts.",
+    wrong: "Not quite. Box64 is for x86-64 Linux programs on supported non-x86-64 systems."
+  },
+  {
+    question: "Proton is Valve's compatibility tool intended for use with which client?",
+    options: ["Steam", "A standalone Android launcher", "The Android system settings"],
+    answer: 0,
+    correct: "Correct. Proton is Valve's Steam Play compatibility tool based on Wine and additional components.",
+    wrong: "Not quite. Valve describes Proton as a compatibility tool for Steam Play."
+  }
+];
+let labQuestionIndex = 0;
+let labScore = 0;
+let labAnswered = false;
+
+function renderMiniChallenge() {
+  const question = labQuestions[labQuestionIndex];
+  const options = document.getElementById("lab-answer-grid");
+  document.getElementById("lab-question-count").textContent =
+    "QUESTION " + String(labQuestionIndex + 1).padStart(2, "0") + " / " + String(labQuestions.length).padStart(2, "0");
+  document.getElementById("lab-question").textContent = question.question;
+  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / " + labQuestions.length;
+  document.getElementById("lab-challenge-progress").style.width =
+    ((labQuestionIndex + (labAnswered ? 1 : 0)) / labQuestions.length * 100) + "%";
+  document.getElementById("lab-answer-feedback").textContent = "Choose an answer to continue.";
+  document.getElementById("lab-answer-feedback").className = "lab-answer-feedback";
+  const next = document.getElementById("lab-next-question");
+  next.disabled = true;
+  next.textContent = labQuestionIndex === labQuestions.length - 1 ? "See result" : "Next question →";
+  options.replaceChildren();
+  question.options.forEach((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "lab-answer";
+    button.dataset.answer = String(index);
+    button.textContent = label;
+    button.addEventListener("click", () => answerMiniChallenge(index));
+    options.append(button);
+  });
+  labAnswered = false;
+}
+
+function answerMiniChallenge(choice) {
+  if (labAnswered) return;
+  labAnswered = true;
+  const question = labQuestions[labQuestionIndex];
+  const correct = choice === question.answer;
+  if (correct) labScore += 1;
+  document.querySelectorAll("#lab-answer-grid .lab-answer").forEach((button, index) => {
+    button.disabled = true;
+    if (index === question.answer) button.classList.add("is-correct");
+    else if (index === choice) button.classList.add("is-wrong");
+  });
+  const feedback = document.getElementById("lab-answer-feedback");
+  feedback.textContent = correct ? question.correct : question.wrong;
+  feedback.classList.add(correct ? "is-correct" : "is-wrong");
+  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / " + labQuestions.length;
+  document.getElementById("lab-challenge-progress").style.width =
+    ((labQuestionIndex + 1) / labQuestions.length * 100) + "%";
+  document.getElementById("lab-next-question").disabled = false;
+}
+
+function advanceMiniChallenge() {
+  if (!labAnswered) return;
+  if (labQuestionIndex < labQuestions.length - 1) {
+    labQuestionIndex += 1;
+    renderMiniChallenge();
+    return;
+  }
+
+  const options = document.getElementById("lab-answer-grid");
+  options.replaceChildren();
+  document.getElementById("lab-question-count").textContent = "CHALLENGE COMPLETE";
+  document.getElementById("lab-question").textContent =
+    labScore === 3 ? "Perfect run. Runtime knowledge unlocked." :
+    labScore === 2 ? "Nice work. You know your runtime layers." :
+    "Good first run. The Lab notes have the answers.";
+  const feedback = document.getElementById("lab-answer-feedback");
+  feedback.textContent = "Final score: " + labScore + " / " + labQuestions.length + ". Run it again whenever you want.";
+  feedback.className = "lab-answer-feedback is-correct";
+  document.getElementById("lab-challenge-progress").style.width = "100%";
+  const next = document.getElementById("lab-next-question");
+  next.disabled = false;
+  next.textContent = "Try again";
+  next.dataset.restart = "true";
+}
+
+document.getElementById("lab-next-question").addEventListener("click", () => {
+  const next = document.getElementById("lab-next-question");
+  if (next.dataset.restart === "true") {
+    labQuestionIndex = 0;
+    labScore = 0;
+    next.dataset.restart = "false";
+    renderMiniChallenge();
+    return;
+  }
+  advanceMiniChallenge();
+});
+renderMiniChallenge();
