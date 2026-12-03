@@ -57,7 +57,7 @@
             <span class="summary-date">UPDATED 03 DEC 2026</span>
           </div>
           <div class="summary-total"><strong id="hero-total">100</strong><span>numbered entries</span></div>
-          <p>100 searchable device profiles: 1 project target, 20 upstream PanVK reports and 79 chipset-reference profiles. The latter are identification data, not confirmed compatibility results.</p>
+          <p>100 searchable device profiles: 1 project target, 20 upstream PanVK reports and 79 device reports. The 79 device reports identify hardware only; they are not confirmed compatibility results.</p>
           <div class="summary-divider"></div>
           <div class="summary-detail">
             <div>
@@ -75,8 +75,8 @@
 
     <section class="quick-facts" aria-label="Reference notes">
       <div class="page-wrap quick-facts-inner">
-        <div><span class="fact-mark">01</span><span>Device-specific notes</span></div>
-        <div><span class="fact-mark">02</span><span>Upstream sources linked</span></div>
+        <div><span class="fact-mark">01</span><span>100 device reports</span></div>
+        <div><span class="fact-mark">02</span><span>Live filters and CSV export</span></div>
         <div><span class="fact-mark">03</span><span>Local SHA-256 checker</span></div>
       </div>
     </section>
@@ -107,6 +107,23 @@
             <option value="all">All Mali GPUs</option>
           </select>
         </label>
+        <label class="manufacturer-filter">
+          <span class="sr-only">Filter by manufacturer</span>
+          <select id="manufacturer-filter">
+            <option value="all">All manufacturers</option>
+          </select>
+        </label>
+        <label class="sort-filter">
+          <span class="sr-only">Sort device results</span>
+          <select id="sort-order">
+            <option value="number">Default order</option>
+            <option value="name">Name A–Z</option>
+            <option value="manufacturer">Manufacturer A–Z</option>
+            <option value="soc">Chipset A–Z</option>
+            <option value="gpu">GPU A–Z</option>
+          </select>
+        </label>
+        <button id="export-csv" class="utility-button" type="button">Export CSV</button>
         <button id="clear-filters" class="clear-button" type="button">Clear</button>
       </div>
 
@@ -126,7 +143,7 @@
 
       <div class="directory-footnote">
         <span class="info-mark" aria-hidden="true">i</span>
-        <p><strong>Read the source label.</strong> #1 is the Winlator Mali project target. #2–21 are upstream PanVK community reports. #22–100 are device/chipset reference profiles only; they are not verified Winlator or PanVK compatibility results.</p>
+        <p><strong>Read the source label.</strong> #1 is the Winlator Mali project target. #2–21 are upstream PanVK community reports. #22–100 are device reports sourced from chipset listings. They identify hardware and do not claim Winlator or PanVK compatibility.</p>
       </div>
 
       <div class="empty-state" id="empty-state" hidden>
@@ -286,9 +303,13 @@
       <div><span>System-on-chip</span><strong id="dialog-soc"></strong></div>
       <div><span>Mali GPU</span><strong id="dialog-gpu"></strong></div>
       <div><span>Default graphics</span><strong id="dialog-driver"></strong></div>
-      <div><span>PanVK reference</span><strong id="dialog-panvk"></strong></div>
+      <div><span>Driver / compatibility status</span><strong id="dialog-panvk"></strong></div>
     </div>
     <p class="dialog-note" id="dialog-note"></p>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="copy-device-report" type="button">Copy device report</button>
+      <span id="report-copy-status" role="status" aria-live="polite"></span>
+    </div>
     <div class="dialog-sources" id="dialog-sources"></div>
   </dialog>
 
