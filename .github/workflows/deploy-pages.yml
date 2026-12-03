@@ -52,12 +52,13 @@ jobs:
           required_controls = [
               "planner-form", "planner-output", "session-form",
               "session-history", "session-import-file", "diagnosis-symptom",
+              "preflight-form", "preflight-result-list", "reading-progress-bar",
           ]
           missing_sections = [item for item in required_sections if f'id="{item}"' not in html]
           missing_controls = [item for item in required_controls if f'id="{item}"' not in html]
           if missing_sections or missing_controls:
               raise SystemExit("Missing workbench sections or controls: " + ", ".join(missing_sections + missing_controls))
-          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv"):
+          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls"):
               if marker not in javascript:
                   raise SystemExit("Missing workbench script feature: " + marker)
 
