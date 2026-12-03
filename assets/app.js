@@ -20,6 +20,11 @@ const manufacturerFilter = $("#manufacturer-filter");
 const sortOrder = $("#sort-order");
 const menuToggle = $("#menu-toggle");
 const siteNav = $("#site-nav");
+const runtimeGrid = $("#runtime-grid");
+const runtimeSearch = $("#runtime-search");
+const runtimeFilters = $("#runtime-filters");
+let runtimeGroups = [];
+let runtimeCategory = "all";
 const compareDialog = $("#compare-dialog");
 const savedStorageKey = "winlator-mali-saved-devices";
 
@@ -650,6 +655,145 @@ $("#copy-device-report").addEventListener("click", async () => {
     status.textContent = "Clipboard unavailable. Open a source link to view the report.";
   }
 });
+
+
+function getRuntimeItems() {
+  return runtimeGroups.flatMap((group) => group.items.map((item) => ({ ...item, categoryTitle: group.title, categoryId: group.id })));
+}
+
+function renderRuntimeFilters() {
+  runtimeFilters.replaceChildren();
+  const groups = [{ id: "all", title: "All components", items: getRuntimeItems() }, ...runtimeGroups];
+  for (const group of groups) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "runtime-filter" + (runtimeCategory === group.id ? " is-active" : "");
+    button.dataset.runtimeCategory = group.id;
+    button.setAttribute("aria-pressed", String(runtimeCategory === group.id));
+    button.append(document.createTextNode(group.title + " "));
+    const count = document.createElement("span");
+    count.textContent = String(group.items.length);
+    button.append(count);
+    button.addEventListener("click", () => {
+      runtimeCategory = group.id;
+      renderRuntimeFilters();
+      renderRuntimes();
+    });
+    runtimeFilters.append(button);
+  }
+}
+
+function createRuntimeCard(item) {
+  const card = document.createElement("article");
+  card.className = "runtime-card";
+  card.setAttribute("role", "listitem");
+
+  const top = document.createElement("div");
+  top.className = "runtime-card-top";
+  const category = document.createElement("span");
+  category.className = "runtime-category-label";
+  category.textContent = item.categoryTitle;
+  const status = document.createElement("span");
+  status.className = "runtime-status runtime-status-" + item.status;
+  status.textContent = item.status_label;
+  top.append(category, status);
+  card.append(top);
+
+  addText(card, "h3", "", item.name);
+  addText(card, "p", "runtime-role", item.role);
+  addText(card, "p", "", item.app_integration);
+  addText(card, "p", "", "Availability: " + item.package_source);
+
+  const versions = Array.isArray(item.package_versions) ? item.package_versions : [];
+  if (versions.length) {
+    const versionList = document.createElement("div");
+    versionList.className = "runtime-version-list";
+    versions.forEach((version) => addText(versionList, "span", "runtime-version", version));
+    card.append(versionList);
+  }
+
+  const notes = Array.isArray(item.notes) ? item.notes : [];
+  if (notes.length) {
+    const list = document.createElement("ul");
+    list.className = "runtime-notes";
+    notes.forEach((note) => addText(list, "li", "", note));
+    card.append(list);
+  }
+
+  const links = document.createElement("div");
+  links.className = "runtime-source-links";
+  (item.source_urls || []).forEach((url, index) => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.source_urls.length > 1 ? "Source " + (index + 1) + " ↗" : "Open upstream source ↗";
+    links.append(link);
+  });
+  card.append(links);
+  return card;
+}
+
+function renderRuntimes() {
+  const query = (runtimeSearch.value || "").trim().toLowerCase();
+  const items = getRuntimeItems().filter((item) => {
+    const categoryMatches = runtimeCategory === "all" || item.categoryId === runtimeCategory;
+    const haystack = [
+      item.name, item.role, item.categoryTitle, item.status_label,
+      item.app_integration, item.package_source,
+      ...(item.package_versions || []), ...(item.notes || [])
+    ].join(" ").toLowerCase();
+    return categoryMatches && (!query || haystack.includes(query));
+  });
+
+  const fragment = document.createDocumentFragment();
+  items.forEach((item) => fragment.append(createRuntimeCard(item)));
+  runtimeGrid.replaceChildren(fragment);
+  runtimeGrid.setAttribute("aria-busy", "false");
+  $("#runtime-results-label").textContent = "Showing " + items.length + " of " + getRuntimeItems().length + " components";
+  $("#runtime-total").textContent = String(getRuntimeItems().length);
+  if (!items.length) addText(runtimeGrid, "p", "loading-row", "No matching runtime components. Try another category or search.");
+}
+
+async function loadRuntimes() {
+  try {
+    const response = await fetch("./data/runtimes.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load runtime catalog (HTTP " + response.status + ").");
+    const data = await response.json();
+    const groups = data.groups;
+    if (data.schema_version !== 1 || !Array.isArray(groups) || groups.length !== 4) {
+      throw new Error("Runtime catalog failed its category validation.");
+    }
+    const items = groups.flatMap((group) => group.items || []);
+    const ids = items.map((item) => item.id);
+    if (items.length !== 14 || new Set(ids).size !== ids.length) {
+      throw new Error("Runtime catalog failed its 14-entry integrity check.");
+    }
+    if (items.some((item) => !item.name || !item.role || !item.status_label ||
+      !Array.isArray(item.source_urls) ||
+      item.source_urls.some((url) => typeof url !== "string" || !/^https:\/\//i.test(url)))) {
+      throw new Error("Runtime catalog contains incomplete entries or invalid source links.");
+    }
+    if (!items.some((item) => item.id === "proton") ||
+        !items.some((item) => item.id === "box64") ||
+        !items.some((item) => item.id === "wine") ||
+        !items.some((item) => item.id === "android-system" && item.recommended_default === true)) {
+      throw new Error("Runtime catalog is missing a required runtime or the Android System default.");
+    }
+    runtimeGroups = groups;
+    renderRuntimeFilters();
+    renderRuntimes();
+  } catch (error) {
+    runtimeGrid.setAttribute("aria-busy", "false");
+    runtimeGrid.replaceChildren();
+    addText(runtimeGrid, "p", "loading-row", error.message + " Please refresh the website.");
+    $("#runtime-results-label").textContent = "Runtime catalog unavailable";
+    $("#runtime-total").textContent = "—";
+  }
+}
+
+runtimeSearch.addEventListener("input", renderRuntimes);
+loadRuntimes();
 
 function setHashResult(message, kind = "") {
   const result = $("#hash-result");
