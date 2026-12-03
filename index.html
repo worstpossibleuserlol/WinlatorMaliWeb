@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8fb">
-  <meta name="description" content="A practical, source-linked device guide and graphics notes for Winlator on Android devices with Mali GPUs.">
+  <meta name="description" content="A source-linked Winlator Mali reference with device profiles, runtime packages, diagnostics, local setup tools and test history.">
   <meta property="og:title" content="Winlator Mali — Device guide">
-  <meta property="og:description" content="Browse device notes, Mali GPU details and practical graphics guidance for Winlator on Android.">
+  <meta property="og:description" content="Browse Mali device notes, runtime packages, interactive diagnostics and private local testing tools.">
   <meta property="og:type" content="website">
   <title>Winlator Mali — Device guide</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -35,6 +35,7 @@
         <a href="#troubleshooting">Help</a>
         <a href="#glossary">Glossary</a>
         <a href="#report-builder">Report</a>
+        <a href="#workbench">Workbench</a>
         <a href="#verify">File check</a>
         <a href="#about">About</a>
         <a class="nav-github" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -395,6 +396,36 @@
           </div>
         </div>
 
+
+        <div class="diagnostic-tool">
+          <div class="diagnostic-tool-heading">
+            <div>
+              <p class="card-kicker">INTERACTIVE DIAGNOSTIC</p>
+              <h3>Follow the symptom, not a random tweak.</h3>
+              <p>Choose the closest symptom to get a focused evidence checklist and sensible first checks.</p>
+            </div>
+          </div>
+          <label class="diagnostic-select">What is going wrong?
+            <select id="diagnosis-symptom">
+              <option value="">Choose a symptom…</option>
+              <option value="startup">The app or container will not start</option>
+              <option value="black-screen">Black screen or missing window</option>
+              <option value="graphics">Visual glitches or missing textures</option>
+              <option value="performance">Stuttering or inconsistent performance</option>
+              <option value="input-audio">Audio or controller input is missing</option>
+              <option value="download">Runtime package download or installation fails</option>
+              <option value="restart">It works once, then fails after restart</option>
+            </select>
+          </label>
+          <div class="diagnostic-output" id="diagnostic-output" aria-live="polite">
+            <p class="empty-history">Choose a symptom to see the checks.</p>
+          </div>
+          <div class="tool-actions">
+            <button class="button button-secondary" id="diagnostic-copy" type="button" disabled>Copy diagnostic checklist</button>
+            <span class="tool-status" id="diagnostic-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
         <div class="troubleshooting-list">
           <article class="troubleshooting-item">
             <div class="trouble-symptom">
@@ -649,6 +680,200 @@
         </div>
       </form>
       <p class="fine-print">Before sharing logs, remove account names, email addresses, tokens, private file paths and other personal information. A report is only evidence for the exact configuration it describes.</p>
+    </section>
+
+
+    <section class="page-wrap section-block" id="workbench">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LOCAL WORKBENCH</p>
+          <h2>Plan, record and learn from every test.</h2>
+          <p class="section-lead">Build a reusable setup worksheet and keep a private history of what you tested. Both tools run in this browser; nothing is uploaded automatically.</p>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <article class="tool-panel" id="setup-planner">
+          <div class="tool-panel-heading">
+            <span class="tool-number">01</span>
+            <div>
+              <p class="card-kicker">SETUP PLANNER</p>
+              <h3>Container setup worksheet</h3>
+              <p>Record the runtime choices you intend to test, then download a Markdown checklist. This is a planning document, not an automatic compatibility recommendation.</p>
+            </div>
+          </div>
+          <form id="planner-form" class="tool-form">
+            <label>Device
+              <select id="planner-device" required>
+                <option value="">Loading device directory…</option>
+              </select>
+            </label>
+            <label>Windows application or game
+              <input id="planner-app" type="text" maxlength="120" required placeholder="Name of the application">
+            </label>
+            <div class="tool-form-grid">
+              <label>Application architecture
+                <select id="planner-architecture">
+                  <option value="Not confirmed">Not confirmed</option>
+                  <option value="x86 (32-bit)">x86 (32-bit)</option>
+                  <option value="x86-64">x86-64</option>
+                  <option value="ARM64 / ARM64EC">ARM64 / ARM64EC</option>
+                  <option value="Multiple architectures">Multiple architectures</option>
+                </select>
+              </label>
+              <label>Windows compatibility layer
+                <select id="planner-layer">
+                  <option value="Not selected">Not selected</option>
+                  <option value="Wine">Wine</option>
+                  <option value="Proton community package">Proton community package</option>
+                </select>
+              </label>
+              <label>CPU translation component
+                <select id="planner-translator">
+                  <option value="Not selected">Not selected</option>
+                  <option value="Box64">Box64</option>
+                  <option value="WOWBox64">WOWBox64</option>
+                  <option value="FEXCore">FEXCore</option>
+                  <option value="Other / not confirmed">Other / not confirmed</option>
+                </select>
+              </label>
+              <label>Graphics driver path
+                <select id="planner-driver">
+                  <option value="Android System (baseline)">Android System (baseline)</option>
+                  <option value="PanVK Job Manager community build">PanVK Job Manager community build</option>
+                  <option value="PanVK CSF research path">PanVK CSF research path</option>
+                  <option value="Vortek / Gladio path">Vortek / Gladio path</option>
+                  <option value="Not confirmed">Not confirmed</option>
+                </select>
+              </label>
+              <label>Application graphics API
+                <select id="planner-api">
+                  <option value="Not confirmed">Not confirmed</option>
+                  <option value="Direct3D 8 / 9">Direct3D 8 / 9</option>
+                  <option value="Direct3D 10 / 11">Direct3D 10 / 11</option>
+                  <option value="Direct3D 12">Direct3D 12</option>
+                  <option value="OpenGL">OpenGL</option>
+                  <option value="Vulkan">Vulkan</option>
+                  <option value="Multiple / unknown">Multiple / unknown</option>
+                </select>
+              </label>
+              <label>Graphics translation layer
+                <select id="planner-wrapper">
+                  <option value="Not selected">Not selected</option>
+                  <option value="DXVK">DXVK</option>
+                  <option value="VKD3D / VKD3D-Proton">VKD3D / VKD3D-Proton</option>
+                  <option value="D7VK">D7VK</option>
+                  <option value="WineD3D">WineD3D</option>
+                  <option value="No translation layer / unknown">No translation layer / unknown</option>
+                </select>
+              </label>
+            </div>
+            <label>Resolution / display mode to test
+              <input id="planner-resolution" type="text" maxlength="100" placeholder="e.g. windowed, 1280 × 720">
+            </label>
+            <label>Extra notes
+              <textarea id="planner-notes" rows="3" maxlength="1000" placeholder="Record the source of each choice, known requirements or questions to investigate…"></textarea>
+            </label>
+            <div class="tool-actions">
+              <button class="button button-primary" type="submit">Generate worksheet</button>
+              <button class="button button-secondary" type="reset">Reset planner</button>
+            </div>
+            <p class="tool-status" id="planner-status" role="status" aria-live="polite">Choose a device and application to start.</p>
+            <div class="generated-panel" id="planner-output-wrap" hidden>
+              <div class="generated-panel-heading">
+                <strong>Setup worksheet</strong>
+                <span>Markdown · generated locally</span>
+              </div>
+              <textarea id="planner-output" rows="22" readonly spellcheck="false" aria-label="Generated setup worksheet"></textarea>
+              <div class="tool-actions">
+                <button class="button button-secondary" id="planner-copy" type="button">Copy worksheet</button>
+                <button class="button button-secondary" id="planner-download" type="button">Download .md</button>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <article class="tool-panel" id="test-logbook">
+          <div class="tool-panel-heading">
+            <span class="tool-number">02</span>
+            <div>
+              <p class="card-kicker">LOCAL TEST HISTORY</p>
+              <h3>Keep a record of what happened.</h3>
+              <p>Save individual launch, graphics, input or stability tests in this browser. Compare your own records over time instead of relying on memory.</p>
+            </div>
+          </div>
+          <form id="session-form" class="tool-form">
+            <label>Device
+              <select id="session-device" required>
+                <option value="">Loading device directory…</option>
+              </select>
+            </label>
+            <label>Application or game
+              <input id="session-app" type="text" maxlength="120" required placeholder="Name of the application">
+            </label>
+            <div class="tool-form-grid">
+              <label>Test area
+                <select id="session-area">
+                  <option>Install / first launch</option>
+                  <option>Container start / stop</option>
+                  <option>Runtime installation</option>
+                  <option>Application launch / exit</option>
+                  <option>Graphics / display</option>
+                  <option>Audio / controller input</option>
+                  <option>Repeat launch / stability</option>
+                  <option>Performance observation</option>
+                </select>
+              </label>
+              <label>Result
+                <select id="session-result">
+                  <option>NOT TESTED</option>
+                  <option>PASS</option>
+                  <option>PARTIAL</option>
+                  <option>FAIL</option>
+                  <option>BLOCKED</option>
+                </select>
+              </label>
+            </div>
+            <label>Winlator build and runtime versions
+              <input id="session-build" type="text" maxlength="180" placeholder="Build, Wine, Box64, DXVK versions…">
+            </label>
+            <label>Graphics driver and wrapper
+              <input id="session-graphics" type="text" maxlength="180" placeholder="Android System, PanVK, DXVK…">
+            </label>
+            <label>What did you observe?
+              <textarea id="session-notes" rows="4" maxlength="1200" required placeholder="Describe the exact step, expected behavior and actual result. Remove private information."></textarea>
+            </label>
+            <div class="tool-actions">
+              <button class="button button-primary" type="submit">Save test record</button>
+              <button class="button button-secondary" type="reset">Clear form</button>
+            </div>
+            <p class="tool-status" id="session-status" role="status" aria-live="polite">Records stay in this browser. The site does not upload them.</p>
+          </form>
+          <div class="logbook-tools">
+            <div>
+              <strong>Your saved test records</strong>
+              <span id="session-count">0 records</span>
+            </div>
+            <div class="tool-actions">
+              <button class="utility-button" id="session-export-json" type="button" disabled>Export JSON</button>
+              <button class="utility-button" id="session-export-csv" type="button" disabled>Export CSV</button>
+              <label class="utility-button import-backup">Import backup
+                <input id="session-import-file" type="file" accept=".json,application/json">
+              </label>
+              <button class="clear-button" id="session-clear" type="button" disabled>Clear history</button>
+            </div>
+          </div>
+          <p class="tool-status" id="session-history-status" role="status" aria-live="polite">No saved test records yet.</p>
+          <div class="session-history" id="session-history" aria-live="polite">
+            <p class="empty-history">Your saved test records will appear here.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="workbench-note">
+        <strong>Privacy and accuracy</strong>
+        <p>Planner sheets and test records are created on this device. Exported backups may contain device names, app names and notes you entered, so review them before sharing. A saved PASS applies only to the exact configuration you tested; it is not a guarantee for another phone or build.</p>
+      </div>
     </section>
 
     <section class="soft-section" id="faq">
