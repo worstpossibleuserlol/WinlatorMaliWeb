@@ -29,6 +29,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="#devices">Devices</a>
+        <a href="#runtimes">Runtimes</a>
         <a href="#graphics">Graphics</a>
         <a href="#guide">Guide</a>
         <a href="#troubleshooting">Help</a>
@@ -188,6 +189,84 @@
         <strong>No matching devices.</strong>
         <span>Try a different model name, chipset or GPU family.</span>
         <button id="empty-clear" class="text-link" type="button">Clear search and filters</button>
+      </div>
+    </section>
+
+    <section class="page-wrap section-block" id="runtimes">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RUNTIME CENTER</p>
+          <h2>Understand every layer.</h2>
+          <p class="section-lead">Wine, Proton, Box64 and Mali graphics drivers do different jobs. Browse the current app integration, package availability and important compatibility notes before choosing a runtime.</p>
+        </div>
+        <div class="directory-count">
+          <strong id="runtime-total">14</strong>
+          <span>runtime components</span>
+        </div>
+      </div>
+
+      <div class="runtime-map" aria-label="Simplified Windows application runtime layers">
+        <div class="runtime-map-step">
+          <span>01</span>
+          <strong>Windows app</strong>
+          <small>The program or game</small>
+        </div>
+        <span class="runtime-map-arrow" aria-hidden="true">↓</span>
+        <div class="runtime-map-step">
+          <span>02</span>
+          <strong>Wine / Proton</strong>
+          <small>Windows compatibility</small>
+        </div>
+        <span class="runtime-map-arrow" aria-hidden="true">↓</span>
+        <div class="runtime-map-step">
+          <span>03</span>
+          <strong>Box64 / WOWBox64 / FEXCore</strong>
+          <small>CPU translation</small>
+        </div>
+        <span class="runtime-map-arrow" aria-hidden="true">↓</span>
+        <div class="runtime-map-step">
+          <span>04</span>
+          <strong>DXVK / VKD3D</strong>
+          <small>Direct3D translation, when needed</small>
+        </div>
+        <span class="runtime-map-arrow" aria-hidden="true">↓</span>
+        <div class="runtime-map-step runtime-map-final">
+          <span>05</span>
+          <strong>Android System / PanVK</strong>
+          <small>Mali graphics driver and renderer path</small>
+        </div>
+      </div>
+      <p class="runtime-map-note">This is a simplified map, not a mandatory exact chain for every program. Some apps use WineD3D or different graphics paths, and not every layer is a separately installable package.</p>
+
+      <div class="runtime-browser">
+        <div class="runtime-browser-heading">
+          <div>
+            <strong>Browse runtime components</strong>
+            <p>Check what the pinned Winlator Mali app already knows how to manage—and what is still only a reference or experiment.</p>
+          </div>
+          <span class="runtime-review-date">SOURCE REVIEW · 03 DEC 2026</span>
+        </div>
+        <label class="runtime-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+          <span class="sr-only">Search runtime components</span>
+          <input id="runtime-search" type="search" placeholder="Search Wine, Proton, Box64, PanVK…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="runtime-filters" id="runtime-filters" role="group" aria-label="Filter runtime categories">
+          <button type="button" class="runtime-filter is-active" data-runtime-category="all" aria-pressed="true">All components <span>14</span></button>
+        </div>
+        <div class="runtime-results-bar">
+          <span id="runtime-results-label" aria-live="polite">Loading runtime catalog…</span>
+          <span>Information from the pinned app source and project runtime matrix</span>
+        </div>
+        <div class="runtime-grid" id="runtime-grid" role="list" aria-live="polite" aria-busy="true">
+          <p class="loading-row">Loading runtime catalog…</p>
+        </div>
+      </div>
+
+      <div class="runtime-caution">
+        <strong>Important: download is not compatibility.</strong>
+        <p>The app can recognize and install some runtime packages from community catalogs, but that does not mean each version works on every Mali device. Proton packages must be built for the Android/Bionic app layout. Keep Android System graphics as the baseline, and treat PanVK CSF for the Infinix NOTE Edge as unvalidated.</p>
+        <a href="https://github.com/worstpossibleuserlol/Winlator-Mali/tree/feature/mali-useful-forks/runtime_catalog" target="_blank" rel="noopener noreferrer">Open the full runtime matrix in the source branch ↗</a>
       </div>
     </section>
 
