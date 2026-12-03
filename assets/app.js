@@ -1,27 +1,26 @@
-const state = { devices: [], status: "all", gpu: "all", query: "" };
+const state = { devices: [], gpu: "all", query: "" };
 const $ = (selector) => document.querySelector(selector);
 
 const grid = $("#device-grid");
 const dialog = $("#device-dialog");
 const searchInput = $("#device-search");
-const statusFilter = $("#status-filter");
 const gpuFilter = $("#gpu-filter");
 
-function statusLabel(group) {
-  return group === "recommended" ? "Recommended" :
-    group === "community" ? "Community report" : "Experimental";
-}
 function gpuFamily(gpu) {
   const match = String(gpu || "").match(/(?:Mali-|Immortalis-)?(G\d{2,3})/i);
   return match ? match[1].toUpperCase() : "";
 }
+
 function matches(device) {
   const search = state.query.trim().toLowerCase();
-  const searchable = [device.name, device.manufacturer, device.soc, device.gpu, device.gpuFamily, device.note].join(" ").toLowerCase();
-  const statusOk = state.status === "all" || device.group === state.status;
+  const searchable = [
+    device.number, device.name, device.manufacturer, device.soc,
+    device.gpu, device.note, device.sourceLabel, device.panvkStatus
+  ].join(" ").toLowerCase();
   const gpuOk = state.gpu === "all" || gpuFamily(device.gpu) === state.gpu;
-  return statusOk && gpuOk && (!search || searchable.includes(search));
+  return gpuOk && (!search || searchable.includes(search));
 }
+
 function addText(parent, tag, className, content) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -29,33 +28,42 @@ function addText(parent, tag, className, content) {
   parent.append(node);
   return node;
 }
+
 function render() {
   const visible = state.devices.filter(matches);
   grid.replaceChildren();
   $("#visible-count").textContent = String(visible.length);
   $("#results-label").textContent = visible.length === state.devices.length
-    ? "Showing all devices"
-    : `Showing ${visible.length} of ${state.devices.length} devices`;
+    ? "Showing all " + state.devices.length + " entries"
+    : "Showing " + visible.length + " of " + state.devices.length + " entries";
   $("#empty-state").hidden = visible.length !== 0;
+
   for (const device of visible) {
     const card = document.createElement("article");
     card.className = "device-card";
+
     const top = document.createElement("div");
     top.className = "card-top";
-    const badge = addText(top, "span", `status-pill status-${device.group}`, statusLabel(device.group));
-    addText(top, "span", "card-index", device.id.toUpperCase().replaceAll("-", " ").slice(0, 22));
+    addText(top, "span", "card-index", String(device.number).padStart(2, "0"));
+    addText(top, "span", "status-pill status-" + device.recordType, device.sourceLabel);
     card.append(top);
+
     addText(card, "h3", "", device.name);
+
     const specs = document.createElement("div");
-    addText(specs, "div", "spec-line", "SoC");
-    specs.lastChild.append(document.createElement("b"));
-    specs.lastChild.querySelector("b").textContent = device.soc || "Not specified";
+    specs.className = "device-specs";
+    const socLine = document.createElement("div");
+    socLine.className = "spec-line";
+    addText(socLine, "span", "", "SoC");
+    addText(socLine, "b", "", device.soc || "Not specified");
+    specs.append(socLine);
     const gpuLine = document.createElement("div");
     gpuLine.className = "spec-line";
     addText(gpuLine, "span", "", "GPU");
     addText(gpuLine, "b", "", device.gpu || "Not specified");
     specs.append(gpuLine);
     card.append(specs);
+
     const footer = document.createElement("div");
     footer.className = "card-foot";
     addText(footer, "small", "", device.defaultGraphicsDriver || "Android System");
@@ -63,17 +71,19 @@ function render() {
     details.type = "button";
     details.addEventListener("click", () => showDetails(device));
     card.append(footer);
+
     grid.append(card);
   }
-  $("#device-grid").setAttribute("aria-busy", "false");
+  grid.setAttribute("aria-busy", "false");
 }
+
 function showDetails(device) {
-  $("#dialog-status").textContent = statusLabel(device.group).toUpperCase();
+  $("#dialog-status").textContent = device.sourceLabel.toUpperCase();
   $("#dialog-title").textContent = device.name;
   $("#dialog-soc").textContent = device.soc || "Not specified";
   $("#dialog-gpu").textContent = device.gpu || "Not specified";
   $("#dialog-driver").textContent = device.defaultGraphicsDriver || "Android System";
-  $("#dialog-panvk").textContent = device.panvkStatus || "Not independently validated";
+  $("#dialog-panvk").textContent = device.panvkStatus || "No driver-specific report";
   $("#dialog-note").textContent = device.note || "No additional notes.";
   const sources = $("#dialog-sources");
   sources.replaceChildren();
@@ -82,23 +92,21 @@ function showDetails(device) {
     link.href = source;
     link.target = "_blank";
     link.rel = "noreferrer";
-    link.textContent = "Open reference ↗";
+    link.textContent = "Open source reference ↗";
     sources.append(link);
   }
   dialog.showModal();
 }
+
 function updateFilters() {
   state.query = searchInput.value;
-  state.status = statusFilter.value;
   state.gpu = gpuFilter.value;
   render();
 }
 searchInput.addEventListener("input", updateFilters);
-statusFilter.addEventListener("change", updateFilters);
 gpuFilter.addEventListener("change", updateFilters);
 $("#clear-filters").addEventListener("click", () => {
   searchInput.value = "";
-  statusFilter.value = "all";
   gpuFilter.value = "all";
   updateFilters();
 });
@@ -117,10 +125,22 @@ $("#site-nav").addEventListener("click", (event) => {
 async function loadDevices() {
   try {
     const response = await fetch("./data/devices.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Could not load device data (HTTP ${response.status}).`);
+    if (!response.ok) throw new Error("Could not load device data (HTTP " + response.status + ").");
     const data = await response.json();
-    if (!Array.isArray(data.devices) || data.devices.length !== 76) {
-      throw new Error("The device catalogue did not pass its 76-entry integrity check.");
+    if (!Array.isArray(data.devices) || data.devices.length !== 20) {
+      throw new Error("The device list did not pass its 20-entry integrity check.");
+    }
+    const numbers = data.devices.map((device) => device.number);
+    if (numbers.some((number, index) => number !== index + 1)) {
+      throw new Error("The device list numbering is incomplete or out of order.");
+    }
+    const ids = data.devices.map((device) => device.id);
+    if (new Set(ids).size !== ids.length || ids.some((id) => typeof id !== "string" || !id)) {
+      throw new Error("The device list contains missing or duplicate IDs.");
+    }
+    if (data.devices[0].id !== "infinix-note-edge-x6887" ||
+        data.devices.some((device, index) => index > 0 && device.recordType !== "upstream")) {
+      throw new Error("The device list source order did not pass validation.");
     }
     state.devices = data.devices;
     $("#hero-total").textContent = String(data.devices.length);
@@ -136,10 +156,10 @@ loadDevices();
 function setHashResult(message, kind = "") {
   const result = $("#hash-result");
   result.textContent = message;
-  result.className = `hash-result ${kind}`.trim();
+  result.className = ("hash-result " + kind).trim();
 }
 $("#hash-button").addEventListener("click", async () => {
-  const file = $("#hash-file").files?.[0];
+  const file = $("#hash-file").files && $("#hash-file").files[0];
   const expected = $("#expected-hash").value.trim().toLowerCase();
   $("#hash-output-wrap").hidden = true;
   if (!file) {
@@ -155,7 +175,7 @@ $("#hash-button").addEventListener("click", async () => {
     setHashResult("The expected SHA-256 must contain exactly 64 hexadecimal characters.", "error");
     return;
   }
-  if (!globalThis.crypto?.subtle) {
+  if (!globalThis.crypto || !globalThis.crypto.subtle) {
     setHashResult("Web Crypto is unavailable. Open the site over HTTPS or localhost.", "error");
     return;
   }
@@ -166,7 +186,7 @@ $("#hash-button").addEventListener("click", async () => {
   try {
     const bytes = await file.arrayBuffer();
     const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const actual = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const actual = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     $("#hash-output").textContent = actual;
     $("#hash-output-wrap").hidden = false;
     if (!expected) setHashResult("Hash calculated. Paste the publisher's checksum to compare it.", "success");
