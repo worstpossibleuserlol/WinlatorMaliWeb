@@ -25,6 +25,8 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - A container setup worksheet generator with device-aware source notes, runtime selections, API / wrapper consistency warnings and a pre-test checklist. It documents the user's chosen plan; it does not claim the plan is compatible or install anything.
 - An interactive symptom-first diagnostic helper for startup, black-screen, graphics, performance, input / audio, package-install and restart problems. It creates a copyable evidence checklist instead of prescribing a universal tweak.
 - A private browser-local test history for up to 100 records, with device / app / build / runtime / result / notes, per-record deletion, JSON backup / import and CSV export. Records are not uploaded to the site.
+- A compatibility pre-flight checker that reviews app architecture, graphics API, wrapper pairing, CPU translator, Mali driver path and test preparation. It produces a copyable / downloadable report, flags common mismatches and explicitly does not certify compatibility.
+- A reading-progress indicator and floating back-to-top control, with reduced-motion support and clearer keyboard focus states.
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
