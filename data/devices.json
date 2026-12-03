@@ -1,1220 +1,328 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lastReviewed": "2026-12-03",
-  "counts": {
-    "recommended": 10,
-    "community": 16,
-    "experimental": 50,
-    "total": 76
-  },
-  "policy": {
-    "defaultGraphicsDriver": "Android System",
-    "recommended": "One project-selected device plus nine selected from an upstream community PanVK working list. The latter are not independent Winlator Mali certifications.",
-    "community": "Community-reported working device/GPU combinations; results depend on device, firmware, driver, wrapper, DXVK version and workload.",
-    "experimental": "Hardware-spec candidate targets not independently tested by Winlator Mali."
-  },
+  "deviceCount": 20,
+  "description": "A single numbered list of Mali devices for Winlator compatibility reference.",
   "devices": [
     {
+      "number": 1,
       "id": "infinix-note-edge-x6887",
       "name": "Infinix NOTE Edge (X6887)",
       "manufacturer": "Infinix",
-      "group": "recommended",
+      "recordType": "project",
+      "sourceLabel": "Winlator Mali target",
       "soc": "MediaTek Dimensity 7100",
       "gpu": "Mali-G610 (MC2 reported)",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Project-selected recommendation. Use Android System graphics by default. Optional Mali-G610 CSF PanVK remains unvalidated on this exact handset.",
+      "note": "Winlator Mali project target. Use Android System graphics by default. The optional Mali-G610 CSF PanVK path has not been validated on this handset.",
+      "panvkStatus": "G610 CSF candidate; not validated on this handset",
       "sourceUrls": [
         "https://github.com/worstpossibleuserlol/Winlator-Mali/blob/feature/mali-useful-forks/device_profiles/infinix-note-edge-target.json"
-      ],
-      "panvkStatus": "G610 CSF candidate; not validated on this handset"
+      ]
     },
     {
+      "number": 2,
       "id": "infinix-note-50-pro",
       "name": "Infinix NOTE 50 Pro",
       "manufacturer": "Infinix",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G100 Ultimate",
       "gpu": "Mali-G57 MC2",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 3,
       "id": "infinix-note-30-5g",
       "name": "Infinix NOTE 30 5G",
       "manufacturer": "Infinix",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 6080",
       "gpu": "Mali-G57 MC2",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 4,
       "id": "tecno-camon-20-pro-5g",
       "name": "TECNO CAMON 20 Pro 5G",
       "manufacturer": "TECNO",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 8050",
       "gpu": "Mali-G77 MC9",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 5,
       "id": "poco-x3-gt",
       "name": "POCO X3 GT",
       "manufacturer": "POCO",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 1100",
       "gpu": "Mali-G77 MC9",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 6,
       "id": "samsung-galaxy-s21-exynos-variant",
       "name": "Samsung Galaxy S21 (Exynos variant)",
       "manufacturer": "Samsung",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 2100",
       "gpu": "Mali-G78 MP14",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working; PANVK_ATOM_STRIDE=56. This is not an independent Winlator Mali test.",
+      "note": "Applies to the Exynos 2100 model, not Snapdragon variants. Upstream specifies PANVK_ATOM_STRIDE=56. FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 7,
       "id": "redmi-note-12-pro-5g",
       "name": "Redmi Note 12 Pro 5G",
       "manufacturer": "Redmi",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 1080",
       "gpu": "Mali-G68 MC4",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 8,
       "id": "samsung-galaxy-m33-5g",
       "name": "Samsung Galaxy M33 5G",
       "manufacturer": "Samsung",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 1280",
       "gpu": "Mali-G68 MP4",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 9,
       "id": "samsung-galaxy-tab-s9-fe",
       "name": "Samsung Galaxy Tab S9 FE+",
       "manufacturer": "Samsung",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 1380",
       "gpu": "Mali-G68 MP5",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working. This is not an independent Winlator Mali test.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 10,
       "id": "samsung-galaxy-a54-5g",
       "name": "Samsung Galaxy A54 5G",
       "manufacturer": "Samsung",
-      "group": "recommended",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 1380",
       "gpu": "Mali-G68 MP5",
-      "status": "Recommended",
       "defaultGraphicsDriver": "Android System",
-      "note": "Selected from the FristOneRR PanVK 3.7.0 community device table. Upstream reports working; PANVK_ATOM_STRIDE=56. This is not an independent Winlator Mali test.",
+      "note": "Upstream specifies PANVK_ATOM_STRIDE=56 for this device. FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 11,
       "id": "poco-m6-pro-4g",
       "name": "POCO M6 Pro 4G",
       "manufacturer": "POCO",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G99",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "PanVK developer device; upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "PanVK developer device; upstream reports this device/GPU combination as working. FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 12,
       "id": "samsung-galaxy-a15-4g",
       "name": "Samsung Galaxy A15 (4G)",
       "manufacturer": "Samsung",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G99",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 13,
       "id": "samsung-galaxy-a17-4g",
       "name": "Samsung Galaxy A17 4G",
       "manufacturer": "Samsung",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G99",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 14,
       "id": "realme-10-4g",
       "name": "realme 10 4G",
       "manufacturer": "realme",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G99",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 15,
       "id": "poco-m5",
       "name": "POCO M5",
       "manufacturer": "POCO",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Helio G99",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 16,
       "id": "samsung-galaxy-a15-5g",
       "name": "Samsung Galaxy A15 5G",
       "manufacturer": "Samsung",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 6100+",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 17,
       "id": "vivo-y29s",
       "name": "vivo Y29s",
       "manufacturer": "vivo",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 6300",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 18,
       "id": "redmi-note-11-se-5g",
       "name": "Redmi Note 11 SE 5G",
       "manufacturer": "Redmi",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "MediaTek Dimensity 700",
       "gpu": "Mali-G57 MC2",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 19,
       "id": "tecno-spark-10c",
       "name": "TECNO Spark 10C",
       "manufacturer": "TECNO",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Unisoc T606",
       "gpu": "Mali-G57 MP1",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
+      ]
     },
     {
+      "number": 20,
       "id": "samsung-galaxy-a26-5g",
       "name": "Samsung Galaxy A26 5G",
       "manufacturer": "Samsung",
-      "group": "community",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 1380",
       "gpu": "Mali-G68 MP5",
-      "status": "Community-reported working",
       "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
       "sourceUrls": [
         "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "redmi-note-10s",
-      "name": "Redmi Note 10S",
-      "manufacturer": "Redmi",
-      "group": "community",
-      "soc": "MediaTek Helio G95",
-      "gpu": "Mali-G76 MC4",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "poco-m5s",
-      "name": "POCO M5s",
-      "manufacturer": "POCO",
-      "group": "community",
-      "soc": "MediaTek Helio G95",
-      "gpu": "Mali-G76 MC4",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "tecno-camon-17-pro",
-      "name": "TECNO CAMON 17 Pro",
-      "manufacturer": "TECNO",
-      "group": "community",
-      "soc": "MediaTek Helio G95",
-      "gpu": "Mali-G76 MC4",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working; DXVK 1.x only. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream working report; DXVK 1.x limitation"
-    },
-    {
-      "id": "oppo-a38",
-      "name": "OPPO A38",
-      "manufacturer": "OPPO",
-      "group": "community",
-      "soc": "MediaTek Helio G85",
-      "gpu": "Mali-G52 MC2",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "redmi-13c",
-      "name": "Redmi 13C",
-      "manufacturer": "Redmi",
-      "group": "community",
-      "soc": "MediaTek Helio G85",
-      "gpu": "Mali-G52 MC2",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "rgvita-tablet",
-      "name": "RGVITA tablet",
-      "manufacturer": "RGVITA",
-      "group": "community",
-      "soc": "Unisoc T618",
-      "gpu": "Mali-G52 MC2",
-      "status": "Community-reported working",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Upstream reports working. Kept as a community-reported compatibility reference, not a Winlator Mali certification.",
-      "sourceUrls": [
-        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
-      ],
-      "panvkStatus": "Upstream community report: working"
-    },
-    {
-      "id": "samsung-galaxy-a53-5g",
-      "name": "Samsung Galaxy A53 5G (Exynos variant)",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "Samsung Exynos 1280",
-      "gpu": "Arm Mali-G68 MP4",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://image-us.samsung.com/SamsungUS/samsungbusiness/pdf/spec-sheets/Galaxy_A53_5G_SpecSheet_USC.pdf",
-        "https://nanoreview.net/en/phone/samsung-galaxy-a53-5g"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "huawei-p40-pro-5g",
-      "name": "Huawei P40 Pro 5G",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 990 5G",
-      "gpu": "Arm Mali-G76 MP16",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://consumer.huawei.com/ke/phones/p40-pro/specs/"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "huawei-mate-30-pro",
-      "name": "Huawei Mate 30 Pro",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 990",
-      "gpu": "Arm Mali-G76 MP16",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://consumer.huawei.com/au/phones/mate30-pro/specs/"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "redmi-note-8-pro",
-      "name": "Xiaomi Redmi Note 8 Pro",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Helio G90T",
-      "gpu": "Arm Mali-G76 MC4",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://www.mi.co.id/id/redmi-note-8-pro/specs/"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "realme-6",
-      "name": "realme 6",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Helio G90T",
-      "gpu": "Arm Mali-G76",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-6/specs"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "samsung-galaxy-a50",
-      "name": "Samsung Galaxy A50",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "Samsung Exynos 9610",
-      "gpu": "Arm Mali-G72 MP3",
-      "gpuFamily": "Bifrost v6 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Mali-G72 MP3 is a family-level candidate; the upstream compatibility table shows this specific handset awaiting test. Keep Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.videotron.com/en/support/mobile/devices/galaxy-a50"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "realme-c55",
-      "name": "realme C55",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Helio G88",
-      "gpu": "Arm Mali-G52",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-c55/specs"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "redmi-10",
-      "name": "Xiaomi Redmi 10",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Helio G88",
-      "gpu": "Arm Mali-G52",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family with DXVK limits (DXVK up to 2.4.1; not DXVK 3.x). This exact handset is not independently tested by Winlator Mali; use Android System graphics by default.",
-      "sourceUrls": [
-        "https://www.mi.co.id/id/product/redmi-10/specs/"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "oppo-a5-pro-5g",
-      "name": "OPPO A5 Pro 5G",
-      "manufacturer": "OPPO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6300",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://www.oppo.com/id/smartphones/series-a/a5-pro-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "infinix-hot-50-5g",
-      "name": "Infinix HOT 50 5G",
-      "manufacturer": "Infinix",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6300",
-      "gpu": "Arm Mali-G57",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://id.infinixmobility.com/specs/hot-50-5g?cId=24&cName=Latest+Product"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "tecno-spark-30c-5g",
-      "name": "TECNO SPARK 30C 5G",
-      "manufacturer": "TECNO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6300",
-      "gpu": "Arm Mali-G57",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://www.tecno.com/phones/tech-specs/techspecs/spark-30c-5g/",
-        "https://id.infinixmobility.com/specs/hot-50-5g?cId=24&cName=Latest+Product"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "redmi-13c-5g",
-      "name": "Xiaomi Redmi 13C 5G",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6100+",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://www.mi.com/global/product/redmi-13c-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "redmi-note-13-5g",
-      "name": "Xiaomi Redmi Note 13 5G",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6080",
-      "gpu": "Arm Mali-G57",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://www.mi.co.id/id/product/redmi-note-13-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "tecno-pova-5-pro-5g",
-      "name": "TECNO POVA 5 Pro 5G",
-      "manufacturer": "TECNO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6080",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The device and SoC/GPU pairing is a hardware-spec candidate only. Winlator Mali has not tested this exact handset. Keep Android System graphics as the default; validate the exact firmware, kernel interface, Vulkan capabilities and workloads before promoting it.",
-      "sourceUrls": [
-        "https://nanoreview.net/en/phone/tecno-pova-5-pro"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "poco-x4-gt",
-      "name": "POCO X4 GT",
-      "manufacturer": "POCO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8100",
-      "gpu": "Arm Mali-G610 MC6",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.po.co/global/poco-x4-gt/specs/"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "realme-gt-neo-3",
-      "name": "realme GT Neo 3",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8100",
-      "gpu": "Arm Mali-G610 MC6",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-gt-neo-3/specs"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "redmi-k50",
-      "name": "Xiaomi Redmi K50",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8100",
-      "gpu": "Arm Mali-G610 (6-core)",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.mi.com/redmik50/specs"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "xiaomi-13t",
-      "name": "Xiaomi 13T",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8200-Ultra",
-      "gpu": "Arm Mali-G610",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.mi.co.id/id/product/xiaomi-13t-leica/specs/"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "poco-x6-pro",
-      "name": "POCO X6 Pro",
-      "manufacturer": "POCO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8300-Ultra",
-      "gpu": "Arm Mali-G615",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.po.co/global/product/poco-x6-pro/specs/"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "xiaomi-14t-pro",
-      "name": "Xiaomi 14T Pro",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 9300+",
-      "gpu": "Arm Immortalis-G720 MC12",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.mi.co.id/id/product/xiaomi-14t-pro/specs/"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "vivo-x90-pro",
-      "name": "vivo X90 Pro",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 9200",
-      "gpu": "Arm Immortalis-G715",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.vivo.com/en/products/param/x90-pro"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "vivo-x100",
-      "name": "vivo X100",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 9300",
-      "gpu": "Arm Immortalis-G720 (core count not specified here)",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.vivo.com/id/products/param/x100",
-        "https://www.mi.co.id/id/product/xiaomi-14t-pro/specs/"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "vivo-x80",
-      "name": "vivo X80",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 9000",
-      "gpu": "Arm Mali-G710",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.vivo.com/id/products/param/x80",
-        "https://www.mi.com/redmik50pro/specs"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "infinix-gt-10-pro",
-      "name": "Infinix GT 10 Pro",
-      "manufacturer": "Infinix",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8050",
-      "gpu": "Arm Mali-G77 MC9",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://id.pre.infinixmobility.com/specs/gt-10-pro"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "oneplus-nord-2-5g",
-      "name": "OnePlus Nord 2 5G",
-      "manufacturer": "OnePlus",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 1200-AI",
-      "gpu": "Arm Mali-G77 MC9",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.oneplus.in/nord-2-5g/specs"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "tecno-camon-20-premier-5g",
-      "name": "TECNO CAMON 20 Premier 5G",
-      "manufacturer": "TECNO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 8050",
-      "gpu": "Arm Mali-G77 MC9",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.tecno-mobile.com/id/phones/tech-specs/techspecs/camon-20-premier-5g/",
-        "https://id.pre.infinixmobility.com/specs/gt-10-pro"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "samsung-galaxy-s21-ultra-exynos",
-      "name": "Samsung Galaxy S21 Ultra (Exynos 2100 variant)",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "Samsung Exynos 2100",
-      "gpu": "Arm Mali-G78 MP14",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.phonearena.com/phones/Samsung-Galaxy-S21-Ultra_id11510"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "samsung-galaxy-s20-ultra-exynos",
-      "name": "Samsung Galaxy S20 Ultra (Exynos 990 variant)",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "Samsung Exynos 990",
-      "gpu": "Arm Mali-G77 MP11",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.phonearena.com/phones/samsung-galaxy-s20-ultra-5g_id11288"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "huawei-mate-40-pro",
-      "name": "Huawei Mate 40 Pro",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 9000",
-      "gpu": "Arm Mali-G78 MP24",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "The upstream driver supports this GPU family, but this exact phone model is not in its working-device table. This remains an experimental handset target with Android System graphics as the default.",
-      "sourceUrls": [
-        "https://www.phonearena.com/phones/huawei-mate-40-pro_id11537"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "redmi-k50-pro",
-      "name": "Xiaomi Redmi K50 Pro",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 9000",
-      "gpu": "Arm Mali-G710 (10-core)",
-      "gpuFamily": "Valhall 5th-gen CSF family (PAN_ARCH v10+)",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "Hardware specifications identify a newer CSF-family Mali GPU. FristOneRR PanVK 3.7.0 lists this GPU family as not supported; this is an experimental device target only. Keep Android System graphics as the default and do not select that reference PanVK driver.",
-      "sourceUrls": [
-        "https://www.mi.com/redmik50pro/specs"
-      ],
-      "panvkStatus": "unsupported by fristonerr 3 7"
-    },
-    {
-      "id": "samsung-galaxy-a32-4g",
-      "name": "Samsung Galaxy A32 4G",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "MediaTek Helio G80",
-      "gpu": "Arm Mali-G52 MC2",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.gsmarena.com/samsung_galaxy_a32-review-2243.php",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "samsung-galaxy-a31",
-      "name": "Samsung Galaxy A31",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "MediaTek Helio P65",
-      "gpu": "Arm Mali-G52 MC2",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://nanoreview.net/en/phone/samsung-galaxy-a31"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "samsung-galaxy-a22-5g",
-      "name": "Samsung Galaxy A22 5G",
-      "manufacturer": "Samsung",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 700",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://deviceguides.ee.co.uk/samsung/galaxy-a22-5g-android-11-0/specifications/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "realme-narzo-50",
-      "name": "realme Narzo 50",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Helio G96",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-narzo-50/specs",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g96"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "realme-8i",
-      "name": "realme 8i",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Helio G96",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-8i/specs"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "realme-narzo-50-5g",
-      "name": "realme Narzo 50 5G",
-      "manufacturer": "realme",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 810",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.realme.com/id/realme-narzo-50-5g/specs"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "xiaomi-redmi-note-11s",
-      "name": "Xiaomi Redmi Note 11S",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Helio G96",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.mi.com/in/product/redmi-note-11s/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "oppo-a78-5g",
-      "name": "OPPO A78 5G",
-      "manufacturer": "OPPO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 700 (MT6833)",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.oppo.com/id/smartphones/series-a/a78-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "oppo-reno7-5g",
-      "name": "OPPO Reno7 5G (CPH2371)",
-      "manufacturer": "OPPO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 900",
-      "gpu": "Arm Mali-G68 MC4",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.oppo.com/id/smartphones/series-reno/reno7-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "oppo-reno8-5g",
-      "name": "OPPO Reno8 5G",
-      "manufacturer": "OPPO",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 1300",
-      "gpu": "Arm Mali-G77 MC9",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.oppo.com/id/smartphones/series-reno/reno8-5g/specs/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "vivo-y27-5g",
-      "name": "vivo Y27 5G",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6020",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.vivo.com/id/products/param/y27-5g",
-        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6020"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "vivo-y36-5g",
-      "name": "vivo Y36 5G",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 6020",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.vivo.com/id/products/param/y36-5g",
-        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-6020"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "vivo-v25e",
-      "name": "vivo V25e",
-      "manufacturer": "vivo",
-      "group": "experimental",
-      "soc": "MediaTek Helio G99",
-      "gpu": "Arm Mali-G57 MC2",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.vivo.com/en/products/param/v25e",
-        "https://devcheck.app/devices/vivo/v2201"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "xiaomi-11t",
-      "name": "Xiaomi 11T",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 1200-Ultra",
-      "gpu": "Arm Mali 9-core GPU (exact model not specified on Xiaomi spec page)",
-      "gpuFamily": "Mali GPU family not specified in cited OEM specification",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.mi.com/global/product/xiaomi-11t/specs/"
-      ],
-      "panvkStatus": "gpu family not confirmed"
-    },
-    {
-      "id": "redmi-k40-gaming",
-      "name": "Xiaomi Redmi K40 Gaming Edition",
-      "manufacturer": "Xiaomi",
-      "group": "experimental",
-      "soc": "MediaTek Dimensity 1200",
-      "gpu": "Arm Mali-G77 MC9",
-      "gpuFamily": "Valhall v9 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.yugatech.com/spec/xiaomi-redmi-k40-gaming-edition/"
-      ],
-      "panvkStatus": "family supported device unverified"
-    },
-    {
-      "id": "huawei-p30",
-      "name": "Huawei P30",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 980",
-      "gpu": "Arm Mali-G76 MP10",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.videotron.com/en/support/mobile/devices/p30"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "huawei-nova-5t",
-      "name": "Huawei nova 5T",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 980",
-      "gpu": "Arm Mali-G76 (core count not specified on Huawei spec page)",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://consumer.huawei.com/jo/phones/nova-5t/specs/",
-        "https://www.o2.co.uk/help/phones-sims-and-devices/huawei/nova-5t-android-10-0/specifications"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "huawei-nova-7i",
-      "name": "Huawei nova 7i",
-      "manufacturer": "Huawei",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 810",
-      "gpu": "Arm Mali-G52 MP6",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://consumer.huawei.com/ae-en/community/details/topicId-105998/",
-        "https://ds.gtgroup.dev/specs/huawei/nova-7i"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
-    },
-    {
-      "id": "honor-9x-kirin710f",
-      "name": "HONOR 9X (Kirin 710F variant)",
-      "manufacturer": "HONOR",
-      "group": "experimental",
-      "soc": "HiSilicon Kirin 710F",
-      "gpu": "Arm Mali-G51 MP4",
-      "gpuFamily": "Bifrost v5 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://www.notebookcheck.net/Honor-9X-Smartphone-Review-A-new-Huawei-smartphone-with-Google-Play-Services.442578.0.html"
-      ],
-      "panvkStatus": "not listed by upstream"
-    },
-    {
-      "id": "lenovo-tab-p11-plus",
-      "name": "Lenovo Tab P11 Plus",
-      "manufacturer": "Lenovo",
-      "group": "experimental",
-      "soc": "MediaTek Helio G90T",
-      "gpu": "Arm Mali-G76 MC4",
-      "gpuFamily": "Bifrost v7 / Job Manager",
-      "status": "Experimental",
-      "defaultGraphicsDriver": "Android System",
-      "note": "This exact handset has not been tested by Winlator Mali. Its SoC/GPU pairing is documented by the cited device or chipset specifications. Treat it as an experimental target, keep Android System graphics as the default, and validate the exact model and firmware before making compatibility claims.",
-      "sourceUrls": [
-        "https://psref.lenovo.com/product/Lenovo_Tablets/Tab_P11_Plus"
-      ],
-      "panvkStatus": "family supported with dxvk limits"
+      ]
     }
   ]
 }
