@@ -22,6 +22,9 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - A browser-local SHA-256 checker with file selection, drag and drop, checksum comparison and copy support. The selected file is not uploaded.
 - A five-step getting-started guide, troubleshooting notes, a plain-language graphics glossary and a compatibility-result methodology section.
 - A local test-report builder that creates Markdown from the selected device, build details, test area, result and sanitized evidence notes. Reports can be copied or downloaded without being submitted automatically.
+- A container setup worksheet generator with device-aware source notes, runtime selections, API / wrapper consistency warnings and a pre-test checklist. It documents the user's chosen plan; it does not claim the plan is compatible or install anything.
+- An interactive symptom-first diagnostic helper for startup, black-screen, graphics, performance, input / audio, package-install and restart problems. It creates a copyable evidence checklist instead of prescribing a universal tweak.
+- A private browser-local test history for up to 100 records, with device / app / build / runtime / result / notes, per-record deletion, JSON backup / import and CSV export. Records are not uploaded to the site.
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
@@ -42,7 +45,7 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, runtime catalog search/categories, package downloads and source catalog links, getting-started guide, troubleshooting, glossary, compatibility methodology, local Markdown test-report builder, FAQ, details, navigation and SHA-256 checking.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, runtime catalog search, local setup worksheet generation, interactive diagnostics, browser-local test history with JSON import/export and CSV export, Markdown report generation, device details, navigation and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
