@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "last_reviewed": "2026-12-03",
+  "app_reference": {
+    "repository": "https://github.com/adesyaefull/WinlatorMaliPlus",
+    "branch": "bionic-mali-1.2",
+    "commit": "57ba314210b1ca1ac1e0d98809d01921b0a83d59",
+    "note": "This is the app submodule pinned by feature/mali-useful-forks. Runtime integration claims below are based on this exact source snapshot."
+  },
+  "status_definitions": {
+    "integrated": "The pinned app source has an identifiable component type, downloader, settings path or bundled asset for this item.",
+    "catalog_supported": "The app can recognize and install this item from a configured remote content catalog; package availability depends on that catalog.",
+    "optional": "An optional runtime or path is present in source but must be selected and validated for the exact device.",
+    "reference_only": "The item is documented or packaged in the parent repository but is not exposed as a standalone installable runtime by the pinned app source.",
+    "default_fallback": "The normal device-provided path to keep available as a baseline and recovery option.",
+    "experimental": "A research or community path without general device compatibility certification.",
+    "not_separately_managed": "No separate component type or package entry is present in the inspected app snapshot."
+  },
+  "groups": [
+    {
+      "id": "windows-compatibility",
+      "title": "Windows compatibility",
+      "description": "These components make Windows applications and games work inside the container.",
+      "items": [
+        {
+          "id": "wine",
+          "name": "Wine",
+          "category": "windows-compatibility",
+          "role": "Windows API compatibility layer",
+          "status": "catalog_supported",
+          "status_label": "Remote catalog",
+          "app_integration": "The pinned app defines CONTENT_TYPE_WINE, scans installed Wine runtimes, and includes a Wine & Proton downloader with Bannerlator, WinNative, StevenMXZ and custom catalog sources.",
+          "package_versions": [],
+          "package_source": "Remote content catalogs; no single Wine version is pinned by the parent branch.",
+          "notes": [
+            "Wine is the Windows API compatibility layer; it is not the CPU translator.",
+            "The actual runtime version shown depends on the selected catalog and package.",
+            "The repository includes Wine Mono and Wine Gecko add-on installers; these are supporting components, not complete Wine runtimes."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "app/src/main/java/com/winlator/cmod/contents/ContentsManager.java",
+            "app/src/main/java/com/winlator/cmod/contents/WineDownloader.java",
+            "wine_addons/"
+          ],
+          "source_urls": [
+            "https://www.winehq.org/"
+          ],
+          "delivery": "remote-catalog"
+        },
+        {
+          "id": "proton",
+          "name": "Proton",
+          "category": "windows-compatibility",
+          "role": "Wine-based compatibility tool used by Steam Play; Android packages require an Android-compatible build",
+          "status": "catalog_supported",
+          "status_label": "Community catalog support",
+          "app_integration": "The pinned app defines CONTENT_TYPE_PROTON, recognizes proton-* runtime folders, and routes Proton packages through the Wine & Proton downloader. Its first-launch prompt offers a Proton 10.0-4 ARM64EC entry; the actual package must exist in the selected remote catalog.",
+          "package_versions": [
+            "Proton 10.0-4 ARM64EC (first-launch prompt target; catalog-dependent)"
+          ],
+          "upstream_reference": "Valve Proton 11.0-3, released 2026-11-24; this is an upstream Steam/Linux reference, not an Android install package for this project.",
+          "upstream_release_url": "https://github.com/ValveSoftware/Proton/releases/tag/proton-11.0-3",
+          "package_source": "Configured community content catalogs; no Proton archive is bundled in the parent repository.",
+          "notes": [
+            "The app has Proton runtime recognition and content installation support; that does not make every upstream Proton release Android-compatible.",
+            "Valve describes Proton as a Steam Play compatibility tool. Valve's regular Proton release/source tree must not be treated as a drop-in Android/Bionic runtime.",
+            "Use only a package explicitly built for the Winlator Android runtime format and compatible ARM64/ARM64EC target.",
+            "A package being downloadable or installable is not proof that it works with a particular Mali GPU, Android build or game."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "app/src/main/java/com/winlator/cmod/contents/ContentsManager.java",
+            "app/src/main/java/com/winlator/cmod/contents/WineDownloader.java",
+            "app/src/main/res/drawable/icon_content_proton.xml"
+          ],
+          "source_urls": [
+            "https://github.com/ValveSoftware/Proton",
+            "https://github.com/ValveSoftware/Proton/releases"
+          ],
+          "delivery": "community-catalog-dependent"
+        }
+      ]
+    },
+    {
+      "id": "cpu-translation",
+      "title": "CPU translation runtimes",
+      "description": "These translate x86 or x86-64 instructions for ARM-based Android hardware. They are separate from Wine and from the Mali graphics driver.",
+      "items": [
+        {
+          "id": "box64",
+          "name": "Box64",
+          "category": "cpu-translation",
+          "role": "x86-64 to ARM64 instruction translation",
+          "status": "integrated",
+          "status_label": "Integrated",
+          "app_integration": "The pinned app has Box64 presets, a BOX64 content type, a trusted-file check for the Box64 executable, and bundled version archives.",
+          "package_versions": [
+            "0.3.7",
+            "0.4.3"
+          ],
+          "parent_repository_packages": [
+            "0.3.5",
+            "0.3.7",
+            "0.4.5"
+          ],
+          "package_source": "Bundled app archives and installable component catalog. Parent-repository archives are not assumed to be included in the APK.",
+          "notes": [
+            "The pinned app snapshot bundles Box64 0.3.7 and 0.4.3 archives and exposes Box64 preset settings.",
+            "The parent branch also stores separate Box64 component archives; their presence in Git is not proof that every archive is packaged in the app.",
+            "Box64 performance and stability depend on CPU, application, runtime version and preset."
+          ],
+          "project_paths": [
+            "app/src/main/assets/box64/",
+            "app/src/main/java/com/winlator/cmod/box64/",
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "installable_components/box64/"
+          ],
+          "source_urls": [
+            "https://github.com/ptitSeb/box64"
+          ],
+          "delivery": "bundled-app-archives-and-remote-catalog"
+        },
+        {
+          "id": "wowbox64",
+          "name": "WOWBox64",
+          "category": "cpu-translation",
+          "role": "WoW64 compatibility component for supported 32-bit Windows workloads",
+          "status": "integrated",
+          "status_label": "Integrated",
+          "app_integration": "The pinned app defines CONTENT_TYPE_WOWBOX64, validates its required wowbox64.dll, and bundles WOWBox64 archives.",
+          "package_versions": [
+            "0.3.7",
+            "0.4.3"
+          ],
+          "package_source": "Bundled app archives and configured remote content catalogs.",
+          "notes": [
+            "WOWBox64 is a separate compatibility component; do not treat its version as the Box64 version.",
+            "The pinned app includes WOWBox64 0.3.7 and 0.4.3 archives."
+          ],
+          "project_paths": [
+            "app/src/main/assets/wowbox64/",
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "app/src/main/java/com/winlator/cmod/contents/ContentsManager.java"
+          ],
+          "source_urls": [
+            "https://github.com/ptitSeb/box64"
+          ],
+          "delivery": "bundled-app-archives-and-remote-catalog"
+        },
+        {
+          "id": "fexcore",
+          "name": "FEXCore",
+          "category": "cpu-translation",
+          "role": "Alternative ARM64 translation runtime with ARM64EC / WoW64 support paths",
+          "status": "catalog_supported",
+          "status_label": "Optional catalog component",
+          "app_integration": "The pinned app defines CONTENT_TYPE_FEXCORE, includes FEXCore preset settings, and validates the expected FEX library files. The inspected app asset tree does not contain a bundled FEXCore archive.",
+          "package_versions": [],
+          "package_source": "Remote content catalog when a compatible FEXCore package is published there.",
+          "notes": [
+            "FEXCore is optional and should not be described as the default CPU translator.",
+            "No FEXCore package was found in the pinned app asset tree during this review.",
+            "Use a package that matches the app's expected FEXCore file layout and the Android ARM64 environment."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "app/src/main/java/com/winlator/cmod/contents/ContentsManager.java",
+            "app/src/main/java/com/winlator/cmod/SettingsFragment.java"
+          ],
+          "source_urls": [
+            "https://github.com/FEX-Emu/FEX"
+          ],
+          "delivery": "remote-catalog-dependent-no-bundled-archive"
+        },
+        {
+          "id": "box86",
+          "name": "Box86",
+          "category": "cpu-translation",
+          "role": "Legacy x86 32-bit translation",
+          "status": "not_separately_managed",
+          "status_label": "Not a separate download entry",
+          "app_integration": "The parent project references the wider Winlator Box86/Box64 architecture, but the pinned app's ContentProfile enum does not expose a separate BOX86 installable component.",
+          "package_versions": [],
+          "package_source": "No separate Box86 package index is defined for this branch.",
+          "notes": [
+            "Do not invent a Box86 package or show it as downloadable from this branch.",
+            "The app's managed translation components are Box64, WOWBox64 and FEXCore in the inspected source snapshot."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java"
+          ],
+          "source_urls": [
+            "https://github.com/ptitSeb/box86"
+          ],
+          "delivery": "no-separate-app-package"
+        }
+      ]
+    },
+    {
+      "id": "directx-translation",
+      "title": "Direct3D translation layers",
+      "description": "These translate Windows Direct3D APIs to graphics APIs. Their requirements are separate from the CPU translator.",
+      "items": [
+        {
+          "id": "dxvk",
+          "name": "DXVK",
+          "category": "directx-translation",
+          "role": "Direct3D 8/9/10/11 to Vulkan",
+          "status": "catalog_supported",
+          "status_label": "Catalog supported",
+          "app_integration": "The app defines CONTENT_TYPE_DXVK and validates its D3D/DXGI files. The parent branch stores versioned DXVK archives.",
+          "package_versions": [
+            "0.96",
+            "1.4.2",
+            "1.7.2",
+            "2.2",
+            "2.3.1",
+            "2.5.2",
+            "2.6.1"
+          ],
+          "package_source": "Parent installable_components/dxvk/ plus configured remote content catalogs.",
+          "notes": [
+            "A Vulkan-capable system driver and compatible device are required.",
+            "The correct DXVK version depends on Mali GPU family and the graphics driver; newer is not automatically better.",
+            "The upstream PanVK notes describe different DXVK limits for Valhall and Bifrost families."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "installable_components/dxvk/"
+          ],
+          "source_urls": [
+            "https://github.com/doitsujin/dxvk",
+            "https://github.com/FristOneRR/FristOneRR-Panvk-Driver#device-compatibility"
+          ],
+          "delivery": "parent-branch-archives-and-remote-catalog"
+        },
+        {
+          "id": "vkd3d",
+          "name": "VKD3D",
+          "category": "directx-translation",
+          "role": "Direct3D 12 to Vulkan",
+          "status": "catalog_supported",
+          "status_label": "Catalog supported",
+          "app_integration": "The app defines CONTENT_TYPE_VKD3D and validates the D3D12 libraries. The parent branch stores versioned VKD3D archives.",
+          "package_versions": [
+            "2.12",
+            "2.14.1",
+            "3.0b"
+          ],
+          "package_source": "Parent installable_components/vkd3d/ plus configured remote content catalogs.",
+          "notes": [
+            "D3D12 games have their own requirements; installing VKD3D alone does not guarantee that the Mali driver supports the needed Vulkan features.",
+            "Select a version only after checking the target application's needs and the device's actual Vulkan capabilities."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java",
+            "installable_components/vkd3d/"
+          ],
+          "source_urls": [
+            "https://gitlab.winehq.org/wine/vkd3d"
+          ],
+          "delivery": "parent-branch-archives-and-remote-catalog"
+        },
+        {
+          "id": "d7vk",
+          "name": "D7VK",
+          "category": "directx-translation",
+          "role": "Legacy Direct3D 7 translation layer",
+          "status": "catalog_supported",
+          "status_label": "Optional catalog component",
+          "app_integration": "The pinned app recognizes CONTENT_TYPE_D7VK in its content catalog.",
+          "package_versions": [],
+          "package_source": "Remote catalog only when a compatible D7VK package is published.",
+          "notes": [
+            "No D7VK archive is bundled in the parent branch's installable_components directory."
+          ],
+          "project_paths": [
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java"
+          ],
+          "source_urls": [
+            "https://github.com/AlpyneDreams/d8vk"
+          ],
+          "delivery": "remote-catalog-dependent-no-bundled-archive"
+        },
+        {
+          "id": "wined3d",
+          "name": "WineD3D",
+          "category": "directx-translation",
+          "role": "OpenGL-based Direct3D implementation supplied through Wine",
+          "status": "reference_only",
+          "status_label": "Parent packages; not a separate app catalog type",
+          "app_integration": "The parent branch stores WineD3D archives, but the pinned app ContentProfile enum has no separate CONTENT_TYPE_WINED3D entry.",
+          "package_versions": [
+            "4.21",
+            "7.8",
+            "10.0"
+          ],
+          "package_source": "Parent installable_components/wined3d/ archives.",
+          "notes": [
+            "These repository archives are not shown as an installable WineD3D category by the pinned app content manager.",
+            "Do not claim the website can install or switch WineD3D packages through the active app catalog."
+          ],
+          "project_paths": [
+            "installable_components/wined3d/",
+            "app/src/main/java/com/winlator/cmod/contents/ContentProfile.java"
+          ],
+          "source_urls": [
+            "https://www.winehq.org/"
+          ],
+          "delivery": "parent-branch-archives-not-app-catalog-type"
+        }
+      ]
+    },
+    {
+      "id": "mali-graphics",
+      "title": "Mali graphics drivers and renderers",
+      "description": "These are the GPU-side paths. They do not replace Wine or Box64, and they must match the device and kernel.",
+      "items": [
+        {
+          "id": "android-system",
+          "name": "Android System graphics",
+          "category": "mali-graphics",
+          "role": "Vendor graphics driver supplied by Android firmware",
+          "status": "default_fallback",
+          "status_label": "Recommended baseline",
+          "app_integration": "The project device profile and feature documentation keep the Android System driver as the default fallback.",
+          "package_versions": [],
+          "package_source": "Included by the Android device firmware; not downloaded from this repository.",
+          "recommended_default": true,
+          "notes": [
+            "Keep this path available as the baseline and recovery option.",
+            "A different Wine, Proton or Box64 runtime does not require replacing the Android vendor graphics driver."
+          ],
+          "project_paths": [
+            "device_profiles/infinix-note-edge-target.json",
+            "mali_device_projects/CSF_SUPPORT.md"
+          ],
+          "source_urls": [
+            "https://github.com/brunodev85/winlator"
+          ],
+          "delivery": "device-firmware"
+        },
+        {
+          "id": "panvk-job-manager",
+          "name": "PanVK Job Manager",
+          "category": "mali-graphics",
+          "role": "Community Vulkan driver path for compatible Mali Job Manager GPUs",
+          "status": "experimental",
+          "status_label": "Experimental · device-specific",
+          "app_integration": "The Mali+ source includes a user-initiated PanVK release browser/import path; community driver packages are not selected automatically.",
+          "package_versions": [
+            "FristOneRR PanVK 3.7.0 (upstream community release reference)"
+          ],
+          "package_source": "User-selected community release catalog; exact device and kernel compatibility must be checked.",
+          "notes": [
+            "FristOneRR's compatibility notes target specific Mali GPU families and document different DXVK limits for Valhall and Bifrost.",
+            "A device listed upstream is not an independent Winlator Mali test.",
+            "Keep Android System graphics as the default and do not apply Adreno-only Turnip packages to Mali devices."
+          ],
+          "project_paths": [
+            "mali_features/README.md",
+            "mali_features/FEATURE_STATUS.md",
+            "mali_forks/INTEGRATION_AUDIT.md"
+          ],
+          "source_urls": [
+            "https://github.com/FristOneRR/FristOneRR-Panvk-Driver"
+          ],
+          "delivery": "user-imported-community-driver-package"
+        },
+        {
+          "id": "panvk-csf",
+          "name": "PanVK CSF",
+          "category": "mali-graphics",
+          "role": "Research driver path for newer Mali CSF GPUs",
+          "status": "experimental",
+          "status_label": "Candidate · not validated on NOTE Edge",
+          "app_integration": "The parent branch contains pinned CSF research sources and a build workflow, but does not certify a working G610 driver on the Infinix NOTE Edge.",
+          "package_versions": [],
+          "package_source": "Separate pinned CSF research sources; no validated NOTE Edge runtime package.",
+          "notes": [
+            "G610 is mapped to the CSF family path, but the exact NOTE Edge GPU ID, kernel interface and Kbase UAPI are still unknown in the profile.",
+            "A successful compile is not a device compatibility test.",
+            "Use Android System graphics on the NOTE Edge until the exact handset passes the documented validation stages."
+          ],
+          "project_paths": [
+            "mali_device_projects/CSF_SUPPORT.md",
+            "mali_device_projects/zenithblue-panvk-csf-android"
+          ],
+          "source_urls": [
+            "https://github.com/zenithblue-oss/panvk-kbase-android"
+          ],
+          "delivery": "research-source-only-no-validated-note-edge-package"
+        },
+        {
+          "id": "vortek-gladio",
+          "name": "Vortek / Gladio",
+          "category": "mali-graphics",
+          "role": "Graphics rendering and host integration components",
+          "status": "optional",
+          "status_label": "Source integration · hardware testing required",
+          "app_integration": "The active Mali+ app submodule includes the upstream Vortek and Gladio integrations; optional Vulkan rendering and direct scanout remain device/API dependent.",
+          "package_versions": [],
+          "package_source": "Included as source submodules; not standalone Wine/Proton runtimes.",
+          "notes": [
+            "Vortek and Gladio are graphics-side components, not CPU translators or Windows API layers.",
+            "The source inventory does not prove that optional Vulkan or scanout paths work on every Mali phone."
+          ],
+          "project_paths": [
+            "vortek",
+            "gladio",
+            "mali_features/README.md",
+            "mali_features/FEATURE_STATUS.md"
+          ],
+          "source_urls": [
+            "https://github.com/adesyaefull/WinlatorMaliPlus"
+          ],
+          "delivery": "app-submodule-source-integration"
+        }
+      ]
+    }
+  ]
+}
