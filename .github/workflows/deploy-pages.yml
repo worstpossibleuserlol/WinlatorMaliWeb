@@ -35,6 +35,7 @@ jobs:
               Path("assets/styles.css"),
               Path("assets/app.js"),
               Path("assets/favicon.svg"),
+              Path("assets/winlator-logo.svg"),
               Path("data/devices.json"),
           ]
           missing = [str(path) for path in required if not path.is_file()]
@@ -70,7 +71,7 @@ jobs:
         run: |
           mkdir -p _site/assets _site/data
           cp index.html _site/index.html
-          cp assets/styles.css assets/app.js assets/favicon.svg _site/assets/
+          cp assets/styles.css assets/app.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
           cp data/devices.json _site/data/devices.json
           touch _site/.nojekyll
 
