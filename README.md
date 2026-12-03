@@ -4,7 +4,7 @@ WinlatorMaliWeb is the project website for **Winlator Mali**. It collects device
 
 ## Device list
 
-The website uses one numbered list of 20 entries. The Infinix NOTE Edge is first because it is the project's device target. The other 19 entries come from device/GPU combinations listed as working in the FristOneRR PanVK 3.7.0 community compatibility table.
+The website uses one numbered list of 21 entries. The Infinix NOTE Edge is first because it is the project's device target. The next 21 entries come from device/GPU combinations listed as working in the FristOneRR PanVK 3.7.0 community compatibility table.
 
 | No. | Device | SoC | Mali GPU | Note |
 |---:|---|---|---|---|
@@ -28,6 +28,7 @@ The website uses one numbered list of 20 entries. The Infinix NOTE Edge is first
 | 18 | Redmi Note 11 SE 5G | MediaTek Dimensity 700 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
 | 19 | TECNO Spark 10C | Unisoc T606 | Mali-G57 MP1 | PanVK 3.7.0 community report: working |
 | 20 | Samsung Galaxy A26 5G | Samsung Exynos 1380 | Mali-G68 MP5 | PanVK 3.7.0 community report: working |
+| 21 | Redmi Note 10S | MediaTek Helio G95 | Mali-G76 MC4 | PanVK 3.7.0 community report: working |
 
 The upstream rows describe a community driver report, not a Winlator Mali test result. They do not guarantee that a particular Windows application or game will run. The NOTE Edge is separate: use Android System graphics by default; its optional G610 CSF PanVK path has not been validated on that handset.
 
@@ -52,7 +53,7 @@ The upstream rows describe a community driver report, not a Winlator Mali test r
 - `index.html` — page structure and content.
 - `assets/styles.css` — layout, responsive styling and navigation.
 - `assets/app.js` — list rendering, search, GPU filtering, device details and SHA-256 checking.
-- `data/devices.json` — the numbered 20-device directory and its source notes.
+- `data/devices.json` — the numbered 21-device directory and its source notes.
 - `assets/favicon.svg` — site icon.
 - `.github/workflows/deploy-pages.yml` — catalogue validation and GitHub Pages deployment.
 
@@ -68,7 +69,7 @@ Then open `http://localhost:8000` in a browser. Opening the HTML file directly w
 
 ## Publishing
 
-GitHub Pages is configured to publish through the workflow in `.github/workflows/deploy-pages.yml`. A push to `main` runs validation, assembles the static site, uploads the Pages artifact and deploys it. The workflow checks that the directory has 20 consecutive numbers, unique device IDs and the expected source labels.
+GitHub Pages is configured to publish through the workflow in `.github/workflows/deploy-pages.yml`. A push to `main` runs validation, assembles the static site, uploads the Pages artifact and deploys it. The workflow checks that the directory has 21 consecutive numbers, unique device IDs and the expected source labels.
 
 ## Updating device information
 
