@@ -23,6 +23,9 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Check JavaScript syntax
+        run: node --check assets/app.js
+
       - name: Validate website files and device list
         shell: bash
         run: |
