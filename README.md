@@ -26,6 +26,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - An interactive symptom-first diagnostic helper for startup, black-screen, graphics, performance, input / audio, package-install and restart problems. It creates a copyable evidence checklist instead of prescribing a universal tweak.
 - A private browser-local test history for up to 100 records, with device / app / build / runtime / result / notes, per-record deletion, JSON backup / import and CSV export. Records are not uploaded to the site.
 - A compatibility pre-flight checker that reviews app architecture, graphics API, wrapper pairing, CPU translator, Mali driver path and test preparation. It produces a copyable / downloadable report, flags common mismatches and explicitly does not certify compatibility.
+- A hidden full-screen Winlator Lab, opened by clicking the header Winlator logo and closed by clicking the Lab logo again or pressing Escape. It includes concise Wine, Box64 and Proton facts with upstream links, six expandable tips, rotating secret messages (including the message supplied by the site owner), and a three-question runtime mini challenge.
 - A reading-progress indicator and floating back-to-top control, with reduced-motion support and clearer keyboard focus states.
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
@@ -47,7 +48,7 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, runtime catalog search, local setup worksheet generation, interactive diagnostics, browser-local test history with JSON import/export and CSV export, Markdown report generation, device details, navigation and SHA-256 checking.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, runtime catalog search, local setup worksheet generation, interactive diagnostics, browser-local test history with JSON import/export and CSV export, compatibility pre-flight checks, Winlator Lab navigation / mini challenge / messages, Markdown report generation, device details and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
