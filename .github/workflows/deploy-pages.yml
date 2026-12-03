@@ -1,0 +1,87 @@
+name: Deploy Winlator Mali website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Validate website files and device catalog
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          required = [
+              Path("index.html"),
+              Path("assets/styles.css"),
+              Path("assets/app.js"),
+              Path("assets/favicon.svg"),
+              Path("data/devices.json"),
+          ]
+          missing = [str(path) for path in required if not path.is_file()]
+          if missing:
+              raise SystemExit("Missing website files: " + ", ".join(missing))
+
+          catalog = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
+          devices = catalog.get("devices")
+          if not isinstance(devices, list) or len(devices) != 76:
+              raise SystemExit("Device catalog must contain exactly 76 entries.")
+
+          counts = {
+              group: sum(1 for device in devices if device.get("group") == group)
+              for group in ("recommended", "community", "experimental")
+          }
+          expected = {"recommended": 10, "community": 16, "experimental": 50}
+          if counts != expected:
+              raise SystemExit(f"Unexpected device group counts: {counts}; expected {expected}")
+
+          ids = [device.get("id") for device in devices]
+          if any(not isinstance(item, str) or not item for item in ids):
+              raise SystemExit("Every device must have a non-empty id.")
+          if len(set(ids)) != len(ids):
+              raise SystemExit("Device catalog contains duplicate IDs.")
+
+          print("Website validation passed:", counts, "total =", len(devices))
+          PY
+
+      - name: Assemble static website
+        shell: bash
+        run: |
+          mkdir -p _site/assets _site/data
+          cp index.html _site/index.html
+          cp assets/styles.css assets/app.js assets/favicon.svg _site/assets/
+          cp data/devices.json _site/data/devices.json
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
