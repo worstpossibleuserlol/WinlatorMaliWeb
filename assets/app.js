@@ -322,8 +322,8 @@ function toggleSaved(device) {
   if (state.saved.has(device.id)) state.saved.delete(device.id);
   else state.saved.add(device.id);
   const persisted = saveSavedDevices();
-  $("#compare-status").textContent = persisted
-    ? (state.saved.has(device.id) ? "Added to your saved devices." : "Removed from your saved devices.")
+  $("#saved-status").textContent = persisted
+    ? (state.saved.has(device.id) ? device.name + " saved on this browser." : device.name + " removed from saved devices.")
     : "Your browser blocked saving. This change may not remain after closing the page.";
   render();
 }
