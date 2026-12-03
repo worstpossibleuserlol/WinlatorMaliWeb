@@ -19,6 +19,9 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - A details panel with chipset, GPU, graphics defaults, caveats and source links.
 - Graphics guidance that separates the Android System baseline, upstream PanVK references and the separate CSF driver track.
 - A browser-local SHA-256 checker with file selection, drag and drop, checksum comparison and copy support. The selected file is not uploaded.
+- A five-step getting-started guide, troubleshooting notes, a plain-language graphics glossary and a compatibility-result methodology section.
+- A local test-report builder that creates Markdown from the selected device, build details, test area, result and sanitized evidence notes. Reports can be copied or downloaded without being submitted automatically.
+- An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
 The directory contains exactly 100 numbered profiles: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–100 are device reports based on UNISOC chipset/device listings. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 79 device reports identify device and GPU combinations; they do not claim Winlator or PanVK compatibility. The directory is a searchable catalogue, not automatic hardware detection.
@@ -38,7 +41,7 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, details, navigation and SHA-256 checking.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, local saved-device status, sorting, CSV export, device report copying, getting-started guide, troubleshooting, glossary, compatibility methodology, local Markdown test-report builder, FAQ, details, navigation and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
