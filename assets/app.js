@@ -74,7 +74,7 @@ function createDeviceRow(device) {
   identity.className = "row-device";
   addText(identity, "strong", "", device.name);
   addText(identity, "small", "", device.manufacturer || "Manufacturer not listed");
-  addText(identity, "small mobile-specs", "", (device.soc || "SoC not listed") + " · " + (device.gpu || "GPU not listed"));
+  addText(identity, "small", "mobile-specs", (device.soc || "SoC not listed") + " · " + (device.gpu || "GPU not listed"));
   row.append(identity);
 
   const soc = document.createElement("div");
