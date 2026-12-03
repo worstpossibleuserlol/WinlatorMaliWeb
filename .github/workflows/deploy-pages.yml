@@ -43,6 +43,21 @@ jobs:
           if missing:
               raise SystemExit("Missing website files: " + ", ".join(missing))
 
+          html = Path("index.html").read_text(encoding="utf-8")
+          javascript = Path("assets/app.js").read_text(encoding="utf-8")
+          required_sections = ["workbench", "diagnostics"]
+          required_controls = [
+              "planner-form", "planner-output", "session-form",
+              "session-history", "session-import-file", "diagnosis-symptom",
+          ]
+          missing_sections = [item for item in required_sections if f'id="{item}"' not in html]
+          missing_controls = [item for item in required_controls if f'id="{item}"' not in html]
+          if missing_sections or missing_controls:
+              raise SystemExit("Missing workbench sections or controls: " + ", ".join(missing_sections + missing_controls))
+          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv"):
+              if marker not in javascript:
+                  raise SystemExit("Missing workbench script feature: " + marker)
+
           catalog = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
           devices = catalog.get("devices")
           if not isinstance(devices, list) or len(devices) != 100:
@@ -103,7 +118,7 @@ jobs:
           if not any(item.get("id") == "android-system" and item.get("recommended_default") is True for item in runtime_items):
               raise SystemExit("Runtime catalog must preserve Android System as the recommended graphics default.")
 
-          print("Website validation passed: 100 numbered entries (1 project target, 20 community reports, 79 device reports).")
+          print("Website validation passed: 100 device entries, 14 runtime components, 17 package links, setup planner, diagnostic helper and local test history.")
           PY
 
       - name: Assemble static website
