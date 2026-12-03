@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "lastReviewed": "2026-12-03",
-  "deviceCount": 20,
+  "deviceCount": 21,
   "description": "A single numbered list of Mali devices for Winlator compatibility reference.",
   "devices": [
     {
@@ -317,6 +317,22 @@
       "sourceLabel": "PanVK community report",
       "soc": "Samsung Exynos 1380",
       "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
+      "panvkStatus": "Upstream community report: working",
+      "sourceUrls": [
+        "https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility"
+      ]
+    },
+    {
+      "number": 21,
+      "id": "redmi-note-10s",
+      "name": "Redmi Note 10S",
+      "manufacturer": "Redmi",
+      "recordType": "upstream",
+      "sourceLabel": "PanVK community report",
+      "soc": "MediaTek Helio G95",
+      "gpu": "Mali-G76 MC4",
       "defaultGraphicsDriver": "Android System",
       "note": "FristOneRR PanVK 3.7.0 lists the device/GPU combination as working. This is an upstream report, not an independent Winlator Mali test.",
       "panvkStatus": "Upstream community report: working",
