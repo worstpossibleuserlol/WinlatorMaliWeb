@@ -15,6 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -36,6 +37,7 @@
         <a href="#glossary">Glossary</a>
         <a href="#report-builder">Report</a>
         <a href="#workbench">Workbench</a>
+        <a href="#preflight-check">Pre-flight</a>
         <a href="#verify">File check</a>
         <a href="#about">About</a>
         <a class="nav-github" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -870,6 +872,103 @@
         </article>
       </div>
 
+
+      <article class="tool-panel preflight-panel" id="preflight-check">
+        <div class="tool-panel-heading">
+          <span class="tool-number">03</span>
+          <div>
+            <p class="card-kicker">COMPATIBILITY PRE-FLIGHT</p>
+            <h3>Check the plan before testing.</h3>
+            <p>Review the selected app architecture, graphics API, translation layer and Mali driver path. The checker flags common mismatches and missing evidence; it cannot certify compatibility.</p>
+          </div>
+        </div>
+        <form id="preflight-form" class="tool-form">
+          <div class="preflight-fields">
+            <label>Device
+              <select id="preflight-device" required>
+                <option value="">Loading device directory…</option>
+              </select>
+            </label>
+            <label>Application architecture
+              <select id="preflight-architecture">
+                <option value="Not confirmed">Not confirmed</option>
+                <option value="x86 (32-bit)">x86 (32-bit)</option>
+                <option value="x86-64">x86-64</option>
+                <option value="ARM64 / ARM64EC">ARM64 / ARM64EC</option>
+                <option value="Multiple architectures">Multiple architectures</option>
+              </select>
+            </label>
+            <label>Graphics API
+              <select id="preflight-api">
+                <option value="Not confirmed">Not confirmed</option>
+                <option value="Direct3D 7">Direct3D 7</option>
+                <option value="Direct3D 8 / 9">Direct3D 8 / 9</option>
+                <option value="Direct3D 10 / 11">Direct3D 10 / 11</option>
+                <option value="Direct3D 12">Direct3D 12</option>
+                <option value="OpenGL">OpenGL</option>
+                <option value="Vulkan">Vulkan</option>
+                <option value="Multiple / unknown">Multiple / unknown</option>
+              </select>
+            </label>
+            <label>Graphics translation layer
+              <select id="preflight-wrapper">
+                <option value="Not selected">Not selected</option>
+                <option value="DXVK">DXVK</option>
+                <option value="VKD3D / VKD3D-Proton">VKD3D / VKD3D-Proton</option>
+                <option value="D7VK">D7VK</option>
+                <option value="WineD3D">WineD3D</option>
+                <option value="No translation layer / unknown">No translation layer / unknown</option>
+              </select>
+            </label>
+            <label>CPU translation component
+              <select id="preflight-translator">
+                <option value="Not selected">Not selected</option>
+                <option value="Box64">Box64</option>
+                <option value="WOWBox64">WOWBox64</option>
+                <option value="FEXCore">FEXCore</option>
+                <option value="Other / not confirmed">Other / not confirmed</option>
+              </select>
+            </label>
+            <label>Mali graphics driver path
+              <select id="preflight-driver">
+                <option value="Android System (baseline)">Android System (baseline)</option>
+                <option value="PanVK Job Manager community build">PanVK Job Manager community build</option>
+                <option value="PanVK CSF research path">PanVK CSF research path</option>
+                <option value="Vortek / Gladio path">Vortek / Gladio path</option>
+                <option value="Not confirmed">Not confirmed</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="preflight-evidence">
+            <legend>Evidence and preparation</legend>
+            <label><input id="preflight-source" type="checkbox"> I checked the application’s official requirements.</label>
+            <label><input id="preflight-backup" type="checkbox"> I have a clean container or a way to restore it.</label>
+            <label><input id="preflight-logs" type="checkbox"> I know where to collect the relevant logs.</label>
+          </fieldset>
+          <div class="tool-actions">
+            <button class="button button-primary" type="submit">Run pre-flight check</button>
+            <button class="button button-secondary" type="reset">Reset check</button>
+          </div>
+          <p class="tool-status" id="preflight-status" role="status" aria-live="polite">Choose the configuration you plan to test.</p>
+          <div class="preflight-results" id="preflight-results" hidden>
+            <div class="preflight-results-heading">
+              <div>
+                <strong id="preflight-result-title">Review your configuration</strong>
+                <span id="preflight-result-summary"></span>
+              </div>
+              <span class="preflight-result-label" id="preflight-result-label">REVIEW</span>
+            </div>
+            <div class="preflight-result-list" id="preflight-result-list"></div>
+            <p class="preflight-disclaimer">This is a consistency and preparation checklist only. It does not detect the live device driver, verify downloaded binaries, predict FPS or prove that an application will run.</p>
+            <textarea id="preflight-report" rows="14" readonly spellcheck="false" aria-label="Pre-flight report" hidden></textarea>
+            <div class="tool-actions">
+              <button class="button button-secondary" id="preflight-copy" type="button">Copy report</button>
+              <button class="button button-secondary" id="preflight-download" type="button">Download .md</button>
+            </div>
+          </div>
+        </form>
+      </article>
+
       <div class="workbench-note">
         <strong>Privacy and accuracy</strong>
         <p>Planner sheets and test records are created on this device. Exported backups may contain device names, app names and notes you entered, so review them before sharing. A saved PASS applies only to the exact configuration you tested; it is not a guarantee for another phone or build.</p>
@@ -1039,6 +1138,8 @@
       <button class="button button-secondary" id="compare-done" type="button">Done</button>
     </div>
   </dialog>
+
+  <button class="back-to-top-fab" id="back-to-top-fab" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
   <footer class="site-footer">
     <div class="page-wrap footer-inner">
