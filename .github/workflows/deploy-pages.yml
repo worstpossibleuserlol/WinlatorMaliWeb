@@ -28,7 +28,7 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Validate website files and device catalog
+      - name: Validate website files and device list
         shell: bash
         run: |
           python3 - <<'PY'
@@ -48,24 +48,26 @@ jobs:
 
           catalog = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
           devices = catalog.get("devices")
-          if not isinstance(devices, list) or len(devices) != 76:
-              raise SystemExit("Device catalog must contain exactly 76 entries.")
+          if not isinstance(devices, list) or len(devices) != 20:
+              raise SystemExit("Device list must contain exactly 20 entries.")
 
-          counts = {
-              group: sum(1 for device in devices if device.get("group") == group)
-              for group in ("recommended", "community", "experimental")
-          }
-          expected = {"recommended": 10, "community": 16, "experimental": 50}
-          if counts != expected:
-              raise SystemExit(f"Unexpected device group counts: {counts}; expected {expected}")
+          numbers = [device.get("number") for device in devices]
+          if numbers != list(range(1, 21)):
+              raise SystemExit("Device list must be numbered consecutively from 1 to 20.")
 
           ids = [device.get("id") for device in devices]
           if any(not isinstance(item, str) or not item for item in ids):
               raise SystemExit("Every device must have a non-empty id.")
           if len(set(ids)) != len(ids):
-              raise SystemExit("Device catalog contains duplicate IDs.")
+              raise SystemExit("Device list contains duplicate IDs.")
+          if devices[0].get("id") != "infinix-note-edge-x6887":
+              raise SystemExit("Infinix NOTE Edge must remain the first entry.")
+          if devices[0].get("recordType") != "project" or any(d.get("recordType") != "upstream" for d in devices[1:]):
+              raise SystemExit("Device source labels are missing or out of order.")
+          if any(not d.get("name") or not d.get("soc") or not d.get("gpu") or not d.get("sourceUrls") for d in devices):
+              raise SystemExit("Each entry must include a device, SoC, GPU and source URL.")
 
-          print("Website validation passed:", counts, "total =", len(devices))
+          print("Website validation passed: 20 numbered device entries.")
           PY
 
       - name: Assemble static website
