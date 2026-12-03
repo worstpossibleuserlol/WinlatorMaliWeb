@@ -1,87 +1,67 @@
 # WinlatorMaliWeb
 
-WinlatorMaliWeb is the project website for **Winlator Mali**. It collects device notes, Mali graphics-driver references and a small set of practical tools in one place. The site is plain HTML, CSS and JavaScript, with no framework or build system.
+A practical website for the **Winlator Mali** project. It brings the numbered Mali device directory, graphics notes, project references and a local SHA-256 checker into one small static site.
 
-## Device list
+The site is built with semantic HTML, custom CSS and plain JavaScript. It has no framework runtime, build dependency, analytics script or third-party UI bundle.
 
-The website uses one numbered list of 21 entries. The Infinix NOTE Edge is first because it is the project's device target. The next 20 entries come from device/GPU combinations listed as working in the FristOneRR PanVK 3.7.0 community compatibility table.
+## What is on the site
 
-| No. | Device | SoC | Mali GPU | Note |
-|---:|---|---|---|---|
-| 1 | Infinix NOTE Edge (X6887) | MediaTek Dimensity 7100 | Mali-G610 (MC2 reported) | Project target; Android System graphics default; CSF PanVK not validated |
-| 2 | Infinix NOTE 50 Pro | MediaTek Helio G100 Ultimate | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 3 | Infinix NOTE 30 5G | MediaTek Dimensity 6080 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 4 | TECNO CAMON 20 Pro 5G | MediaTek Dimensity 8050 | Mali-G77 MC9 | PanVK 3.7.0 community report: working |
-| 5 | POCO X3 GT | MediaTek Dimensity 1100 | Mali-G77 MC9 | PanVK 3.7.0 community report: working |
-| 6 | Samsung Galaxy S21 (Exynos variant) | Samsung Exynos 2100 | Mali-G78 MP14 | PanVK 3.7.0 community report: working |
-| 7 | Redmi Note 12 Pro 5G | MediaTek Dimensity 1080 | Mali-G68 MC4 | PanVK 3.7.0 community report: working |
-| 8 | Samsung Galaxy M33 5G | Samsung Exynos 1280 | Mali-G68 MP4 | PanVK 3.7.0 community report: working |
-| 9 | Samsung Galaxy Tab S9 FE+ | Samsung Exynos 1380 | Mali-G68 MP5 | PanVK 3.7.0 community report: working |
-| 10 | Samsung Galaxy A54 5G | Samsung Exynos 1380 | Mali-G68 MP5 | PanVK 3.7.0 community report: working |
-| 11 | POCO M6 Pro 4G | MediaTek Helio G99 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 12 | Samsung Galaxy A15 (4G) | MediaTek Helio G99 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 13 | Samsung Galaxy A17 4G | MediaTek Helio G99 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 14 | realme 10 4G | MediaTek Helio G99 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 15 | POCO M5 | MediaTek Helio G99 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 16 | Samsung Galaxy A15 5G | MediaTek Dimensity 6100+ | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 17 | vivo Y29s | MediaTek Dimensity 6300 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 18 | Redmi Note 11 SE 5G | MediaTek Dimensity 700 | Mali-G57 MC2 | PanVK 3.7.0 community report: working |
-| 19 | TECNO Spark 10C | Unisoc T606 | Mali-G57 MP1 | PanVK 3.7.0 community report: working |
-| 20 | Samsung Galaxy A26 5G | Samsung Exynos 1380 | Mali-G68 MP5 | PanVK 3.7.0 community report: working |
-| 21 | Redmi Note 10S | MediaTek Helio G95 | Mali-G76 MC4 | PanVK 3.7.0 community report: working |
+- A single numbered device list with the Winlator Mali NOTE Edge target first and source-linked community reports after it.
+- Search across device model, manufacturer, chipset, Mali GPU and notes.
+- GPU-family filters generated from the current device data.
+- A details panel with chipset, GPU, graphics defaults, caveats and source links.
+- Graphics guidance that separates the Android System baseline, upstream PanVK references and the separate CSF driver track.
+- A browser-local SHA-256 checker with file selection, drag and drop, checksum comparison and copy support. The selected file is not uploaded.
+- Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
-The upstream rows describe a community driver report, not a Winlator Mali test result. They do not guarantee that a particular Windows application or game will run. The NOTE Edge is separate: use Android System graphics by default; its optional G610 CSF PanVK path has not been validated on that handset.
+The directory currently has 21 numbered entries: the Infinix NOTE Edge project target at number 1, followed by 20 device/GPU combinations reported by the upstream PanVK community. Those reports are not independent Winlator Mali handset tests.
 
-## Graphics guidance
+## Design and upstream references
 
-- **Android System graphics** is the default baseline for every entry.
-- The referenced FristOneRR PanVK build mainly targets Valhall v9 devices using G57, G68, G77 and G78 GPUs.
-- Bifrost devices such as G52 and G76 have DXVK version limitations. Check the upstream notes before changing wrappers or DXVK versions.
-- Mali G610, G615, G710, G720 and Immortalis are CSF-generation GPUs. The referenced FristOneRR PanVK 3.7.0 build does not list these GPU families as supported.
-- A GPU-family match is not proof that the exact phone, firmware or game has been tested.
+The interface stays intentionally lightweight and uses the original Winlator logo unchanged.
 
-## Website features
+- [Winlator](https://github.com/brunodev85/winlator) — source of the original `logo.png` artwork used by the header and footer.
+- [Pico CSS](https://github.com/picocss/pico) — reference for semantic HTML, accessible form controls and sensible defaults. The Pico stylesheet is not loaded by this site.
+- [Tabler](https://github.com/tabler/tabler) — reference for clear information density, restrained panels and responsive dashboard layouts. The Tabler framework is not bundled.
+- [Lucide](https://github.com/lucide-icons/lucide) — reference for simple, consistent outline icons. The site uses small inline SVGs rather than loading an icon package.
 
-- Search the numbered device list by model, manufacturer, SoC, GPU or notes.
-- Filter the list by Mali GPU family.
-- Open a device card to see its source, default graphics path and driver caveats.
-- Calculate a file's SHA-256 digest in the browser and compare it with a publisher-provided checksum. The selected file is processed locally and is not uploaded.
-- Open the source repository, release page and upstream PanVK reference directly.
+These are design references, not copied application components or runtime dependencies. The Winlator logo asset is the unchanged PNG embedded in an SVG wrapper so it can be served locally from this repository.
 
 ## Files
 
-- `index.html` — page structure and content.
-- `assets/styles.css` — layout, responsive styling and navigation.
-- `assets/app.js` — list rendering, search, GPU filtering, device details and SHA-256 checking.
-- `data/devices.json` — the numbered 21-device directory and its source notes.
-- `assets/favicon.svg` — site icon.
+- `index.html` — semantic page structure and content.
+- `assets/styles.css` — responsive layout, typography, controls and dialogs.
+- `assets/app.js` — device loading, search, GPU filtering, details, navigation and SHA-256 checking.
+- `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
+- `assets/favicon.svg` — a small browser icon based on the Winlator mark.
+- `data/devices.json` — the 21-entry numbered device directory.
 - `.github/workflows/deploy-pages.yml` — catalogue validation and GitHub Pages deployment.
 
 ## Run locally
 
-From the repository root, start a local web server:
+From the repository root:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in a browser. Opening the HTML file directly with `file://` may prevent the device JSON from loading.
+Open `http://localhost:8000`. Use a local web server instead of opening the HTML file directly; the browser needs to fetch `data/devices.json`.
 
 ## Publishing
 
-GitHub Pages is configured to publish through the workflow in `.github/workflows/deploy-pages.yml`. A push to `main` runs validation, assembles the static site, uploads the Pages artifact and deploys it. The workflow checks that the directory has 21 consecutive numbers, unique device IDs and the expected source labels.
+GitHub Pages deploys through `.github/workflows/deploy-pages.yml`. A push to `main` validates the 21 consecutive device numbers and their source information, builds the static site artifact, then deploys it in a separate job.
 
 ## Updating device information
 
-Edit `data/devices.json` and keep the list order and `number` values in sync. Each entry should include a device name, SoC, GPU, source label, status note, default graphics driver and source URL. Keep the NOTE Edge first unless the project changes its primary target.
+Edit `data/devices.json` and keep the `number` values consecutive and unique. Each entry needs a device name, manufacturer, SoC, Mali GPU, source label, notes, default graphics driver and source URL.
 
-Before describing a device as working, check the linked upstream source and state clearly whether the result is a community report or a test performed by Winlator Mali. Include exact model variants when they matter, such as the Exynos-only Galaxy S21 entry. Remove personal information from logs before sharing them.
+Keep source claims precise. Distinguish community driver reports from results actually tested by Winlator Mali, and include exact device variants when they matter. Do not treat a GPU-family match as proof that every phone or Windows application will work.
 
 ## References
 
 - [Winlator Mali source repository](https://github.com/worstpossibleuserlol/Winlator-Mali)
-- [Numbered device list in the source branch](https://github.com/worstpossibleuserlol/Winlator-Mali/blob/feature/mali-useful-forks/device_profiles/recommended-devices.md)
+- [Numbered device list](https://github.com/worstpossibleuserlol/Winlator-Mali/blob/feature/mali-useful-forks/device_profiles/recommended-devices.md)
 - [FristOneRR PanVK compatibility notes](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/blob/main/README.md#device-compatibility)
 - [FristOneRR PanVK releases](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases)
 
-Device information can change. Review upstream sources before relying on a driver configuration.
+Device information can change. Review upstream sources before installing drivers.
