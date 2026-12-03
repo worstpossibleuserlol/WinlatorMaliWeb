@@ -6,7 +6,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 
 ## What is on the site
 
-- A single numbered device list with the Winlator Mali NOTE Edge target first and source-linked community reports after it.
+- A single numbered 100-entry device directory: the Winlator Mali NOTE Edge target first, 20 upstream PanVK community reports, and 79 chipset/device reference profiles.
 - Search across device model, manufacturer, chipset, Mali GPU and notes.
 - GPU-family filters generated from the current device data.
 - A details panel with chipset, GPU, graphics defaults, caveats and source links.
@@ -14,7 +14,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - A browser-local SHA-256 checker with file selection, drag and drop, checksum comparison and copy support. The selected file is not uploaded.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
-The directory currently has 21 numbered entries: the Infinix NOTE Edge project target at number 1, followed by 20 device/GPU combinations reported by the upstream PanVK community. Those reports are not independent Winlator Mali handset tests.
+The directory contains exactly 100 numbered profiles: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–100 are reference profiles based on UNISOC chipset/device listings. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 79 reference profiles identify device and GPU combinations; they do not claim Winlator or PanVK compatibility. The directory is a searchable catalogue, not automatic hardware detection.
 
 ## Design and upstream references
 
@@ -34,7 +34,7 @@ These are design references, not copied application components or runtime depend
 - `assets/app.js` — device loading, search, GPU filtering, details, navigation and SHA-256 checking.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
-- `data/devices.json` — the 21-entry numbered device directory.
+- `data/devices.json` — the 100-entry numbered device directory.
 - `.github/workflows/deploy-pages.yml` — catalogue validation and GitHub Pages deployment.
 
 ## Run locally
@@ -49,7 +49,7 @@ Open `http://localhost:8000`. Use a local web server instead of opening the HTML
 
 ## Publishing
 
-GitHub Pages deploys through `.github/workflows/deploy-pages.yml`. A push to `main` validates the 21 consecutive device numbers and their source information, builds the static site artifact, then deploys it in a separate job.
+GitHub Pages deploys through `.github/workflows/deploy-pages.yml`. A push to `main` validates the 100 consecutive device numbers and their source information, builds the static site artifact, then deploys it in a separate job.
 
 ## Updating device information
 
