@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="Winlator Mali — Mali GPU device compatibility, graphics driver research, guides and SHA-256 verification.">
+  <title>Winlator Mali — Windows compatibility on Mali</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Winlator Mali home">
+      <span class="brand-mark" aria-hidden="true">WM</span>
+      <span class="brand-copy"><strong>WINLATOR MALI</strong><small>ANDROID · MALI GPU PROJECT</small></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#devices">Devices</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#verify">SHA-256 checker</a>
+      <a href="#guides">Guides</a>
+      <a class="nav-github" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> COMMUNITY-DRIVEN COMPATIBILITY HUB</p>
+        <h1>Windows emulation.<br><span>Built around Mali.</span></h1>
+        <p class="hero-lead">A focused place for Mali device compatibility, graphics-driver research and practical Winlator resources.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#devices">Explore devices <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noreferrer">View source code</a>
+        </div>
+        <p class="hero-note">Compatibility references are not game-performance guarantees. Check the status and limitations for each device.</p>
+      </div>
+      <div class="hero-panel" aria-label="Mali device catalog summary">
+        <div class="panel-top"><span>DEVICE INDEX</span><span class="live-label">REFERENCE DATA</span></div>
+        <div class="hero-number"><strong id="hero-total">76</strong><span>device entries</span></div>
+        <div class="bar-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="panel-stats">
+          <div><strong>10</strong><span>Recommended</span></div>
+          <div><strong>16</strong><span>Community</span></div>
+          <div><strong>50</strong><span>Experimental</span></div>
+        </div>
+        <div class="panel-foot"><span>Default graphics baseline</span><b>Android System</b></div>
+      </div>
+    </section>
+
+    <section class="section-wrap metrics" aria-label="Project summary">
+      <article><span class="metric-icon">01</span><strong>Device-aware</strong><p>Profiles distinguish GPU family, device status and driver caveats.</p></article>
+      <article><span class="metric-icon">02</span><strong>Driver research</strong><p>PanVK and Mali CSF references are labelled by their validation status.</p></article>
+      <article><span class="metric-icon">03</span><strong>Integrity checks</strong><p>Verify a release file against its publisher-provided SHA-256 digest.</p></article>
+    </section>
+
+    <section class="section-wrap section-block" id="devices">
+      <div class="section-heading">
+        <div><p class="eyebrow">COMPATIBILITY DIRECTORY</p><h2>Find your device.</h2><p class="section-lead">Search by model, SoC or Mali GPU. Use the status filter to separate recommendations from reference reports and experimental targets.</p></div>
+        <div class="directory-count"><strong id="visible-count">76</strong><span>entries shown</span></div>
+      </div>
+      <div class="filters">
+        <label class="search-field"><span class="sr-only">Search devices</span><span aria-hidden="true">⌕</span><input id="device-search" type="search" placeholder="Search a phone, chipset or GPU…" autocomplete="off"></label>
+        <label class="select-field"><span class="sr-only">Filter by device status</span><select id="status-filter"><option value="all">All statuses</option><option value="recommended">Recommended · 10</option><option value="community">Community-reported · 16</option><option value="experimental">Experimental · 50</option></select></label>
+        <label class="select-field"><span class="sr-only">Filter by GPU</span><select id="gpu-filter"><option value="all">All Mali GPUs</option><option value="G52">Mali-G52</option><option value="G57">Mali-G57</option><option value="G68">Mali-G68</option><option value="G72">Mali-G72</option><option value="G76">Mali-G76</option><option value="G77">Mali-G77</option><option value="G78">Mali-G78</option><option value="G51">Mali-G51</option><option value="G610">Mali-G610</option><option value="G615">Mali-G615</option><option value="G710">Mali-G710</option><option value="G715">Mali-G715</option><option value="G720">Mali-G720</option></select></label>
+      </div>
+      <div class="filter-meta"><span id="results-label">Showing all devices</span><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
+      <div class="device-grid" id="device-grid" aria-live="polite" aria-busy="true"><div class="loading-card">Loading compatibility data…</div></div>
+      <div class="empty-state" id="empty-state" hidden><strong>No matching devices.</strong><span>Try another model, GPU or status filter.</span></div>
+      <p class="fine-print">Recommended includes one project-selected device and nine devices selected from the upstream FristOneRR PanVK list. Community and experimental labels describe the source evidence, not universal game compatibility.</p>
+    </section>
+
+    <section class="driver-section" id="drivers">
+      <div class="section-wrap section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">GRAPHICS STACK</p><h2>Know the driver path.</h2><p class="section-lead">Mali GPU families do not all use the same driver architecture. Check the GPU generation before selecting an optional driver.</p></div>
+        </div>
+        <div class="driver-grid">
+          <article class="driver-card driver-highlight"><span class="driver-label">DEFAULT BASELINE</span><h3>Android System graphics</h3><p>Use the graphics driver supplied by the device firmware as the default baseline across this compatibility directory.</p><span class="driver-state">Default recommendation</span></article>
+          <article class="driver-card"><span class="driver-label">COMMUNITY REFERENCE</span><h3>PanVK · Job Manager</h3><p>The referenced FristOneRR PanVK 3.7.0 list targets Valhall v9 GPUs and reports additional Bifrost support with DXVK version limitations.</p><span class="driver-state">Device and version dependent</span></article>
+          <article class="driver-card"><span class="driver-label">SEPARATE RESEARCH TRACK</span><h3>Mali CSF · PAN_ARCH v10+</h3><p>G610, G615, G710, G720 and Immortalis belong to the newer CSF path. The referenced FristOneRR PanVK 3.7.0 build does not list these families as supported.</p><span class="driver-state driver-warning">Experimental / unvalidated in that reference build</span></article>
+        </div>
+        <div class="callout"><strong>Important:</strong> A supported GPU family does not prove that every phone using it works. Kernel interface, firmware, Vulkan support, wrapper, DXVK version and game requirements all matter.</div>
+        <a class="inline-link" href="https://github.com/FristOneRR/FristOneRR-Panvk-Driver#device-compatibility" target="_blank" rel="noreferrer">Read upstream PanVK compatibility notes ↗</a>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="verify">
+      <div class="section-heading">
+        <div><p class="eyebrow">DOWNLOAD INTEGRITY</p><h2>Check a SHA-256 hash.</h2><p class="section-lead">Choose a downloaded APK, ZIP or driver file, then compare its calculated digest with the SHA-256 value published by the release maintainer.</p></div>
+      </div>
+      <div class="hash-tool">
+        <div class="hash-instructions">
+          <span class="hash-step">LOCAL FILE CHECK</span>
+          <h3>Your file stays in your browser.</h3>
+          <p>This checker reads the selected file locally and uses the browser's Web Crypto API. It does not upload the file to this website.</p>
+          <p class="muted">Use HTTPS (such as GitHub Pages) or localhost for Web Crypto support.</p>
+        </div>
+        <div class="hash-controls">
+          <label class="file-picker"> <span>1. Choose a file</span><input id="hash-file" type="file"></label>
+          <label class="expected-hash"><span>2. Paste the published SHA-256</span><input id="expected-hash" type="text" spellcheck="false" placeholder="64 hexadecimal characters"></label>
+          <button class="button button-primary hash-button" id="hash-button" type="button">Calculate SHA-256</button>
+          <div class="hash-result" id="hash-result" role="status" aria-live="polite">Select a file to begin.</div>
+          <div class="hash-output-wrap" id="hash-output-wrap" hidden><span>Calculated SHA-256</span><code id="hash-output"></code><button class="text-button" id="copy-hash" type="button">Copy hash</button></div>
+        </div>
+      </div>
+      <p class="fine-print">A matching digest means the file matches the published checksum. It does not prove that the file is safe, official or compatible with your device. Only compare against a checksum from a trusted release source.</p>
+    </section>
+
+    <section class="guides-section" id="guides">
+      <div class="section-wrap section-block">
+        <div class="section-heading"><div><p class="eyebrow">PROJECT RESOURCES</p><h2>Useful starting points.</h2><p class="section-lead">Go directly to source code, release information and compatibility documentation.</p></div></div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://github.com/worstpossibleuserlol/Winlator-Mali" target="_blank" rel="noreferrer"><span>01 / SOURCE</span><strong>Winlator Mali repository</strong><small>Branches, device profiles and project development ↗</small></a>
+          <a class="resource-card" href="https://github.com/worstpossibleuserlol/Winlator-Mali/releases" target="_blank" rel="noreferrer"><span>02 / RELEASES</span><strong>Project releases</strong><small>Check for published APKs and release notes ↗</small></a>
+          <a class="resource-card" href="https://github.com/FristOneRR/FristOneRR-Panvk-Driver" target="_blank" rel="noreferrer"><span>03 / DRIVER REFERENCE</span><strong>FristOneRR PanVK</strong><small>Upstream driver builds and compatibility reports ↗</small></a>
+          <a class="resource-card" href="https://github.com/worstpossibleuserlol/Winlator-Mali/tree/feature/mali-useful-forks/device_profiles" target="_blank" rel="noreferrer"><span>04 / DOCUMENTATION</span><strong>Device profiles</strong><small>Recommended, community and experimental targets ↗</small></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="device-dialog" id="device-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Close device details">×</button></form>
+    <p class="eyebrow" id="dialog-status">DEVICE DETAILS</p>
+    <h2 id="dialog-title">Device</h2>
+    <dl class="detail-list">
+      <div><dt>SoC</dt><dd id="dialog-soc"></dd></div>
+      <div><dt>GPU</dt><dd id="dialog-gpu"></dd></div>
+      <div><dt>Default graphics</dt><dd id="dialog-driver"></dd></div>
+      <div><dt>Reference status</dt><dd id="dialog-panvk"></dd></div>
+    </dl>
+    <p class="dialog-note" id="dialog-note"></p>
+    <div id="dialog-sources" class="dialog-sources"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">WM</span><span class="brand-copy"><strong>WINLATOR MALI</strong><small>COMMUNITY COMPATIBILITY HUB</small></span></a>
+      <p>Independent community reference. Not affiliated with Arm, MediaTek or device manufacturers.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+      <small class="copyright">Device information can change. Review upstream sources before installing drivers.</small>
+    </div>
+  </footer>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

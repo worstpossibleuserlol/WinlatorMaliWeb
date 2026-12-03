@@ -157,3 +157,46 @@ A device should only be promoted from experimental after repeatable, device-spec
 - [FristOneRR PanVK releases](https://github.com/FristOneRR/FristOneRR-Panvk-Driver/releases)
 
 The upstream compatibility list and experimental device matrix can change. Review the linked sources before relying on a device status for a new installation.
+
+
+---
+
+## Website
+
+WinlatorMaliWeb includes a responsive, static website frontend.
+
+### Website features
+
+- Search the 76-entry device directory by model, SoC, GPU or notes.
+- Filter by recommended, community-reported or experimental status.
+- Filter by Mali GPU family and open device details with source references.
+- Read driver-family guidance for Job Manager and CSF GPU generations.
+- Calculate a file's SHA-256 digest in the browser and compare it with a publisher-provided checksum. The selected file is processed locally; it is not uploaded by the checker.
+- Open the project source, release page and upstream PanVK references.
+
+### Files
+
+- `index.html` — website layout and page content.
+- `assets/styles.css` — responsive visual design and mobile navigation styles.
+- `assets/app.js` — device search, filters, device details and SHA-256 checker.
+- `data/devices.json` — catalogue of 10 recommended, 16 other community-reported and 50 experimental device entries.
+- `assets/favicon.svg` — site icon.
+
+### Preview locally
+
+Use a local HTTP server from the repository root (not a direct `file://` URL):
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+### Publish with GitHub Pages
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select the `main` branch and the `/(root)` folder, then save.
+4. Once GitHub Pages finishes publishing, use the Pages URL displayed in repository settings.
+
+The site is plain HTML, CSS and JavaScript and does not require a package manager or build step.
