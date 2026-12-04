@@ -406,3 +406,24 @@ body.creator-message-open {
   .lab-game-terminal-screen { grid-template-columns: 66px minmax(0,1fr); gap: 11px; min-height: 170px; padding-inline: 6px; }
   .lab-game-terminal-emblem { width: 60px; height: 60px; font-size: 22px; }
 }
+
+
+/* Winlator Lab: non-destructive container recovery worksheet */
+.lab-recovery-card { max-width: 100%; }
+.lab-recovery-safety-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(222,174,102,.28);
+  border-radius: 8px;
+  background: rgba(82,55,24,.2);
+  color: #e7c99b;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.lab-recovery-safety-note strong { color: #f3d8ad; }
+.lab-recovery-results { margin-top: 13px; }
+.lab-engineering-status[data-state="error"] { color: #ff9c9c; }
+@media (max-width: 620px) {
+  .lab-recovery-card { padding: 16px; }
+  .lab-recovery-safety-note { padding: 11px; }
+}
