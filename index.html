@@ -1143,21 +1143,24 @@
   <section class="winlator-lab-screen" id="winlator-lab" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Winlator Lab">
     <div class="lab-background-grid" aria-hidden="true"></div>
     <header class="lab-topbar">
-      <button class="brand lab-brand-button" id="lab-exit" type="button" aria-label="Return to Winlator Mali home">
-        <img class="brand-logo" src="./assets/winlator-logo.svg" alt="" width="60" height="54">
-        <span class="brand-label">Winlator Mali</span>
-      </button>
-      <div class="lab-topbar-status">
-        <span class="lab-status-dot"></span>
-        <span>PRIVATE CORNER</span>
-        <span class="lab-topbar-divider">/</span>
-        <span>OFFLINE EXPERIENCE</span>
+      <div class="lab-topbar-label">
+        <span class="lab-topbar-kicker">PRIVATE AREA</span>
+        <span class="lab-topbar-title">WINLATOR LAB</span>
+      </div>
+      <div class="lab-topbar-actions">
+        <div class="lab-topbar-status">
+          <span class="lab-status-dot"></span>
+          <span>OFFLINE EXPERIENCE</span>
+        </div>
+        <button class="lab-close-button" id="lab-close" type="button" aria-label="Close Winlator Lab">
+          <span aria-hidden="true">×</span> Close
+        </button>
       </div>
     </header>
 
     <div class="lab-content">
       <section class="lab-hero">
-        <p class="lab-eyebrow"><span>W</span> WINLATOR MALI · HIDDEN EXPERIENCE</p>
+        <p class="lab-eyebrow">HIDDEN EXPERIENCE <span class="lab-eyebrow-line"></span> RUNTIME ARCHIVE</p>
         <h1>WINLATOR <span>LAB</span></h1>
         <p>A secret corner for Winlator enthusiasts.</p>
         <div class="lab-hero-meta">
@@ -1241,6 +1244,80 @@
         </div>
       </section>
 
+
+      <section class="lab-section" aria-labelledby="lab-tools-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">03 / LAB TOOLKIT</p>
+            <h2 id="lab-tools-title">A few tools for your next experiment.</h2>
+            <p>Quick explanations, a graphics-path guide, and a private notebook for keeping test ideas in one place.</p>
+          </div>
+          <span class="lab-section-index">LOCAL TOOLS</span>
+        </div>
+        <div class="lab-tool-grid">
+          <article class="lab-tool-card">
+            <div class="lab-tool-card-heading">
+              <span class="lab-tool-icon">01</span>
+              <div><h3>Runtime path explorer</h3><p>Choose the application's graphics API to see the common translation path to investigate.</p></div>
+            </div>
+            <label class="lab-tool-label" for="lab-api-select">Application graphics API</label>
+            <select id="lab-api-select" class="lab-tool-select">
+              <option value="">Choose an API…</option>
+              <option value="d3d7">Direct3D 7</option>
+              <option value="d3d9">Direct3D 9</option>
+              <option value="d3d10">Direct3D 10</option>
+              <option value="d3d11">Direct3D 11</option>
+              <option value="d3d12">Direct3D 12</option>
+              <option value="opengl">OpenGL</option>
+              <option value="vulkan">Vulkan</option>
+            </select>
+            <div class="lab-api-result" id="lab-api-result" aria-live="polite">
+              <strong>Choose an API to begin.</strong>
+              <p>This guide is educational. The correct route depends on the application, Winlator build and device driver.</p>
+            </div>
+          </article>
+          <article class="lab-tool-card">
+            <div class="lab-tool-card-heading">
+              <span class="lab-tool-icon">02</span>
+              <div><h3>Tip roulette</h3><p>Need a useful reminder? Get a random troubleshooting tip.</p></div>
+            </div>
+            <div class="lab-roulette-card">
+              <span class="lab-tool-eyebrow" id="lab-roulette-category">LAB NOTE / BASELINE</span>
+              <p id="lab-roulette-text">Keep one clean baseline and change one setting at a time.</p>
+            </div>
+            <button class="lab-tool-button" id="lab-roulette-next" type="button">Give me another tip <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
+        <article class="lab-tool-card lab-glossary-card">
+          <div class="lab-tool-card-heading">
+            <span class="lab-tool-icon">03</span>
+            <div><h3>Runtime glossary</h3><p>Search short definitions for common terms from the Windows-on-Android stack.</p></div>
+          </div>
+          <label class="lab-glossary-search">
+            <span class="sr-only">Search the runtime glossary</span>
+            <input id="lab-glossary-search" type="search" placeholder="Search terms like prefix, DynaRec, Vulkan…" autocomplete="off">
+          </label>
+          <div class="lab-glossary-grid" id="lab-glossary-grid" aria-live="polite"><p class="lab-empty-state">Loading glossary…</p></div>
+          <p class="lab-tool-footnote" id="lab-glossary-count">12 terms</p>
+        </article>
+        <article class="lab-tool-card lab-notebook-card">
+          <div class="lab-tool-card-heading">
+            <span class="lab-tool-icon">04</span>
+            <div><h3>Private lab notebook</h3><p>Save configuration ideas, test plans or notes locally in this browser. Nothing is uploaded.</p></div>
+          </div>
+          <label class="lab-tool-label" for="lab-notebook">Your notes</label>
+          <textarea id="lab-notebook" rows="5" maxlength="5000" placeholder="Example: baseline driver, runtime versions, app build, expected result…"></textarea>
+          <div class="lab-notebook-footer">
+            <span id="lab-notebook-status" role="status" aria-live="polite">Notes are stored only in this browser.</span>
+            <div class="lab-tool-actions">
+              <button class="lab-tool-button" id="lab-notebook-save" type="button">Save notes</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-notebook-copy" type="button">Copy</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-notebook-clear" type="button">Clear</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <section class="lab-section lab-message-section" aria-labelledby="lab-messages-title">
         <div class="lab-section-heading">
           <div>
@@ -1251,9 +1328,11 @@
         </div>
         <article class="lab-message-card" aria-live="polite">
           <span class="lab-message-quote" aria-hidden="true">“</span>
-          <p id="lab-message-text">You found this? You're awesome. Also you're cool, User.</p>
+          <p id="lab-message-text">you found a cool easter egg. wow.
+
+-worstpossibleuserlol</p>
           <div class="lab-message-footer">
-            <span id="lab-message-author">A NOTE FROM THE COMMUNITY</span>
+            <span id="lab-message-author">A NOTE FROM THE SITE OWNER</span>
             <button id="lab-next-message" type="button" class="lab-subtle-button">Another message <span aria-hidden="true">↗</span></button>
           </div>
         </article>
@@ -1264,24 +1343,22 @@
           <div>
             <p class="lab-section-kicker">04 / PROVE YOUR RUNTIME KNOWLEDGE</p>
             <h2 id="lab-challenge-title">The mini challenge</h2>
-            <p>Three quick questions. No timer, no pressure—just runtime knowledge.</p>
+            <p>Twenty questions covering Wine, Box64, Proton and the graphics stack. Your best score is saved locally.</p>
           </div>
-          <span class="lab-section-index">03 QUESTIONS</span>
+          <span class="lab-section-index">20 QUESTIONS</span>
         </div>
         <article class="lab-challenge-card" id="lab-challenge">
           <div class="lab-challenge-top">
-            <span id="lab-question-count">QUESTION 01 / 03</span>
+            <span id="lab-question-count">QUESTION 01 / 20</span>
             <div class="lab-challenge-progress" aria-hidden="true"><span id="lab-challenge-progress"></span></div>
           </div>
           <h3 id="lab-question">Which component provides Windows API compatibility?</h3>
           <div class="lab-answer-grid" id="lab-answer-grid">
-            <button type="button" class="lab-answer" data-answer="0">Wine</button>
-            <button type="button" class="lab-answer" data-answer="1">Box64</button>
-            <button type="button" class="lab-answer" data-answer="2">PanVK</button>
+            <button type="button" class="lab-answer">Loading answers…</button>
           </div>
           <p id="lab-answer-feedback" class="lab-answer-feedback" role="status" aria-live="polite">Choose an answer to continue.</p>
           <div class="lab-challenge-bottom">
-            <span id="lab-score">SCORE 0 / 3</span>
+            <span id="lab-score">SCORE 0 / 20</span>
             <button id="lab-next-question" type="button" class="lab-next-button" disabled>Next question <span aria-hidden="true">→</span></button>
           </div>
         </article>
@@ -1289,8 +1366,8 @@
 
       <footer class="lab-footer">
         <p>YOU FOUND THE HIDDEN SIDE OF WINLATOR MALI.</p>
-        <button class="lab-return-button" id="lab-return-home" type="button">Return to Winlator Mali <span aria-hidden="true">↗</span></button>
-        <span class="lab-footer-note">Tap the Winlator logo above to return home at any time.</span>
+        <button class="lab-return-button" id="lab-return-home" type="button">Close Winlator Lab <span aria-hidden="true">×</span></button>
+        <span class="lab-footer-note">Your home screen and logo return when you close the Lab.</span>
       </footer>
     </div>
   </section>
