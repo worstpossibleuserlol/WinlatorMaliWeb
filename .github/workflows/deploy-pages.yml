@@ -26,8 +26,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check assets/app.js
-          node --check assets/chess.js
-          node --check assets/stockfish-worker.js
+          node --check assets/lab-engineering.js
 
       - name: Validate website files and device list
         shell: bash
@@ -40,10 +39,8 @@ jobs:
               Path("index.html"),
               Path("assets/styles.css"),
               Path("assets/app.js"),
-              Path("assets/chess.css"),
-              Path("assets/chess.js"),
-              Path("assets/stockfish-worker.js"),
-              Path("THIRD-PARTY-NOTICES.md"),
+              Path("assets/lab-engineering.css"),
+              Path("assets/lab-engineering.js"),
               Path("assets/favicon.svg"),
               Path("assets/winlator-logo.svg"),
               Path("data/devices.json"),
@@ -55,8 +52,7 @@ jobs:
 
           html = Path("index.html").read_text(encoding="utf-8")
           javascript = Path("assets/app.js").read_text(encoding="utf-8")
-          chess_javascript = Path("assets/chess.js").read_text(encoding="utf-8")
-          chess_worker = Path("assets/stockfish-worker.js").read_text(encoding="utf-8")
+          lab_engineering_javascript = Path("assets/lab-engineering.js").read_text(encoding="utf-8")
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
           if '<strong id="hero-total">100</strong><span>device profiles</span>' not in html:
               raise SystemExit("Hero device count label or markup regressed.")
@@ -76,26 +72,25 @@ jobs:
           if missing_sections or missing_controls:
               raise SystemExit("Missing workbench sections or controls: " + ", ".join(missing_sections + missing_controls))
 
-          chess_controls = [
-              "lab-chess", "chess-board", "chess-game-status", "chess-engine-status",
-              "chess-bot-elo", "chess-player-color", "chess-time-control",
-              "chess-new-game", "chess-user-rating", "chess-profile-rating",
-              "chess-record", "chess-moves", "chess-match-history",
+          lab_controls = [
+              "lab-engineering-bench", "lab-stack-planner", "lab-stack-app",
+              "lab-stack-architecture", "lab-stack-api", "lab-stack-wrapper",
+              "lab-stack-generate", "lab-stack-save", "lab-stack-profile-list",
+              "lab-log-analyzer", "lab-log-input", "lab-log-analyze", "lab-log-results",
+              "lab-test-checklist", "lab-checklist-items", "lab-checklist-export",
           ]
-          missing_chess_controls = [item for item in chess_controls if f'id="{item}"' not in html]
-          if missing_chess_controls:
-              raise SystemExit("Missing chess arena controls: " + ", ".join(missing_chess_controls))
-          if '<link rel="stylesheet" href="./assets/chess.css">' not in html:
-              raise SystemExit("Chess stylesheet is not linked from index.html.")
-          if '<script src="./assets/chess.js" defer></script>' not in html:
-              raise SystemExit("Chess game script is not linked from index.html.")
-          if 'new Worker("./assets/stockfish-worker.js")' not in chess_javascript:
-              raise SystemExit("Chess game does not point to the published Stockfish worker.")
-          if "stockfish@19.0.1" not in chess_worker:
-              raise SystemExit("Stockfish worker must use the pinned 19.0.1 package.")
-          for elo in (100, 400, 600, 800, 1400, 1800, 2200, 2600, 3000):
-              if f'<option value="{elo}"' not in html:
-                  raise SystemExit(f"Missing chess bot rating preset: {elo}.")
+          missing_lab_controls = [item for item in lab_controls if f'id="{item}"' not in html]
+          if missing_lab_controls:
+              raise SystemExit("Missing Lab engineering controls: " + ", ".join(missing_lab_controls))
+          if '<link rel="stylesheet" href="./assets/lab-engineering.css">' not in html:
+              raise SystemExit("Lab engineering stylesheet is not linked from index.html.")
+          if '<script src="./assets/lab-engineering.js" defer></script>' not in html:
+              raise SystemExit("Lab engineering script is not linked from index.html.")
+          for marker in ("function generatePlan()", "function analyzeLog()", "function renderRunbook()", "winlator-mali-lab-stack-profiles-v1"):
+              if marker not in lab_engineering_javascript:
+                  raise SystemExit("Missing Lab engineering feature: " + marker)
+          if "chess" in html.lower() or "stockfish" in html.lower():
+              raise SystemExit("Chess references remain in the published HTML.")
           element_ids = __import__("re").findall(r'\bid="([^"]+)"', html)
           if len(element_ids) != len(set(element_ids)):
               raise SystemExit("HTML contains duplicate element IDs.")
@@ -176,7 +171,7 @@ jobs:
               raise SystemExit("Winlator Lab's new toolkit controls are incomplete.")
           if ".summary-total { gap: 10px; column-gap: 10px; }" not in stylesheet or "font-kerning: normal;" not in stylesheet:
               raise SystemExit("The compact hero count spacing rule is missing.")
-          print("Website validation passed: 100 device entries, 14 runtime components, Winlator Lab tools, chess arena, pinned Stockfish worker and 20-question challenge.")
+          print("Website validation passed: 100 device entries, 14 runtime components, Winlator Lab engineering tools and 20-question challenge.")
           PY
 
       - name: Assemble static website
@@ -184,9 +179,8 @@ jobs:
         run: |
           mkdir -p _site/assets _site/data
           cp index.html _site/index.html
-          cp assets/styles.css assets/app.js assets/chess.css assets/chess.js assets/stockfish-worker.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
+          cp assets/styles.css assets/app.js assets/lab-engineering.css assets/lab-engineering.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
           cp data/devices.json data/runtimes.json _site/data/
-          cp THIRD-PARTY-NOTICES.md _site/THIRD-PARTY-NOTICES.md
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
