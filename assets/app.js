@@ -1700,10 +1700,10 @@ backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "s
 updateReadingControls();
 
 
-// Winlator Lab entry/exit: logo tap fades between the home site and hidden Lab.
+// Winlator Lab entry/exit: clicking the home logo opens; the Lab has a close-only header.
 const labEntry = document.getElementById("lab-entry");
 const winlatorLab = document.getElementById("winlator-lab");
-const labExit = document.getElementById("lab-exit");
+const labClose = document.getElementById("lab-close");
 const labReturnHome = document.getElementById("lab-return-home");
 let labCloseTimer = null;
 let labReturnFocus = null;
@@ -1716,12 +1716,13 @@ function enterWinlatorLab() {
   }
   labReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : labEntry;
   winlatorLab.hidden = false;
+  winlatorLab.scrollTop = 0;
   winlatorLab.setAttribute("aria-hidden", "false");
   document.body.classList.add("lab-open");
   labEntry.setAttribute("aria-expanded", "true");
   window.requestAnimationFrame(() => {
     winlatorLab.classList.add("is-active");
-    labExit.focus({ preventScroll: true });
+    labClose.focus({ preventScroll: true });
   });
 }
 
@@ -1743,7 +1744,7 @@ function exitWinlatorLab() {
 }
 
 labEntry.addEventListener("click", enterWinlatorLab);
-labExit.addEventListener("click", exitWinlatorLab);
+labClose.addEventListener("click", exitWinlatorLab);
 labReturnHome.addEventListener("click", exitWinlatorLab);
 
 document.addEventListener("keydown", (event) => {
@@ -1751,16 +1752,31 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     exitWinlatorLab();
   }
+  if (event.key === "Tab" && !winlatorLab.hidden) {
+    const focusable = [...winlatorLab.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 
-// Secret messages rotate locally. The supplied user message is first and unchanged.
+// Secret messages rotate locally. The site-owner message is first and preserved exactly.
 const labMessages = [
-  { text: "You found this? You're awesome. Also you're cool, User.", author: "A NOTE FROM THE COMMUNITY" },
+  { text: "you found a cool easter egg. wow.\n\n-worstpossibleuserlol", author: "A NOTE FROM THE SITE OWNER" },
   { text: "One clean baseline beats five mystery tweaks.", author: "A DEBUGGING REMINDER" },
   { text: "A black screen is a clue, not a verdict. Check the logs.", author: "FROM THE TROUBLESHOOTING DESK" },
   { text: "Make every test repeatable. Future you will appreciate it.", author: "FROM THE LAB ARCHIVE" },
   { text: "A package that installs is only the beginning of the test.", author: "A RUNTIME REMINDER" },
-  { text: "Keep experimenting. Keep your backups. Keep your notes.", author: "FROM WINLATOR MALI" }
+  { text: "Keep experimenting. Keep your backups. Keep your notes.", author: "FROM WINLATOR MALI" },
+  { text: "The best fix is the one you can explain and reproduce.", author: "FROM THE DEBUGGING DESK" },
+  { text: "Your GPU is one part of a much bigger software stack.", author: "A GRAPHICS NOTE" }
 ];
 let currentLabMessage = 0;
 function nextSecretMessage() {
@@ -1776,50 +1792,68 @@ function nextSecretMessage() {
 }
 document.getElementById("lab-next-message").addEventListener("click", nextSecretMessage);
 
-// Three-question runtime challenge. Answers are educational, not a compatibility test.
+// Twenty-question runtime challenge. Answer order is shuffled; best score stays local.
 const labQuestions = [
-  {
-    question: "Which component provides Windows API compatibility?",
-    options: ["Wine", "Box64", "PanVK"],
-    answer: 0,
-    correct: "Correct. Wine provides the Windows API compatibility layer.",
-    wrong: "Not quite. Wine is the Windows API compatibility layer."
-  },
-  {
-    question: "What is Box64 mainly designed to run on a supported 64-bit ARM Linux host?",
-    options: ["x86-64 Linux programs", "Android APKs", "Mali GPU firmware"],
-    answer: 0,
-    correct: "Correct. Box64 translates x86-64 Linux programs for supported non-x86-64 hosts.",
-    wrong: "Not quite. Box64 is for x86-64 Linux programs on supported non-x86-64 systems."
-  },
-  {
-    question: "Proton is Valve's compatibility tool intended for use with which client?",
-    options: ["Steam", "A standalone Android launcher", "The Android system settings"],
-    answer: 0,
-    correct: "Correct. Proton is Valve's Steam Play compatibility tool based on Wine and additional components.",
-    wrong: "Not quite. Valve describes Proton as a compatibility tool for Steam Play."
-  }
+  { q:"What is Wine primarily designed to provide?", options:["Windows API compatibility","x86-64 CPU translation","A Vulkan GPU driver","A complete Windows virtual machine"], correct:"Windows API compatibility", why:"Wine implements Windows API compatibility on supported host operating systems; it is not a complete Windows virtual machine." },
+  { q:"What does the Wine name originally expand to?", options:["Windows Interface Network Engine","Wine Is Not an Emulator","Windows Integration for Native Execution","Windows Instruction Native Environment"], correct:"Wine Is Not an Emulator", why:"Wine is a recursive acronym: Wine Is Not an Emulator." },
+  { q:"Which statement best describes Wine?", options:["It replaces the device GPU driver","It creates a full Windows virtual machine","It translates Windows API calls for the host","It converts ARM64 code into x86-64 code"], correct:"It translates Windows API calls for the host", why:"Wine translates Windows API calls into the host operating system's interfaces rather than booting a full Windows guest." },
+  { q:"What kind of programs is Box64 designed to run?", options:["Windows ARM64 drivers","32-bit Android APKs","x86-64 Linux programs","Vulkan shaders only"], correct:"x86-64 Linux programs", why:"Box64 targets x86-64 Linux userspace programs on supported non-x86-64 hosts such as 64-bit ARM." },
+  { q:"Which host environment is listed as a Box64 target?", options:["64-bit ARM Linux","32-bit Windows","An x86-only BIOS","Any Android device without Linux userspace"], correct:"64-bit ARM Linux", why:"The upstream project describes Box64 for non-x86-64 Linux hosts including 64-bit ARM." },
+  { q:"What does DynaRec mean in the Box64 context?", options:["Dynamic recompiler","Display name resolver","Driver compatibility registry","DirectX runtime controller"], correct:"Dynamic recompiler", why:"DynaRec is Box64's dynamic recompiler, which translates code blocks for supported host architectures." },
+  { q:"Which project is commonly used for 32-bit x86 Linux programs rather than relying on Box64 alone?", options:["Box86","PanVK","VKD3D-Proton","WineD3D"], correct:"Box86", why:"The Box64 project points to Box86 for 32-bit binaries; Box64 itself targets x86-64 programs." },
+  { q:"Which set contains examples of native system libraries Box64 can leverage?", options:["libc, libm and SDL","Direct3D, Win32 and NTFS","DXVK, VKD3D and D7VK","APK, AAB and DEX"], correct:"libc, libm and SDL", why:"Box64 can use native host libraries such as libc, libm, SDL and OpenGL." },
+  { q:"Proton is designed primarily to work with which client?", options:["Steam","Android Settings","A Mali firmware updater","A Windows device manager"], correct:"Steam", why:"Valve describes Proton as a compatibility tool for use with the Steam client." },
+  { q:"Proton is based on which technology plus additional components?", options:["Box64","Wine","PanVK","The Android Runtime"], correct:"Wine", why:"Valve describes Proton as a Steam Play compatibility tool based on Wine and additional components." },
+  { q:"What is the main goal of Proton in Steam Play?", options:["Run Windows games on Linux","Turn Vulkan into OpenGL","Emulate an entire x86 PC in hardware","Install Android applications on Windows"], correct:"Run Windows games on Linux", why:"Proton allows many Windows-exclusive games to run on Linux through Steam Play." },
+  { q:"What is a Wine prefix commonly used to store?", options:["A separate Wine environment and its Windows-like files and settings","The phone's GPU firmware","A Box64 source-code mirror","The Android boot image"], correct:"A separate Wine environment and its Windows-like files and settings", why:"A Wine prefix contains a Wine environment, including its virtual C: drive and registry/configuration data." },
+  { q:"Which component is commonly paired with Direct3D 12 translation to Vulkan?", options:["VKD3D / VKD3D-Proton","Box64","PanVK","Wine Mono"], correct:"VKD3D / VKD3D-Proton", why:"VKD3D-based projects translate Direct3D 12 to Vulkan; confirm the exact application's and build's requirements." },
+  { q:"Which graphics translator is commonly associated with Direct3D 9–11 to Vulkan?", options:["DXVK","Box64","FEXCore","PanVK CSF"], correct:"DXVK", why:"DXVK translates Direct3D 9, 10 and 11 to Vulkan." },
+  { q:"Which item is a graphics API rather than a CPU translator?", options:["Vulkan","Box64","FEXCore","Box86"], correct:"Vulkan", why:"Vulkan is a graphics and compute API. Box64, FEXCore and Box86 are CPU-translation projects." },
+  { q:"Which item is a Mali Vulkan driver project in Mesa?", options:["PanVK","Proton","Box64","Wine Mono"], correct:"PanVK", why:"PanVK is Mesa's Vulkan driver for supported Arm Mali GPU families; device and driver support still depends on the exact hardware and kernel." },
+  { q:"What is the main role of a GPU driver in this stack?", options:["Connect graphics API requests to the device GPU","Translate every Windows API call","Translate x86-64 CPU instructions","Store a Wine prefix"], correct:"Connect graphics API requests to the device GPU", why:"A GPU driver implements the host graphics interface for the device GPU; it is separate from Wine and CPU translation." },
+  { q:"Why should a test change only one runtime setting at a time?", options:["To identify which change affected the result","To make every game run faster","To guarantee a successful launch","To avoid recording versions"], correct:"To identify which change affected the result", why:"Changing one variable at a time makes cause and effect easier to identify and reproduce." },
+  { q:"What does a matching SHA-256 checksum help verify?", options:["That a file matches the published digest","That the app is guaranteed compatible","That a GPU is supported by PanVK","That a runtime has the newest features"], correct:"That a file matches the published digest", why:"A matching SHA-256 digest indicates the file's bytes match the file represented by that published checksum; it does not prove safety or compatibility by itself." },
+  { q:"Why record exact runtime versions when reporting a test?", options:["So another person can reproduce the configuration","So the device automatically selects faster settings","So the app can skip graphics initialization","So Android can change the GPU driver"], correct:"So another person can reproduce the configuration", why:"Exact version and configuration details make a result more reproducible and easier to compare." }
 ];
+if (labQuestions.length !== 20) throw new Error("Winlator Lab challenge must contain exactly 20 questions.");
+
+const labQuizStorageKey = "winlator-mali-lab-best-score-v1";
 let labQuestionIndex = 0;
 let labScore = 0;
 let labAnswered = false;
+let labCurrentOptions = [];
+let labBestScore = 0;
+try {
+  const storedBest = Number(localStorage.getItem(labQuizStorageKey) || 0);
+  if (Number.isFinite(storedBest)) labBestScore = Math.max(0, Math.min(20, storedBest));
+} catch { labBestScore = 0; }
+
+function shuffleLabOptions(options) {
+  const shuffled = [...options];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 function renderMiniChallenge() {
   const question = labQuestions[labQuestionIndex];
   const options = document.getElementById("lab-answer-grid");
+  labCurrentOptions = shuffleLabOptions(question.options);
   document.getElementById("lab-question-count").textContent =
-    "QUESTION " + String(labQuestionIndex + 1).padStart(2, "0") + " / " + String(labQuestions.length).padStart(2, "0");
-  document.getElementById("lab-question").textContent = question.question;
-  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / " + labQuestions.length;
-  document.getElementById("lab-challenge-progress").style.width =
-    ((labQuestionIndex + (labAnswered ? 1 : 0)) / labQuestions.length * 100) + "%";
+    "QUESTION " + String(labQuestionIndex + 1).padStart(2, "0") + " / 20";
+  document.getElementById("lab-question").textContent = question.q;
+  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / 20";
+  document.getElementById("lab-challenge-progress").style.width = (labQuestionIndex / 20 * 100) + "%";
   document.getElementById("lab-answer-feedback").textContent = "Choose an answer to continue.";
   document.getElementById("lab-answer-feedback").className = "lab-answer-feedback";
   const next = document.getElementById("lab-next-question");
   next.disabled = true;
-  next.textContent = labQuestionIndex === labQuestions.length - 1 ? "See result" : "Next question →";
+  next.textContent = labQuestionIndex === 19 ? "Finish challenge" : "Next question →";
+  next.dataset.restart = "false";
   options.replaceChildren();
-  question.options.forEach((label, index) => {
+  labCurrentOptions.forEach((label, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "lab-answer";
@@ -1829,51 +1863,55 @@ function renderMiniChallenge() {
     options.append(button);
   });
   labAnswered = false;
+  document.getElementById("lab-best-score").textContent = labBestScore + " / 20";
 }
 
 function answerMiniChallenge(choice) {
   if (labAnswered) return;
   labAnswered = true;
   const question = labQuestions[labQuestionIndex];
-  const correct = choice === question.answer;
+  const selected = labCurrentOptions[choice];
+  const correct = selected === question.correct;
   if (correct) labScore += 1;
   document.querySelectorAll("#lab-answer-grid .lab-answer").forEach((button, index) => {
     button.disabled = true;
-    if (index === question.answer) button.classList.add("is-correct");
+    if (labCurrentOptions[index] === question.correct) button.classList.add("is-correct");
     else if (index === choice) button.classList.add("is-wrong");
   });
   const feedback = document.getElementById("lab-answer-feedback");
-  feedback.textContent = correct ? question.correct : question.wrong;
+  feedback.replaceChildren();
+  const verdict = document.createElement("strong");
+  verdict.textContent = correct ? "Correct." : "Not quite.";
+  const explanation = document.createElement("span");
+  explanation.className = "lab-feedback-detail";
+  explanation.textContent = question.why;
+  feedback.append(verdict, explanation);
   feedback.classList.add(correct ? "is-correct" : "is-wrong");
-  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / " + labQuestions.length;
-  document.getElementById("lab-challenge-progress").style.width =
-    ((labQuestionIndex + 1) / labQuestions.length * 100) + "%";
+  document.getElementById("lab-score").textContent = "SCORE " + labScore + " / 20";
+  document.getElementById("lab-challenge-progress").style.width = ((labQuestionIndex + 1) / 20 * 100) + "%";
   document.getElementById("lab-next-question").disabled = false;
 }
 
-function advanceMiniChallenge() {
+function finishMiniChallenge() {
   if (!labAnswered) return;
-  if (labQuestionIndex < labQuestions.length - 1) {
-    labQuestionIndex += 1;
-    renderMiniChallenge();
-    return;
-  }
-
-  const options = document.getElementById("lab-answer-grid");
-  options.replaceChildren();
+  labBestScore = Math.max(labBestScore, labScore);
+  try { localStorage.setItem(labQuizStorageKey, String(labBestScore)); } catch {}
+  document.getElementById("lab-answer-grid").replaceChildren();
   document.getElementById("lab-question-count").textContent = "CHALLENGE COMPLETE";
   document.getElementById("lab-question").textContent =
-    labScore === 3 ? "Perfect run. Runtime knowledge unlocked." :
-    labScore === 2 ? "Nice work. You know your runtime layers." :
-    "Good first run. The Lab notes have the answers.";
+    labScore === 20 ? "Perfect run. Runtime knowledge unlocked." :
+    labScore >= 15 ? "Excellent work. You know your runtime stack." :
+    labScore >= 10 ? "Nice run. Keep exploring the Lab notes." :
+    "First run complete. The glossary and facts are here to help.";
   const feedback = document.getElementById("lab-answer-feedback");
-  feedback.textContent = "Final score: " + labScore + " / " + labQuestions.length + ". Run it again whenever you want.";
+  feedback.textContent = "Final score: " + labScore + " / 20. Best score: " + labBestScore + " / 20.";
   feedback.className = "lab-answer-feedback is-correct";
   document.getElementById("lab-challenge-progress").style.width = "100%";
   const next = document.getElementById("lab-next-question");
   next.disabled = false;
   next.textContent = "Try again";
   next.dataset.restart = "true";
+  document.getElementById("lab-best-score").textContent = labBestScore + " / 20";
 }
 
 document.getElementById("lab-next-question").addEventListener("click", () => {
@@ -1881,10 +1919,132 @@ document.getElementById("lab-next-question").addEventListener("click", () => {
   if (next.dataset.restart === "true") {
     labQuestionIndex = 0;
     labScore = 0;
-    next.dataset.restart = "false";
     renderMiniChallenge();
     return;
   }
-  advanceMiniChallenge();
+  if (!labAnswered) return;
+  if (labQuestionIndex < 19) {
+    labQuestionIndex += 1;
+    renderMiniChallenge();
+  } else {
+    finishMiniChallenge();
+  }
+});
+
+// Runtime path explorer.
+const labApiGuides = {
+  d3d7: ["Direct3D 7 → D7VK or WineD3D path", "D7VK is a Direct3D 7-to-Vulkan translation project. Check the exact package, Vulkan driver and application requirements."],
+  d3d9: ["Direct3D 9 → DXVK or WineD3D path", "DXVK commonly translates Direct3D 9 to Vulkan. WineD3D is another path; compare logs and version requirements."],
+  d3d10: ["Direct3D 10 → DXVK or WineD3D path", "DXVK commonly translates Direct3D 10 to Vulkan. The selected Vulkan driver must expose the capabilities the app needs."],
+  d3d11: ["Direct3D 11 → DXVK or WineD3D path", "DXVK commonly translates Direct3D 11 to Vulkan. Keep Android System graphics as the baseline before trying community drivers."],
+  d3d12: ["Direct3D 12 → VKD3D / VKD3D-Proton path", "VKD3D-based components translate Direct3D 12 to Vulkan. Verify the exact implementation and app requirements."],
+  opengl: ["OpenGL → host OpenGL path", "Applications using OpenGL may use the host OpenGL implementation through the compatibility stack. Record the device driver and extensions."],
+  vulkan: ["Vulkan → host Vulkan path", "Vulkan applications use the host Vulkan driver. A Vulkan API being present does not guarantee every extension or feature is supported."]
+};
+document.getElementById("lab-api-select").addEventListener("change", (event) => {
+  const result = document.getElementById("lab-api-result");
+  result.replaceChildren();
+  const guide = labApiGuides[event.target.value];
+  if (!guide) {
+    const title = document.createElement("strong");
+    title.textContent = "Choose an API to begin.";
+    const text = document.createElement("p");
+    text.textContent = "This guide is educational. The correct route depends on the application, Winlator build and device driver.";
+    result.append(title, text);
+    return;
+  }
+  const title = document.createElement("strong");
+  title.textContent = guide[0];
+  const text = document.createElement("p");
+  text.textContent = guide[1];
+  result.append(title, text);
+});
+
+// Searchable glossary.
+const labGlossary = [
+  ["API","A set of rules and functions that lets software request services from another component."],
+  ["ARM64","A 64-bit instruction-set architecture used by many Android phone processors."],
+  ["Box64","A userspace translator for running x86-64 Linux programs on supported non-x86-64 Linux hosts."],
+  ["DynaRec","A dynamic recompiler that translates blocks of guest instructions into host instructions."],
+  ["DXVK","A graphics translation layer commonly used to translate Direct3D 9–11 to Vulkan."],
+  ["PanVK","An open-source Vulkan driver in Mesa for supported Arm Mali GPUs."],
+  ["Prefix","A Wine environment with its own Windows-like files, registry data and settings."],
+  ["Proton","Valve's Steam Play compatibility tool, based on Wine and additional components."],
+  ["Vulkan","A low-overhead graphics and compute API; the device driver provides its implementation."],
+  ["VKD3D","A project family that translates Direct3D 12 functionality to Vulkan."],
+  ["Wine","A compatibility layer that implements Windows APIs on other operating systems."],
+  ["WOW64","A Windows compatibility subsystem for running 32-bit Windows applications on 64-bit Windows."]
+];
+const glossaryGrid = document.getElementById("lab-glossary-grid");
+function renderLabGlossary(query = "") {
+  const normalized = query.trim().toLowerCase();
+  const matches = labGlossary.filter(([term, definition]) => (term + " " + definition).toLowerCase().includes(normalized));
+  glossaryGrid.replaceChildren();
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "lab-empty-state";
+    empty.textContent = "No matching terms. Try another word.";
+    glossaryGrid.append(empty);
+  } else {
+    matches.forEach(([term, definition]) => {
+      const card = document.createElement("article");
+      card.className = "lab-glossary-item";
+      const title = document.createElement("strong");
+      title.textContent = term;
+      const text = document.createElement("p");
+      text.textContent = definition;
+      card.append(title, text);
+      glossaryGrid.append(card);
+    });
+  }
+  document.getElementById("lab-glossary-count").textContent = matches.length + " of " + labGlossary.length + " terms";
+}
+document.getElementById("lab-glossary-search").addEventListener("input", (event) => renderLabGlossary(event.target.value));
+renderLabGlossary();
+
+// Tip roulette.
+const labRouletteTips = [
+  ["BASELINE", "Keep one clean container configuration as your reference. Change only a copy when testing a new runtime."],
+  ["ARCHITECTURE", "Confirm whether the app is x86, x86-64 or ARM64 before selecting a translator."],
+  ["GRAPHICS", "Check the actual graphics API before choosing DXVK, VKD3D or D7VK."],
+  ["VERSIONING", "Record complete version numbers and package source URLs; avoid writing only “latest”."],
+  ["LOGS", "Capture the first useful error after a failure. Later messages may only be consequences."],
+  ["CHECKSUM", "When an upstream release publishes a checksum, compare it with the file you downloaded."],
+  ["REPEATABILITY", "Use the same scene, resolution and settings when comparing two test runs."],
+  ["ROLLBACK", "Keep a restore path before changing a driver, prefix or major runtime component."],
+  ["GPU", "A GPU family name is not proof that a specific kernel driver or Vulkan extension is available."],
+  ["REPORTING", "Include the device model, firmware, app build, runtime versions and exact steps to reproduce."]
+];
+let lastRouletteIndex = -1;
+document.getElementById("lab-roulette-next").addEventListener("click", () => {
+  let index = Math.floor(Math.random() * labRouletteTips.length);
+  if (labRouletteTips.length > 1 && index === lastRouletteIndex) index = (index + 1) % labRouletteTips.length;
+  lastRouletteIndex = index;
+  document.getElementById("lab-roulette-category").textContent = "LAB NOTE / " + labRouletteTips[index][0];
+  document.getElementById("lab-roulette-text").textContent = labRouletteTips[index][1];
+});
+
+// Private notebook stored only in this browser.
+const labNotebookKey = "winlator-mali-lab-notebook-v1";
+const labNotebook = document.getElementById("lab-notebook");
+const labNotebookStatus = document.getElementById("lab-notebook-status");
+try { labNotebook.value = localStorage.getItem(labNotebookKey) || ""; } catch {}
+document.getElementById("lab-notebook-save").addEventListener("click", () => {
+  try {
+    localStorage.setItem(labNotebookKey, labNotebook.value.slice(0, 5000));
+    labNotebookStatus.textContent = "Saved in this browser only.";
+  } catch {
+    labNotebookStatus.textContent = "Browser storage is unavailable. Copy your notes before leaving.";
+  }
+});
+document.getElementById("lab-notebook-copy").addEventListener("click", () => {
+  copyWorkbenchText(labNotebook.value, labNotebookStatus, "Lab notes copied.");
+});
+document.getElementById("lab-notebook-clear").addEventListener("click", () => {
+  if (!window.confirm("Clear the notes saved in this browser?")) return;
+  labNotebook.value = "";
+  try { localStorage.removeItem(labNotebookKey); } catch {}
+  labNotebookStatus.textContent = "Local Lab notes cleared.";
 });
 renderMiniChallenge();
+
