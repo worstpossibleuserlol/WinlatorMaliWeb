@@ -1539,6 +1539,80 @@
         </div>
       </section>
 
+      <section class="lab-section" id="lab-recovery-planner" aria-labelledby="lab-recovery-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">05 / SAFE RECOVERY WORKSHEET</p>
+            <h2 id="lab-recovery-title">Recover without making the problem worse.</h2>
+            <p>Build a symptom-specific checklist, protect container data and create a shareable recovery note. This tool does not modify your phone or container.</p>
+          </div>
+          <span class="lab-section-index">RECOVERY TOOL</span>
+        </div>
+        <article class="lab-engineering-card lab-recovery-card">
+          <div class="lab-engineering-heading">
+            <span class="lab-engineering-number">09</span>
+            <div>
+              <p class="lab-tool-eyebrow">CONTAINER RECOVERY PLANNER</p>
+              <h3>Start with evidence. Protect your prefix.</h3>
+              <p>Choose the symptom and what changed most recently. The planner creates an ordered, non-destructive checklist for that situation.</p>
+            </div>
+          </div>
+          <div class="lab-stack-fields">
+            <label class="lab-engineering-label" for="lab-recovery-symptom">What is going wrong?
+              <select class="lab-engineering-select" id="lab-recovery-symptom">
+                <option value="startup">Container will not start</option>
+                <option value="launch">Windows app or game will not launch</option>
+                <option value="blackscreen">Black screen or no visible output</option>
+                <option value="graphics">Rendering errors or visual corruption</option>
+                <option value="regression">It broke after an update or settings change</option>
+                <option value="inputaudio">Audio, controller or keyboard problem</option>
+                <option value="storage">Storage warning or suspected full container</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label" for="lab-recovery-change">Most recent change
+              <select class="lab-engineering-select" id="lab-recovery-change">
+                <option value="unknown">Not sure</option>
+                <option value="none">No recent change identified</option>
+                <option value="wine">Wine runtime</option>
+                <option value="box64">Box64 / CPU translation</option>
+                <option value="wrapper">DXVK / VKD3D / graphics wrapper</option>
+                <option value="driver">Mali graphics driver</option>
+                <option value="display">Resolution or display setting</option>
+                <option value="storage">Storage or file change</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label" for="lab-recovery-backup">Is there a verified backup?
+              <select class="lab-engineering-select" id="lab-recovery-backup">
+                <option value="no">No backup has been made</option>
+                <option value="unsure">I am not sure</option>
+                <option value="yes">Yes, a backup is available</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label" for="lab-recovery-app">Application / game
+              <input class="lab-engineering-input" id="lab-recovery-app" type="text" maxlength="140" placeholder="Name and version, if known">
+            </label>
+            <label class="lab-engineering-label" for="lab-recovery-build">Winlator build / Android version
+              <input class="lab-engineering-input" id="lab-recovery-build" type="text" maxlength="180" placeholder="Build number and Android version">
+            </label>
+            <label class="lab-engineering-label" for="lab-recovery-container">Container label
+              <input class="lab-engineering-input" id="lab-recovery-container" type="text" maxlength="120" placeholder="A nickname only; do not enter a private path">
+            </label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-recovery-observation">What did you observe?
+              <textarea class="lab-engineering-textarea" id="lab-recovery-observation" rows="4" maxlength="1800" placeholder="Exact error text, what you clicked, and what happened. Remove account details or private paths."></textarea>
+            </label>
+          </div>
+          <div class="lab-recovery-safety-note"><strong>Safety first:</strong> do not reset, delete or overwrite a container just to try a generic fix. Back up important data with the app's supported method before changing runtimes or files.</div>
+          <div class="lab-engineering-actions">
+            <button class="lab-tool-button" id="lab-recovery-generate" type="button">Build recovery worksheet</button>
+            <button class="lab-tool-button lab-tool-button-quiet" id="lab-recovery-copy" type="button" disabled>Copy report</button>
+            <button class="lab-tool-button lab-tool-button-quiet" id="lab-recovery-download" type="button" disabled>Download .md</button>
+          </div>
+          <p class="lab-engineering-status" id="lab-recovery-status" role="status" aria-live="polite">The worksheet is generated locally in your browser. Nothing is uploaded or repaired automatically.</p>
+          <pre class="lab-planner-results lab-recovery-results" id="lab-recovery-results" hidden></pre>
+          <p class="lab-engineering-footnote">This planner organizes checks and evidence; it cannot read device logs, access container files, restore a backup or prove that a particular runtime is compatible.</p>
+        </article>
+      </section>
+
       <section class="lab-section" aria-labelledby="lab-facts-title">
         <div class="lab-section-heading">
           <div>
@@ -1773,5 +1847,6 @@
   <script src="./assets/lab-journal.js" defer></script>
   <script src="./assets/lab-issue.js" defer></script>
   <script src="./assets/lab-planners.js" defer></script>
+  <script src="./assets/lab-recovery.js" defer></script>
 </body>
 </html>
