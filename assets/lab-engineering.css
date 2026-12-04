@@ -286,3 +286,77 @@ body.creator-message-open {
   .lab-creator-screen { padding-inline: 18px; }
   .lab-creator-message h2 { max-width: 100%; overflow-wrap: anywhere; }
 }
+
+
+/* Winlator Lab: embedded browser game */
+.lab-games-section { padding-top: 42px; }
+.lab-game-card {
+  overflow: hidden;
+  border: 1px solid rgba(137,170,194,.2);
+  border-radius: 13px;
+  background: linear-gradient(155deg,rgba(19,30,43,.97),rgba(10,17,26,.99));
+}
+.lab-game-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(137,170,194,.16);
+}
+.lab-game-title { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.lab-game-title > span:last-child { display: grid; gap: 3px; }
+.lab-game-title strong { color: #e8f3fa; font-size: 12px; }
+.lab-game-title small { color: #8199ab; font-size: 9px; }
+.lab-game-live-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #58d6a4;
+  box-shadow: 0 0 12px rgba(88,214,164,.45);
+}
+.lab-game-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid rgba(116,195,235,.34);
+  border-radius: 8px;
+  background: rgba(57,143,189,.13);
+  color: #a9ddf7;
+  font-size: 10px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.lab-game-open:hover { background: rgba(57,143,189,.25); border-color: rgba(116,195,235,.65); }
+.lab-game-frame-wrap { width: 100%; background: #05090f; }
+.lab-game-frame {
+  display: block;
+  width: 100%;
+  height: min(78vh, 780px);
+  min-height: 560px;
+  border: 0;
+  background: #05090f;
+}
+.lab-game-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(137,170,194,.14);
+  color: #7f94a6;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.lab-game-footer a { color: #83cbed; }
+.lab-game-note { margin: 11px 0 0; color: #71879a; font-size: 9px; line-height: 1.7; }
+@media (max-width: 620px) {
+  .lab-game-toolbar { align-items: flex-start; flex-direction: column; }
+  .lab-game-frame { height: 72vh; min-height: 500px; }
+  .lab-game-footer { flex-direction: column; }
+}
