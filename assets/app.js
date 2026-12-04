@@ -1803,7 +1803,7 @@ document.addEventListener("keydown", (event) => {
       labCreatorClose.focus();
       return;
     }
-    const focusable = [...winlatorLab.querySelectorAll('button:not([disabled]), a[href], iframe:not([tabindex="-1"]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')];
+    const focusable = [...winlatorLab.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')];
     if (!focusable.length) return;
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
