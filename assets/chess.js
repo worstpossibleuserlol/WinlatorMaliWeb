@@ -30,7 +30,9 @@
     botClock: $("chess-bot-clock"),
     userName: $("chess-user-name"),
     userAvatar: $("chess-user-avatar"),
+    profileAvatar: $("chess-user-avatar-profile"),
     userRating: $("chess-user-rating"),
+    profileRating: $("chess-profile-rating"),
     userClock: $("chess-user-clock"),
     bestRating: $("chess-best-rating"),
     games: $("chess-games-played"),
@@ -66,7 +68,9 @@
   let pendingPromotion = null;
   let boardFlipped = false;
   let gameToken = 0;
+  let gameActive = false;
   let gameFinished = false;
+  let activeBotElo = 400;
   let engine = null;
   let engineReady = false;
   let enginePromise = null;
@@ -133,12 +137,15 @@
   function renderProfile() {
     setText(ui.userName, profile.name || "You");
     setText(ui.userRating, profile.rating);
+    setText(ui.profileRating, profile.rating);
     setText(ui.bestRating, profile.bestRating);
     setText(ui.games, profile.games);
     setText(ui.wins, profile.wins);
-    setText(ui.userAvatar, (profile.name || "Y").trim().charAt(0).toUpperCase() || "Y");
+    const initial = (profile.name || "Y").trim().charAt(0).toUpperCase() || "Y";
+    setText(ui.userAvatar, initial);
+    setText(ui.profileAvatar, initial);
     setText(ui.profileName, profile.name || "You");
-    const elo = botElo();
+    const elo = gameActive && !gameFinished ? activeBotElo : botElo();
     setText(ui.botName, "Stockfish · " + botTitle(elo));
     setText(ui.botRating, elo + " ELO");
     renderMatchHistory();
@@ -172,9 +179,12 @@
   }
 
   function updateBotProfile() {
-    const elo = botElo();
+    const elo = gameActive && !gameFinished ? activeBotElo : botElo();
     setText(ui.botName, "Stockfish · " + botTitle(elo));
     setText(ui.botRating, elo + " ELO");
+    if (gameActive && !gameFinished && botElo() !== activeBotElo) {
+      setStatus("Opponent changed. Start a new game to apply the new rating.");
+    }
   }
 
   function setStatus(message, kind) {
@@ -233,9 +243,9 @@
     renderClocks();
   }
 
-  function syncClockAfterMove() {
+  function syncClockAfterMove(movedColor) {
     if (clockConfig.seconds) {
-      clockRemaining[game.turn()] += clockConfig.increment;
+      clockRemaining[movedColor] += clockConfig.increment;
       clockLastTick = Date.now();
     }
     renderClocks();
@@ -312,7 +322,7 @@
       if (selectedSquare === square) cell.classList.add("is-selected");
       if (legalTargets.has(square) && ui.showLegal.checked) cell.classList.add(legalCaptures.has(square) ? "is-legal-capture" : "is-legal");
       if (checkSquare === square) cell.classList.add("is-checked");
-      const isPlayerPiece = piece && piece.color === humanColor && game.turn() === humanColor && !gameFinished && !engineBusy;
+      const isPlayerPiece = gameActive && piece && piece.color === humanColor && game.turn() === humanColor && !gameFinished && !engineBusy;
       cell.draggable = Boolean(isPlayerPiece);
       if (piece) {
         const glyph = document.createElement("span");
@@ -327,7 +337,7 @@
         rankLabel.textContent = String(rank);
         cell.append(rankLabel);
       }
-      if (rank === (boardFlipped ? 1 : 8)) {
+      if (rank === (boardFlipped ? 8 : 1)) {
         const fileLabel = document.createElement("span");
         fileLabel.className = "chess-coordinate chess-file";
         fileLabel.textContent = square.charAt(0);
@@ -375,6 +385,7 @@
       ui.moves.append(row);
     }
     setText(ui.moveCount, history.length + (history.length === 1 ? " ply" : " plies"));
+    setText($("chess-move-count-side"), history.length ? "LIVE GAME" : "START POSITION");
     ui.moves.scrollTop = ui.moves.scrollHeight;
   }
 
@@ -390,9 +401,11 @@
     renderMoves();
     renderClocks();
     const playerTurn = game.turn() === humanColor;
-    const statusText = gameFinished
-      ? (ui.result.textContent || "Game finished.")
-      : game.isCheck()
+    const statusText = !gameActive
+      ? "Choose your settings and start a game."
+      : gameFinished
+        ? (ui.result.textContent || "Game finished.")
+        : game.isCheck()
         ? (playerTurn ? "Your king is in check." : "Stockfish is in check.")
         : engineBusy
           ? "Stockfish is thinking…"
@@ -400,13 +413,13 @@
             ? "Your move."
             : "Stockfish to move.";
     if (!gameFinished) setStatus(statusText, game.isCheck() ? "warning" : "");
-    ui.undo.disabled = game.history().length === 0 || engineBusy;
-    ui.hint.disabled = gameFinished || engineBusy || !playerTurn;
-    ui.resign.disabled = gameFinished || game.history().length === 0;
-    ui.claimDraw.disabled = gameFinished || !canClaimDraw();
-    ui.copyPgn.disabled = game.history().length === 0;
-    ui.downloadPgn.disabled = game.history().length === 0;
-    ui.board.classList.toggle("is-locked", gameFinished || !playerTurn || engineBusy);
+    ui.undo.disabled = !gameActive || gameFinished || game.history().length === 0 || engineBusy;
+    ui.hint.disabled = !gameActive || gameFinished || engineBusy || !playerTurn;
+    ui.resign.disabled = !gameActive || gameFinished || game.history().length === 0;
+    ui.claimDraw.disabled = !gameActive || gameFinished || !canClaimDraw();
+    ui.copyPgn.disabled = !gameActive || game.history().length === 0;
+    ui.downloadPgn.disabled = !gameActive || game.history().length === 0;
+    ui.board.classList.toggle("is-locked", !gameActive || gameFinished || !playerTurn || engineBusy);
   }
 
   function playSound(capture) {
@@ -448,10 +461,10 @@
   }
 
   function finishMatch(result, reason) {
-    if (gameFinished) return;
+    if (!gameActive || gameFinished) return;
     gameFinished = true;
     stopClock();
-    const opponent = botElo();
+    const opponent = activeBotElo;
     const before = profile.rating;
     const expected = 1 / (1 + Math.pow(10, (opponent - before) / 400));
     const score = result === "win" ? 1 : result === "draw" ? 0.5 : 0;
@@ -483,7 +496,7 @@
   }
 
   function onSquareClick(square) {
-    if (gameFinished || engineBusy || game.turn() !== humanColor || pendingPromotion) return;
+    if (!gameActive || gameFinished || engineBusy || game.turn() !== humanColor || pendingPromotion) return;
     const piece = squarePiece(square);
     if (selectedSquare) {
       const candidate = game.moves({ square: selectedSquare, verbose: true }).find((move) => move.to === square);
@@ -541,7 +554,7 @@
   }
 
   function tryMove(from, to) {
-    if (!from || !to || gameFinished || engineBusy || game.turn() !== humanColor) return;
+    if (!gameActive || !from || !to || gameFinished || engineBusy || game.turn() !== humanColor) return;
     const move = game.moves({ square: from, verbose: true }).find((item) => item.to === to);
     if (!move) {
       selectedSquare = null;
@@ -556,6 +569,7 @@
   }
 
   function makeHumanMove(from, to, promotion) {
+    if (!gameActive || gameFinished) return;
     if (clockConfig.seconds) tickClock();
     if (gameFinished) return;
     try {
@@ -563,7 +577,7 @@
       if (!move) return;
       selectedSquare = null;
       pendingPromotion = null;
-      syncClockAfterMove();
+      syncClockAfterMove(humanColor);
       playSound(Boolean(move.captured));
       renderGame();
       if (handleGameEndAfterMove()) return;
@@ -659,7 +673,7 @@
       try {
         const played = game.move(move);
         if (!played) throw new Error("Stockfish returned a move that the rules engine rejected.");
-        syncClockAfterMove();
+        syncClockAfterMove(humanColor === "w" ? "b" : "w");
         playSound(Boolean(played.captured));
         renderGame();
         if (!handleGameEndAfterMove() && game.turn() === humanColor) setStatus("Your move.", "");
@@ -729,9 +743,9 @@
   }
 
   async function requestBotMove() {
-    if (gameFinished) return;
+    if (!gameActive || gameFinished) return;
     const token = gameToken;
-    const elo = botElo();
+    const elo = activeBotElo;
     engineBusy = true;
     selectedSquare = null;
     renderGame();
@@ -769,7 +783,7 @@
   }
 
   async function requestHint() {
-    if (gameFinished || engineBusy || game.turn() !== humanColor) return;
+    if (!gameActive || gameFinished || engineBusy || game.turn() !== humanColor) return;
     const token = gameToken;
     engineBusy = true;
     renderGame();
@@ -794,16 +808,16 @@
   }
 
   function renderGameControlsOnly() {
-    ui.hint.disabled = gameFinished || engineBusy || game.turn() !== humanColor;
-    ui.undo.disabled = game.history().length === 0 || engineBusy;
-    ui.resign.disabled = gameFinished || game.history().length === 0;
-    ui.claimDraw.disabled = gameFinished || !canClaimDraw();
-    ui.copyPgn.disabled = game.history().length === 0;
-    ui.downloadPgn.disabled = game.history().length === 0;
+    ui.hint.disabled = !gameActive || gameFinished || engineBusy || game.turn() !== humanColor;
+    ui.undo.disabled = !gameActive || gameFinished || game.history().length === 0 || engineBusy;
+    ui.resign.disabled = !gameActive || gameFinished || game.history().length === 0;
+    ui.claimDraw.disabled = !gameActive || gameFinished || !canClaimDraw();
+    ui.copyPgn.disabled = !gameActive || game.history().length === 0;
+    ui.downloadPgn.disabled = !gameActive || game.history().length === 0;
   }
 
   async function startNewGame(askFirst) {
-    if (askFirst && game && !gameFinished && game.history().length &&
+    if (askFirst && gameActive && !gameFinished && game.history().length &&
         !window.confirm("Start a new game? The current game will end without a rating change.")) return;
     const token = ++gameToken;
     if (engine && engineBusy) {
@@ -814,7 +828,9 @@
     }
     stopClock();
     game = new Chess();
+    gameActive = true;
     gameFinished = false;
+    activeBotElo = botElo();
     selectedSquare = null;
     pendingPromotion = null;
     ui.promotion.hidden = true;
@@ -827,21 +843,29 @@
     setStatus(humanColor === "w" ? "Your move. Good luck." : "Stockfish will open as White.");
     setText(ui.engine, "Starting Stockfish 19…");
     updateBotProfile();
+    engineBusy = true;
     renderGame();
-    startClock();
     try {
       await ensureEngine();
       if (token !== gameToken || gameFinished) return;
+      engineBusy = false;
       setText(ui.engine, "Stockfish 19 ready · single-threaded WASM");
+      renderGame();
+      startClock();
       if (game.turn() !== humanColor) requestBotMove();
     } catch (error) {
+      if (token !== gameToken) return;
+      engineBusy = false;
+      gameActive = false;
+      stopClock();
       setText(ui.engine, "Engine unavailable: " + error.message);
-      setStatus("Stockfish could not load. Check your connection and reload the Lab.", "warning");
+      setStatus("Stockfish could not load. Check your connection, then press Start new game to retry.", "warning");
+      renderGame();
     }
   }
 
   function undoTurn() {
-    if (!game || engineBusy || !game.history().length || gameFinished) return;
+    if (!gameActive || !game || engineBusy || !game.history().length || gameFinished) return;
     stopClock();
     const plies = game.turn() === humanColor ? 2 : 1;
     for (let i = 0; i < plies; i++) {
@@ -854,17 +878,21 @@
     gameFinished = false;
     setText(ui.result, "Last turn taken back. No rating change.");
     renderGame();
-    startClock();
+    if (game.turn() !== humanColor) {
+      requestBotMove();
+    } else {
+      startClock();
+    }
   }
 
   function resignGame() {
-    if (gameFinished || !game.history().length) return;
+    if (!gameActive || gameFinished || !game.history().length) return;
     if (!window.confirm("Resign this game? It will count as a loss.")) return;
     finishMatch("loss", "You resigned.");
   }
 
   function claimDraw() {
-    if (gameFinished || !canClaimDraw()) return;
+    if (!gameActive || gameFinished || !canClaimDraw()) return;
     finishMatch("draw", game.isThreefoldRepetition() ? "Draw claimed by repetition." : "Draw claimed by the 50-move rule.");
   }
 
@@ -887,6 +915,7 @@
   }
 
   async function copyPgn() {
+    if (!gameActive) return;
     const pgn = game.pgn() || "";
     if (!pgn) return;
     const ok = await copyText(pgn);
@@ -894,6 +923,7 @@
   }
 
   function downloadPgn() {
+    if (!gameActive) return;
     const pgn = game.pgn() || "";
     if (!pgn) return;
     const blob = new Blob([pgn], { type: "application/x-chess-pgn;charset=utf-8" });
@@ -945,9 +975,13 @@
       const module = await import("https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm");
       Chess = module.Chess;
       game = new Chess();
-      setText(ui.engine, "Stockfish 19 will load when you start.");
+      gameActive = false;
+      humanColor = "w";
+      clockConfig = readClockConfig();
+      clockRemaining = { w: clockConfig.seconds, b: clockConfig.seconds };
+      setText(ui.engine, "Stockfish 19 loads when you start a match.");
+      setStatus("Choose your settings and start a game.");
       renderGame();
-      await startNewGame(false);
     } catch (error) {
       setStatus("The chess rules library could not load. Check your connection and reload the Lab.", "warning");
       setText(ui.engine, "Chess library unavailable.");
