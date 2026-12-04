@@ -31,6 +31,7 @@ jobs:
           node --check assets/lab-journal.js
           node --check assets/lab-issue.js
           node --check assets/lab-planners.js
+          node --check assets/lab-recovery.js
 
       - name: Validate website files and device list
         shell: bash
@@ -49,6 +50,7 @@ jobs:
               Path("assets/lab-journal.js"),
               Path("assets/lab-issue.js"),
               Path("assets/lab-planners.js"),
+              Path("assets/lab-recovery.js"),
               Path("assets/favicon.svg"),
               Path("assets/winlator-logo.svg"),
               Path("data/devices.json"),
@@ -65,6 +67,7 @@ jobs:
           lab_journal_javascript = Path("assets/lab-journal.js").read_text(encoding="utf-8")
           lab_issue_javascript = Path("assets/lab-issue.js").read_text(encoding="utf-8")
           lab_planners_javascript = Path("assets/lab-planners.js").read_text(encoding="utf-8")
+          lab_recovery_javascript = Path("assets/lab-recovery.js").read_text(encoding="utf-8")
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
           if '<strong id="hero-total">382</strong><span>catalogued device records</span>' not in html:
               raise SystemExit("The current indexed-device count or 382-profile target label regressed.")
@@ -111,11 +114,15 @@ jobs:
               raise SystemExit("Missing Lab planner or creator overlay controls: " + ", ".join(missing_lab_planners))
           if missing_lab_controls:
               raise SystemExit("Missing Lab engineering controls: " + ", ".join(missing_lab_controls))
+          lab_recovery_controls = ["lab-recovery-planner", "lab-recovery-symptom", "lab-recovery-change", "lab-recovery-backup", "lab-recovery-app", "lab-recovery-build", "lab-recovery-container", "lab-recovery-observation", "lab-recovery-generate", "lab-recovery-copy", "lab-recovery-download", "lab-recovery-status", "lab-recovery-results"]
+          missing_recovery_controls = [item for item in lab_recovery_controls if ('id="' + item + '"') not in html]
+          if missing_recovery_controls:
+              raise SystemExit("Missing Lab recovery controls: " + ", ".join(missing_recovery_controls))
           if '<link rel="stylesheet" href="./assets/lab-engineering.css">' not in html:
               raise SystemExit("Lab engineering stylesheet is not linked from index.html.")
           if '<script src="./assets/lab-engineering.js" defer></script>' not in html:
               raise SystemExit("Lab engineering script is not linked from index.html.")
-          for lab_script in ("lab-benchmark.js", "lab-journal.js", "lab-issue.js", "lab-planners.js"):
+          for lab_script in ("lab-benchmark.js", "lab-journal.js", "lab-issue.js", "lab-planners.js", "lab-recovery.js"):
               if f'<script src="./assets/{lab_script}" defer></script>' not in html:
                   raise SystemExit("Missing Lab tool script link: " + lab_script)
           for marker in ("function generatePlan()", "function analyzeLog()", "function renderRunbook()", "winlator-mali-lab-stack-profiles-v1"):
@@ -124,6 +131,8 @@ jobs:
           for marker, source in (
               ("function calculateResolutionPlan()", lab_planners_javascript),
               ("function calculateStoragePlan()", lab_planners_javascript),
+              ("function buildRecoveryPlan()", lab_recovery_javascript),
+              ("Do not reset, delete, overwrite or reinstall", lab_recovery_javascript),
               ("function statsFor(samples)", lab_benchmark_javascript),
               ("winlator-mali-lab-benchmark-sessions-v1", lab_benchmark_javascript),
               ("function render()", lab_journal_javascript),
@@ -228,7 +237,7 @@ jobs:
         run: |
           mkdir -p _site/assets _site/data
           cp index.html _site/index.html
-          cp assets/styles.css assets/app.js assets/lab-engineering.css assets/lab-engineering.js assets/lab-benchmark.js assets/lab-journal.js assets/lab-issue.js assets/lab-planners.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
+          cp assets/styles.css assets/app.js assets/lab-engineering.css assets/lab-engineering.js assets/lab-benchmark.js assets/lab-journal.js assets/lab-issue.js assets/lab-planners.js assets/lab-recovery.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
           cp data/devices.json data/runtimes.json _site/data/
           touch _site/.nojekyll
 
