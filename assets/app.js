@@ -1705,8 +1705,12 @@ const labEntry = document.getElementById("lab-entry");
 const winlatorLab = document.getElementById("winlator-lab");
 const labClose = document.getElementById("lab-close");
 const labReturnHome = document.getElementById("lab-return-home");
+const labSecretTrigger = document.getElementById("lab-secret-trigger");
+const labCreatorScreen = document.getElementById("lab-creator-screen");
+const labCreatorClose = document.getElementById("lab-creator-close");
 let labCloseTimer = null;
 let labReturnFocus = null;
+let labCreatorCloseTimer = null;
 
 function enterWinlatorLab() {
   if (!winlatorLab || !labEntry || winlatorLab.classList.contains("is-active")) return;
@@ -1724,6 +1728,30 @@ function enterWinlatorLab() {
     winlatorLab.classList.add("is-active");
     labClose.focus({ preventScroll: true });
   });
+}
+
+function openLabCreatorMessage() {
+  if (!labCreatorScreen || !labSecretTrigger || labCreatorCloseTimer || !labCreatorScreen.hidden) return;
+  if (!winlatorLab || !winlatorLab.classList.contains("is-active")) return;
+  labCreatorScreen.hidden = false;
+  labCreatorScreen.setAttribute("aria-hidden", "false");
+  window.requestAnimationFrame(() => {
+    labCreatorScreen.classList.add("is-active");
+    labCreatorClose.focus({ preventScroll: true });
+  });
+}
+
+function closeLabCreatorMessage() {
+  if (!labCreatorScreen || labCreatorScreen.hidden || !labCreatorScreen.classList.contains("is-active")) return;
+  labCreatorScreen.classList.remove("is-active");
+  labCreatorScreen.setAttribute("aria-hidden", "true");
+  labCreatorCloseTimer = window.setTimeout(() => {
+    labCreatorScreen.hidden = true;
+    labCreatorCloseTimer = null;
+    if (labSecretTrigger && labSecretTrigger.isConnected && !winlatorLab.hidden) {
+      labSecretTrigger.focus({ preventScroll: true });
+    }
+  }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 340);
 }
 
 function exitWinlatorLab() {
@@ -1746,13 +1774,24 @@ function exitWinlatorLab() {
 labEntry.addEventListener("click", enterWinlatorLab);
 labClose.addEventListener("click", exitWinlatorLab);
 labReturnHome.addEventListener("click", exitWinlatorLab);
+labSecretTrigger.addEventListener("click", openLabCreatorMessage);
+labCreatorClose.addEventListener("click", closeLabCreatorMessage);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !winlatorLab.hidden) {
     event.preventDefault();
-    exitWinlatorLab();
+    if (labCreatorScreen && !labCreatorScreen.hidden) {
+      closeLabCreatorMessage();
+    } else {
+      exitWinlatorLab();
+    }
   }
   if (event.key === "Tab" && !winlatorLab.hidden) {
+    if (labCreatorScreen && !labCreatorScreen.hidden && labCreatorScreen.classList.contains("is-active")) {
+      event.preventDefault();
+      labCreatorClose.focus();
+      return;
+    }
     const focusable = [...winlatorLab.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')];
     if (!focusable.length) return;
     const first = focusable[0];
