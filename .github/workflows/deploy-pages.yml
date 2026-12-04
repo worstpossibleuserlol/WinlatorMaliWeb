@@ -66,9 +66,9 @@ jobs:
           lab_issue_javascript = Path("assets/lab-issue.js").read_text(encoding="utf-8")
           lab_planners_javascript = Path("assets/lab-planners.js").read_text(encoding="utf-8")
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
-          if '<strong id="hero-total">200</strong><span>of 382 profile target</span>' not in html:
+          if '<strong id="hero-total">323</strong><span>of 382 profile target</span>' not in html:
               raise SystemExit("The current indexed-device count or 382-profile target label regressed.")
-          if "RESEARCH TARGET · 382 PROFILES" not in html or "182 additional records remain" not in html:
+          if "RESEARCH TARGET · 382 PROFILES" not in html or "59 additional records remain" not in html:
               raise SystemExit("The 382-profile research target and remaining-profile note must be visible.")
           if "letter-spacing: normal;" not in stylesheet or ".summary-total { gap: 12px; column-gap: 12px; }" not in stylesheet:
               raise SystemExit("Hero count must use normal digit spacing and a compact label gap.")
@@ -146,12 +146,12 @@ jobs:
 
           catalog = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
           devices = catalog.get("devices")
-          if not isinstance(devices, list) or len(devices) != 200:
-              raise SystemExit("Device list must contain exactly 200 entries.")
+          if not isinstance(devices, list) or len(devices) != 323:
+              raise SystemExit("Device list must contain exactly 323 entries.")
 
           numbers = [device.get("number") for device in devices]
-          if numbers != list(range(1, 201)):
-              raise SystemExit("Device list must be numbered consecutively from 1 to 200.")
+          if numbers != list(range(1, 324)):
+              raise SystemExit("Device list must be numbered consecutively from 1 to 323.")
 
           ids = [device.get("id") for device in devices]
           if any(not isinstance(item, str) or not item for item in ids):
@@ -165,7 +165,7 @@ jobs:
           if any(d.get("recordType") != "upstream" for d in devices[1:21]):
               raise SystemExit("Entries 2–21 must be upstream community reports.")
           if any(d.get("recordType") != "report" for d in devices[21:]):
-              raise SystemExit("Entries 22–200 must be hardware-reference reports.")
+              raise SystemExit("Entries 22–323 must be hardware-reference reports.")
           if any(not d.get("name") or not d.get("manufacturer") or not d.get("soc") or not d.get("gpu") or not d.get("note") or not d.get("sourceUrls") for d in devices):
               raise SystemExit("Each entry must include a device, manufacturer, SoC, GPU, note and source URL.")
           if any(not isinstance(url, str) or not url.startswith(("https://", "http://")) for d in devices for url in d.get("sourceUrls", [])):
@@ -216,7 +216,7 @@ jobs:
               raise SystemExit("Winlator Lab's new toolkit controls are incomplete.")
           if ".summary-total { gap: 10px; column-gap: 10px; }" not in stylesheet or "font-kerning: normal;" not in stylesheet:
               raise SystemExit("The compact hero count spacing rule is missing.")
-          print("Website validation passed: 200 indexed device entries, 382-profile research target, 14 runtime components, Winlator Lab engineering tools and 20-question challenge.")
+          print("Website validation passed: 323 indexed device entries, 382-profile research target, 14 runtime components, Winlator Lab engineering tools and 20-question challenge.")
           PY
 
       - name: Assemble static website
