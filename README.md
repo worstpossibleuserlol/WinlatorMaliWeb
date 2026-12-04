@@ -7,6 +7,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 ## What is on the site
 
 - A single numbered 200-entry device directory: the Winlator Mali NOTE Edge target first, 20 upstream PanVK community reports, and 179 device/SoC hardware references across UNISOC, MediaTek, Samsung Exynos and HiSilicon Kirin platforms.
+- A clearly separated 382-profile catalogue research target: 200 entries are currently indexed and 182 are still planned. This is a catalogue goal, not 382 verified or compatible devices.
 - A Runtime Center covering Wine, Proton, Box64, WOWBox64, FEXCore, Direct3D translation layers and Mali graphics paths, with 17 direct community package links, catalog-source links, architecture notes and compatibility caveats.
 - Search across device model, manufacturer, chipset, Mali GPU and notes.
 - GPU-family and manufacturer filters generated from the current device data.
@@ -33,7 +34,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
-The directory contains exactly 200 numbered device records: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–200 are hardware-reference records based on chipset/device and manufacturer specifications. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 179 hardware-reference entries identify devices, SoCs and GPU families; they do not claim Winlator or PanVK compatibility. The directory is a searchable reference catalogue, not automatic hardware detection or a guarantee that the app has been tested on every listed phone.
+The directory contains exactly 200 numbered device records: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–200 are hardware-reference records based on chipset/device and manufacturer specifications. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 179 hardware-reference entries identify devices, SoCs and GPU families; they do not claim Winlator or PanVK compatibility. The directory is a searchable reference catalogue, not automatic hardware detection or a guarantee that the app has been tested on every listed phone. The site's 382-profile figure is a long-term research target; 182 profiles have not yet been added. It must not be read as automatic device recognition, Winlator testing, or compatibility certification.
 
 ## Design and upstream references
 
