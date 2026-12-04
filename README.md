@@ -27,8 +27,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - A private browser-local test history for up to 100 records, with device / app / build / runtime / result / notes, per-record deletion, JSON backup / import and CSV export. Records are not uploaded to the site.
 - A compatibility pre-flight checker that reviews app architecture, graphics API, wrapper pairing, CPU translator, Mali driver path and test preparation. It produces a copyable / downloadable report, flags common mismatches and explicitly does not certify compatibility.
 - A hidden full-screen Winlator Lab, opened by clicking the header Winlator logo and closed with a dedicated Close button or Escape. The Lab itself contains no Winlator logo or Winlator Mali wordmark. It includes Wine, Box64 and Proton facts with upstream links, six expandable tips, rotating secret messages (including the site owner's updated exact message), a 20-question runtime challenge with a locally saved best score, a runtime-path explorer, searchable glossary, tip roulette and private browser-local notebook.
-- A chess arena inside Winlator Lab with a legal 64-square board and Stockfish 19 engine opponent. Choose White or Black and one of nine difficulty presets (100, 400, 600, 800, 1400, 1800, 2200, 2600 or 3000). The local player profile starts at 400 rating and tracks wins, losses, draws, best rating and recent results. Match rating changes are calculated from the selected opponent rating; profiles stay in the browser.
-- Chess tools include legal-move highlights, last-move and check indicators, promotion selection, move history, engine hints, undo, board flip, draw claims, optional clocks with increments, sound toggle, resign, and PGN copy / download. Stockfish and chess.js are loaded from pinned CDN versions at runtime; an internet connection is needed for first engine and rules-library loading.
+- The hidden full-screen Winlator Lab also includes a runtime engineering bench: a configuration planner with API / wrapper consistency notes and up to 20 saved profiles, a local log analyzer for common Wine / Box64 / Vulkan / DXVK / VKD3D / storage clues, and a persistent 10-step test execution checklist with Markdown export.
 - A reading-progress indicator and floating back-to-top control, with reduced-motion support and clearer keyboard focus states.
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
@@ -50,11 +49,10 @@ These are design references, not copied application components or runtime depend
 
 - `index.html` — semantic page structure and content.
 - `assets/styles.css` — responsive layout, typography, controls and dialogs.
-- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, runtime catalog search, local setup worksheet generation, interactive diagnostics, browser-local test history with JSON import/export and CSV export, compatibility pre-flight checks, Winlator Lab navigation / 20-question challenge / glossary / runtime-path explorer / tip roulette / private notebook / messages, Markdown report generation, device details and SHA-256 checking.
-- `assets/chess.js` — browser chess interface, game state, local rating profile, Stockfish UCI controls, clocks, move tools and PGN export.
-- `assets/chess.css` — responsive chessboard, player panels, match controls and move-history styling.
-- `assets/stockfish-worker.js` — same-origin worker bootstrap for the pinned Stockfish.js WebAssembly package loaded from jsDelivr.
+- `assets/app.js` — device loading, search, GPU/manufacturer filtering, source categories, saved devices, side-by-side comparison, sorting, CSV export, runtime catalog search, local setup worksheet generation, interactive diagnostics, browser-local test history with JSON import/export and CSV export, compatibility pre-flight checks, Winlator Lab navigation / engineering bench / runtime planner / log analyzer / persistent test checklist / 20-question challenge / glossary / runtime-path explorer / tip roulette / private notebook / messages, Markdown report generation, device details and SHA-256 checking.
 - `THIRD-PARTY-NOTICES.md` — third-party engine / rules-library sources and licence information.
+- `assets/lab-engineering.js` — local runtime stack planner, log pattern analyzer, saved configuration profiles and persistent test checklist.
+- `assets/lab-engineering.css` — responsive styling for the Lab engineering tools.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
 - `data/devices.json` — the 100-entry numbered device report directory.
