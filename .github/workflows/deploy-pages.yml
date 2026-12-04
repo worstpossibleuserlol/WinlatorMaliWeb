@@ -30,6 +30,7 @@ jobs:
           node --check assets/lab-benchmark.js
           node --check assets/lab-journal.js
           node --check assets/lab-issue.js
+          node --check assets/lab-planners.js
 
       - name: Validate website files and device list
         shell: bash
@@ -47,6 +48,7 @@ jobs:
               Path("assets/lab-benchmark.js"),
               Path("assets/lab-journal.js"),
               Path("assets/lab-issue.js"),
+              Path("assets/lab-planners.js"),
               Path("assets/favicon.svg"),
               Path("assets/winlator-logo.svg"),
               Path("data/devices.json"),
@@ -62,6 +64,7 @@ jobs:
           lab_benchmark_javascript = Path("assets/lab-benchmark.js").read_text(encoding="utf-8")
           lab_journal_javascript = Path("assets/lab-journal.js").read_text(encoding="utf-8")
           lab_issue_javascript = Path("assets/lab-issue.js").read_text(encoding="utf-8")
+          lab_planners_javascript = Path("assets/lab-planners.js").read_text(encoding="utf-8")
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
           if '<strong id="hero-total">100</strong><span>device profiles</span>' not in html:
               raise SystemExit("Hero device count label or markup regressed.")
@@ -92,19 +95,33 @@ jobs:
               "lab-issue-builder", "lab-issue-title", "lab-issue-frequency", "lab-issue-device", "lab-issue-app", "lab-issue-build", "lab-issue-runtime", "lab-issue-expected", "lab-issue-actual", "lab-issue-steps", "lab-issue-log", "lab-issue-redact", "lab-issue-generate", "lab-issue-copy", "lab-issue-download", "lab-issue-report",
           ]
           missing_lab_controls = [item for item in lab_controls if f'id="{item}"' not in html]
+          lab_planner_controls = [
+              "lab-quick-planners", "lab-resolution-planner", "lab-resolution-width",
+              "lab-resolution-height", "lab-resolution-scale", "lab-resolution-calculate",
+              "lab-resolution-copy", "lab-resolution-download", "lab-resolution-results",
+              "lab-storage-planner", "lab-storage-app", "lab-storage-prefix", "lab-storage-temp",
+              "lab-storage-extra", "lab-storage-free", "lab-storage-calculate",
+              "lab-storage-copy", "lab-storage-download", "lab-storage-results",
+              "lab-creator-screen", "lab-creator-close", "lab-secret-trigger",
+          ]
+          missing_lab_planners = [item for item in lab_planner_controls if f'id="{item}"' not in html]
+          if missing_lab_planners:
+              raise SystemExit("Missing Lab planner or creator overlay controls: " + ", ".join(missing_lab_planners))
           if missing_lab_controls:
               raise SystemExit("Missing Lab engineering controls: " + ", ".join(missing_lab_controls))
           if '<link rel="stylesheet" href="./assets/lab-engineering.css">' not in html:
               raise SystemExit("Lab engineering stylesheet is not linked from index.html.")
           if '<script src="./assets/lab-engineering.js" defer></script>' not in html:
               raise SystemExit("Lab engineering script is not linked from index.html.")
-          for lab_script in ("lab-benchmark.js", "lab-journal.js", "lab-issue.js"):
+          for lab_script in ("lab-benchmark.js", "lab-journal.js", "lab-issue.js", "lab-planners.js"):
               if f'<script src="./assets/{lab_script}" defer></script>' not in html:
                   raise SystemExit("Missing Lab tool script link: " + lab_script)
           for marker in ("function generatePlan()", "function analyzeLog()", "function renderRunbook()", "winlator-mali-lab-stack-profiles-v1"):
               if marker not in lab_engineering_javascript:
                   raise SystemExit("Missing Lab engineering feature: " + marker)
           for marker, source in (
+              ("function calculateResolutionPlan()", lab_planners_javascript),
+              ("function calculateStoragePlan()", lab_planners_javascript),
               ("function statsFor(samples)", lab_benchmark_javascript),
               ("winlator-mali-lab-benchmark-sessions-v1", lab_benchmark_javascript),
               ("function render()", lab_journal_javascript),
@@ -205,7 +222,7 @@ jobs:
         run: |
           mkdir -p _site/assets _site/data
           cp index.html _site/index.html
-          cp assets/styles.css assets/app.js assets/lab-engineering.css assets/lab-engineering.js assets/lab-benchmark.js assets/lab-journal.js assets/lab-issue.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
+          cp assets/styles.css assets/app.js assets/lab-engineering.css assets/lab-engineering.js assets/lab-benchmark.js assets/lab-journal.js assets/lab-issue.js assets/lab-planners.js assets/favicon.svg assets/winlator-logo.svg _site/assets/
           cp data/devices.json data/runtimes.json _site/data/
           touch _site/.nojekyll
 
