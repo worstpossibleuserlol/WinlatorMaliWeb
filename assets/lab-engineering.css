@@ -427,3 +427,22 @@ body.creator-message-open {
   .lab-recovery-card { padding: 16px; }
   .lab-recovery-safety-note { padding: 11px; }
 }
+
+/* Reuse the Lab's private-area trigger inside the creator overlay to reveal the next note. */
+.lab-creator-trigger {
+  position: absolute;
+  top: clamp(16px, 3vw, 30px);
+  left: clamp(16px, 3vw, 34px);
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+}
+.lab-creator-trigger .lab-topbar-kicker { color: #71c5ef; }
+.lab-creator-trigger .lab-topbar-title { color: #eaf3fa; }
+.lab-creator-trigger:focus-visible { outline-offset: 4px; }
+.lab-creator-message h2 { white-space: pre-line; }
+@media (max-width: 620px) {
+  .lab-creator-trigger { top: 14px; left: 14px; }
+  .lab-creator-close { top: 14px; right: 14px; }
+}
