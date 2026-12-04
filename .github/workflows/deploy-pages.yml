@@ -66,8 +66,10 @@ jobs:
           lab_issue_javascript = Path("assets/lab-issue.js").read_text(encoding="utf-8")
           lab_planners_javascript = Path("assets/lab-planners.js").read_text(encoding="utf-8")
           stylesheet = Path("assets/styles.css").read_text(encoding="utf-8")
-          if '<strong id="hero-total">200</strong><span>device profiles</span>' not in html:
-              raise SystemExit("Hero device count label or markup regressed.")
+          if '<strong id="hero-total">200</strong><span>of 382 profile target</span>' not in html:
+              raise SystemExit("The current indexed-device count or 382-profile target label regressed.")
+          if "RESEARCH TARGET · 382 PROFILES" not in html or "182 additional records remain" not in html:
+              raise SystemExit("The 382-profile research target and remaining-profile note must be visible.")
           if "letter-spacing: normal;" not in stylesheet or ".summary-total { gap: 12px; column-gap: 12px; }" not in stylesheet:
               raise SystemExit("Hero count must use normal digit spacing and a compact label gap.")
           if "background: var(--line);" not in stylesheet or ".reading-progress span {" not in stylesheet:
@@ -214,7 +216,7 @@ jobs:
               raise SystemExit("Winlator Lab's new toolkit controls are incomplete.")
           if ".summary-total { gap: 10px; column-gap: 10px; }" not in stylesheet or "font-kerning: normal;" not in stylesheet:
               raise SystemExit("The compact hero count spacing rule is missing.")
-          print("Website validation passed: 200 device entries, 14 runtime components, Winlator Lab engineering tools and 20-question challenge.")
+          print("Website validation passed: 200 indexed device entries, 382-profile research target, 14 runtime components, Winlator Lab engineering tools and 20-question challenge.")
           PY
 
       - name: Assemble static website
