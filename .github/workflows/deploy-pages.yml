@@ -107,7 +107,7 @@ jobs:
               "lab-storage-planner", "lab-storage-app", "lab-storage-prefix", "lab-storage-temp",
               "lab-storage-extra", "lab-storage-free", "lab-storage-calculate",
               "lab-storage-copy", "lab-storage-download", "lab-storage-results",
-              "lab-creator-screen", "lab-creator-close", "lab-secret-trigger",
+              "lab-creator-screen", "lab-creator-close", "lab-secret-trigger", "lab-creator-next",
           ]
           missing_lab_planners = [item for item in lab_planner_controls if f'id="{item}"' not in html]
           if missing_lab_planners:
@@ -149,7 +149,7 @@ jobs:
           if len(element_ids) != len(set(element_ids)):
               raise SystemExit("HTML contains duplicate element IDs.")
 
-          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls", "enterWinlatorLab", "exitWinlatorLab", "nextSecretMessage", "renderMiniChallenge", "renderLabGlossary", "labQuestions.length !== 20"):
+          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls", "enterWinlatorLab", "exitWinlatorLab", "openLabCreatorMessage", "toggleLabCreatorMessage", "seriously man there's NOTHING HERE.", "nextSecretMessage", "renderMiniChallenge", "renderLabGlossary", "labQuestions.length !== 20"):
               if marker not in javascript:
                   raise SystemExit("Missing workbench script feature: " + marker)
 
