@@ -166,13 +166,20 @@
   outline-offset: 7px;
 }
 .lab-creator-screen {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 1000;
   display: grid;
   place-items: center;
-  min-height: 100%;
-  overflow: auto;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   padding: 72px 24px 40px;
   background: #030405;
   color: #f4f6f8;
@@ -245,4 +252,37 @@
   .lab-secret-trigger, .lab-creator-screen, .lab-creator-close, .lab-creator-message {
     transition-duration: .01ms !important;
   }
+}
+
+
+/* Lock the scrollable Lab beneath the independent viewport-level creator overlay. */
+.winlator-lab-screen.has-creator-message {
+  overflow: hidden !important;
+  touch-action: none;
+}
+body.creator-message-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+.lab-planner-results {
+  display: block;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 13px;
+  border: 1px solid rgba(105,191,235,.2);
+  border-radius: 8px;
+  background: #070d14;
+  color: #c2d6e4;
+  font: 10px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lab-planner-results[hidden] { display: none; }
+.lab-engineering-status[data-state="good"] { color: #8fdcbc; }
+.lab-engineering-status[data-state="caution"] { color: #f1c78e; }
+.lab-engineering-status[data-state="shortage"],
+.lab-engineering-status[data-state="error"] { color: #ff9c9c; }
+@media (max-width: 620px) {
+  .lab-creator-screen { padding-inline: 18px; }
+  .lab-creator-message h2 { max-width: 100%; overflow-wrap: anywhere; }
 }
