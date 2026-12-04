@@ -10,7 +10,7 @@
       const link=document.createElement("a"); link.href=url; link.download=name; document.body.append(link); link.click(); link.remove(); URL.revokeObjectURL(url); return true;
     } catch { return false; }
   }
-  $("lab-issue-generate").addEventListener("click",()=>{
+  function buildIssueReport() {
     const title=clean($("lab-issue-title").value,140),actual=clean($("lab-issue-actual").value,1600);
     if (!title||!actual) { $("lab-issue-status").textContent="Add a short title and describe the actual behavior first."; return; }
     let log=clean($("lab-issue-log").value,8000);
@@ -41,7 +41,8 @@
     $("lab-issue-report").value=report; $("lab-issue-report").hidden=false;
     $("lab-issue-copy").disabled=false; $("lab-issue-download").disabled=false;
     $("lab-issue-status").textContent="Report generated locally. Review it and remove any remaining private information before sharing.";
-  });
+  }
+  $("lab-issue-generate").addEventListener("click",buildIssueReport);
   $("lab-issue-copy").addEventListener("click",async()=>{
     if (!report) return;
     try { await navigator.clipboard.writeText(report); $("lab-issue-status").textContent="Issue report copied."; }
