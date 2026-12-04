@@ -416,7 +416,7 @@
     ui.undo.disabled = !gameActive || gameFinished || game.history().length === 0 || engineBusy;
     ui.hint.disabled = !gameActive || gameFinished || engineBusy || !playerTurn;
     ui.resign.disabled = !gameActive || gameFinished || game.history().length === 0;
-    ui.claimDraw.disabled = !gameActive || gameFinished || !canClaimDraw();
+    ui.claimDraw.disabled = !gameActive || gameFinished || engineBusy || game.turn() !== humanColor || !canClaimDraw();
     ui.copyPgn.disabled = !gameActive || game.history().length === 0;
     ui.downloadPgn.disabled = !gameActive || game.history().length === 0;
     ui.board.classList.toggle("is-locked", !gameActive || gameFinished || !playerTurn || engineBusy);
@@ -687,6 +687,8 @@
       setText(ui.engine, "Engine error: " + error.message);
       engineReady = false;
       enginePromise = null;
+      pendingSearch = null;
+      engineBusy = false;
       if (engine) {
         engine.terminate();
         engine = null;
@@ -695,6 +697,9 @@
         engineInitReject(error);
         engineInitReject = null;
       }
+      readyWaiters.splice(0).forEach((resolve) => resolve());
+      if (game) renderGame();
+      setStatus("Stockfish stopped. Press Start new game to retry.", "warning");
     }
   }
 
@@ -792,7 +797,7 @@
       engineBusy = false;
       pendingSearch = null;
       setText(ui.engine, "Engine unavailable: " + error.message);
-      setStatus("Stockfish could not start. Check your connection, then reload the Lab.", "warning");
+      setStatus("Stockfish could not start. Check your connection, then press Start new game to retry.", "warning");
       renderGame();
     }
   }
@@ -826,7 +831,7 @@
     ui.hint.disabled = !gameActive || gameFinished || engineBusy || game.turn() !== humanColor;
     ui.undo.disabled = !gameActive || gameFinished || game.history().length === 0 || engineBusy;
     ui.resign.disabled = !gameActive || gameFinished || game.history().length === 0;
-    ui.claimDraw.disabled = !gameActive || gameFinished || !canClaimDraw();
+    ui.claimDraw.disabled = !gameActive || gameFinished || engineBusy || game.turn() !== humanColor || !canClaimDraw();
     ui.copyPgn.disabled = !gameActive || game.history().length === 0;
     ui.downloadPgn.disabled = !gameActive || game.history().length === 0;
   }
@@ -835,6 +840,7 @@
     if (askFirst && gameActive && !gameFinished && game.history().length &&
         !window.confirm("Start a new game? The current game will end without a rating change.")) return;
     const token = ++gameToken;
+    ui.newGame.disabled = true;
     if (engine && engineBusy) {
       engine.postMessage("stop");
       pendingSearch = null;
@@ -864,6 +870,7 @@
       await ensureEngine();
       if (token !== gameToken || gameFinished) return;
       engineBusy = false;
+      ui.newGame.disabled = false;
       setText(ui.engine, "Stockfish 19 ready · single-threaded WASM");
       renderGame();
       startClock();
@@ -872,6 +879,7 @@
       if (token !== gameToken) return;
       engineBusy = false;
       gameActive = false;
+      ui.newGame.disabled = false;
       stopClock();
       setText(ui.engine, "Engine unavailable: " + error.message);
       setStatus("Stockfish could not load. Check your connection, then press Start new game to retry.", "warning");
@@ -894,6 +902,7 @@
     setText(ui.result, "Last turn taken back. No rating change.");
     renderGame();
     if (game.turn() !== humanColor) {
+      startClock();
       requestBotMove();
     } else {
       startClock();
