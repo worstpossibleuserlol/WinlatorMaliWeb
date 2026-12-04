@@ -60,13 +60,13 @@ jobs:
               "planner-form", "planner-output", "session-form",
               "session-history", "session-import-file", "diagnosis-symptom",
               "preflight-form", "preflight-result-list", "reading-progress-bar",
-              "lab-entry", "winlator-lab", "lab-exit", "lab-message-text", "lab-challenge", "lab-next-question",
+              "lab-entry", "winlator-lab", "lab-close", "lab-message-text", "lab-challenge", "lab-next-question", "lab-best-score", "lab-api-select", "lab-glossary-search", "lab-notebook",
           ]
           missing_sections = [item for item in required_sections if f'id="{item}"' not in html]
           missing_controls = [item for item in required_controls if f'id="{item}"' not in html]
           if missing_sections or missing_controls:
               raise SystemExit("Missing workbench sections or controls: " + ", ".join(missing_sections + missing_controls))
-          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls", "enterWinlatorLab", "exitWinlatorLab", "nextSecretMessage", "renderMiniChallenge"):
+          for marker in ("buildSetupWorksheet", "renderDiagnosticGuide", "persistWorkbenchRecords", "session-export-json", "session-export-csv", "runPreflightCheck", "updateReadingControls", "enterWinlatorLab", "exitWinlatorLab", "nextSecretMessage", "renderMiniChallenge", "renderLabGlossary", "labQuestions.length !== 20"):
               if marker not in javascript:
                   raise SystemExit("Missing workbench script feature: " + marker)
 
@@ -130,11 +130,13 @@ jobs:
           if not any(item.get("id") == "android-system" and item.get("recommended_default") is True for item in runtime_items):
               raise SystemExit("Runtime catalog must preserve Android System as the recommended graphics default.")
 
-          if "You found this? You're awesome. Also you're cool, User." not in html:
-              raise SystemExit("The site-owner secret message is missing.")
+          if "you found a cool easter egg. wow." not in html or "-worstpossibleuserlol" not in html:
+              raise SystemExit("The updated site-owner secret message is missing.")
           if "winehq.org/about" not in html or "Box64" not in html or "Proton" not in html:
               raise SystemExit("Winlator Lab runtime fact cards are incomplete.")
-          print("Website validation passed: 100 device entries, 14 runtime components, runtime tools, Winlator Lab and owner message.")
+          if "function renderMiniChallenge()" not in javascript or "labQuestions.length !== 20" not in javascript:
+              raise SystemExit("Winlator Lab 20-question challenge is missing.")
+          print("Website validation passed: 100 device entries, 14 runtime components, workbench, Winlator Lab tools and 20-question challenge.")
           PY
 
       - name: Assemble static website
