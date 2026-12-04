@@ -12,6 +12,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/winlator-logo.svg" as="image" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/chess.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1170,6 +1171,152 @@
         </div>
       </section>
 
+      <section class="lab-section lab-chess-section" id="lab-chess" aria-labelledby="lab-chess-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">CHESS / PLAY THE ENGINE</p>
+            <h2 id="lab-chess-title">Your board. Your rating. Your next move.</h2>
+            <p>Play full chess against Stockfish. Choose your side and opponent strength, then build your local rating one match at a time.</p>
+          </div>
+          <span class="lab-section-index">STOCKFISH 19</span>
+        </div>
+
+        <div class="chess-app-shell">
+          <div class="chess-board-column">
+            <div class="chess-player-strip chess-opponent-strip">
+              <span class="chess-avatar chess-avatar-bot" aria-hidden="true">♞</span>
+              <div class="chess-player-meta">
+                <strong id="chess-bot-name">Stockfish · Casual</strong>
+                <span>Computer opponent · Local engine</span>
+              </div>
+              <span class="chess-player-elo" id="chess-bot-rating">400 ELO</span>
+              <span class="chess-clock" id="chess-bot-clock" aria-label="Opponent clock">—:—</span>
+            </div>
+            <div class="chess-board-frame">
+              <div class="chess-board" id="chess-board" role="grid" aria-label="Chess board">
+                <p class="chess-empty-moves">Loading the chess board…</p>
+              </div>
+              <div class="chess-promotion" id="chess-promotion" hidden aria-live="polite"></div>
+            </div>
+            <div class="chess-player-strip chess-user-strip">
+              <span class="chess-avatar chess-avatar-user" id="chess-user-avatar" aria-hidden="true">Y</span>
+              <div class="chess-player-meta">
+                <strong id="chess-user-name">You</strong>
+                <span>Local player profile</span>
+              </div>
+              <span class="chess-player-elo"><span id="chess-user-rating">400</span> ELO</span>
+              <span class="chess-clock" id="chess-user-clock" aria-label="Your clock">—:—</span>
+            </div>
+            <div class="chess-board-status">
+              <strong id="chess-game-status" role="status" aria-live="polite">Loading chess rules…</strong>
+              <span id="chess-move-count">0 plies</span>
+            </div>
+            <div class="chess-engine-note">
+              <strong id="chess-engine-status" role="status" aria-live="polite">Preparing the chess engine…</strong>
+              <p class="chess-profile-caption">Stockfish runs in a browser worker. Bot ratings are difficulty presets, not verified tournament ratings; lower levels use weaker engine-selected moves.</p>
+              <p class="chess-profile-caption">Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener noreferrer">Stockfish.js</a> · Rules: <a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noopener noreferrer">chess.js</a> · <a href="./THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Licences and notices</a></p>
+            </div>
+          </div>
+
+          <aside class="chess-side-column" aria-label="Chess profile and controls">
+            <section class="chess-side-card">
+              <p class="chess-card-kicker">YOUR PROFILE</p>
+              <div class="chess-profile-line">
+                <span class="chess-avatar chess-avatar-user" id="chess-user-avatar-profile" aria-hidden="true">Y</span>
+                <label class="chess-player-meta" style="flex:1">
+                  <span>Display name</span>
+                  <input class="chess-profile-input" id="chess-profile-name" type="text" maxlength="20" value="You" aria-label="Your chess display name">
+                </label>
+              </div>
+              <div class="chess-rating-line">
+                <strong id="chess-profile-rating">400</strong>
+                <span>YOUR ELO</span>
+              </div>
+              <div class="chess-stats-grid">
+                <div><strong id="chess-best-rating">400</strong><span>BEST</span></div>
+                <div><strong id="chess-games-played">0</strong><span>GAMES</span></div>
+                <div><strong id="chess-record">0-0-0</strong><span>W–L–D</span></div>
+              </div>
+              <button class="chess-reset-rating" id="chess-reset-rating" type="button">Reset local rating to 400</button>
+            </section>
+
+            <section class="chess-side-card">
+              <p class="chess-card-kicker">NEW MATCH</p>
+              <h3>Choose your opponent</h3>
+              <div class="chess-settings-grid">
+                <label class="chess-setting-label" for="chess-bot-elo">Bot rating
+                  <select id="chess-bot-elo">
+                    <option value="100">100 · Beginner</option>
+                    <option value="400" selected>400 · Casual</option>
+                    <option value="600">600 · Rookie</option>
+                    <option value="800">800 · Club</option>
+                    <option value="1400">1400 · Intermediate</option>
+                    <option value="1800">1800 · Advanced</option>
+                    <option value="2200">2200 · Expert</option>
+                    <option value="2600">2600 · Master</option>
+                    <option value="3000">3000 · Elite</option>
+                  </select>
+                </label>
+                <label class="chess-setting-label" for="chess-player-color">Play as
+                  <select id="chess-player-color">
+                    <option value="white" selected>White</option>
+                    <option value="black">Black</option>
+                  </select>
+                </label>
+                <label class="chess-setting-label" for="chess-time-control">Time control
+                  <select id="chess-time-control">
+                    <option value="0+0">Untimed</option>
+                    <option value="180+2">3 min + 2 sec</option>
+                    <option value="300+0">5 min</option>
+                    <option value="600+0" selected>10 min</option>
+                  </select>
+                </label>
+              </div>
+              <button class="chess-new-game" id="chess-new-game" type="button">Start new game</button>
+              <p class="chess-profile-caption">Your rating starts at 400. A win, draw or loss changes it based on the opponent's rating.</p>
+            </section>
+
+            <section class="chess-side-card">
+              <p class="chess-card-kicker">GAME TOOLS</p>
+              <div class="chess-action-grid">
+                <button class="chess-action-button is-primary" id="chess-hint" type="button" disabled>Get a hint</button>
+                <button class="chess-action-button" id="chess-undo" type="button" disabled>Undo turn</button>
+                <button class="chess-action-button" id="chess-flip" type="button">Flip board</button>
+                <button class="chess-action-button" id="chess-claim-draw" type="button" disabled>Claim draw</button>
+                <button class="chess-action-button" id="chess-copy-pgn" type="button" disabled>Copy PGN</button>
+                <button class="chess-action-button" id="chess-download-pgn" type="button" disabled>Download PGN</button>
+                <button class="chess-action-button is-danger" id="chess-resign" type="button" disabled>Resign</button>
+              </div>
+              <div class="chess-option-line">
+                <label><input id="chess-show-legal" type="checkbox" checked> Legal moves</label>
+                <label><input id="chess-sound" type="checkbox" checked> Sound</label>
+              </div>
+              <p class="chess-result-line" id="chess-match-result" aria-live="polite">No rated result yet.</p>
+            </section>
+
+            <section class="chess-side-card chess-moves-panel">
+              <div class="chess-moves-heading">
+                <h3>Moves</h3>
+                <span id="chess-move-count-side">START POSITION</span>
+              </div>
+              <div class="chess-moves-list" id="chess-moves" aria-label="Move history">
+                <p class="chess-empty-moves">Moves will appear here.</p>
+              </div>
+            </section>
+
+            <section class="chess-side-card chess-history-panel">
+              <div class="chess-moves-heading">
+                <h3>Recent matches</h3>
+                <span>LOCAL</span>
+              </div>
+              <div id="chess-match-history" aria-live="polite">
+                <p class="chess-empty-history">Your completed games will appear here.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
       <section class="lab-section" aria-labelledby="lab-facts-title">
         <div class="lab-section-heading">
           <div>
@@ -1388,5 +1535,6 @@
   </footer>
 
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/chess.js" defer></script>
 </body>
 </html>
