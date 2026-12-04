@@ -1266,3 +1266,8 @@ body.lab-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .lab-tool-button, .lab-close-button { transition-duration: .01ms !important; }
 }
+
+/* Final compact hero count override */
+.summary-total { gap: 10px; column-gap: 10px; }
+.summary-total strong { min-width: 0; margin-right: 0; letter-spacing: normal; font-kerning: normal; }
+.summary-total span { flex: 0 1 auto; min-width: 0; }
