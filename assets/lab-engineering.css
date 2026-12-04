@@ -144,3 +144,105 @@
   .lab-bench-record-top { flex-direction:column; gap:4px; }
   .lab-issue-card { grid-column:auto; }
 }
+
+
+/* Minimal creator-message Easter egg */
+.lab-secret-trigger {
+  appearance: none;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.lab-secret-trigger:hover { opacity: .84; transform: translateY(-1px); }
+.lab-secret-trigger:focus-visible {
+  outline: 2px solid #8fd9ff;
+  outline-offset: 7px;
+}
+.lab-creator-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  overflow: auto;
+  padding: 72px 24px 40px;
+  background: #030405;
+  color: #f4f6f8;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .32s ease, visibility .32s ease;
+}
+.lab-creator-screen[hidden] { display: none; }
+.lab-creator-screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.lab-creator-close {
+  position: absolute;
+  top: clamp(16px, 3vw, 30px);
+  right: clamp(16px, 3vw, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 232, 240, .16);
+  border-radius: 8px;
+  background: rgba(255,255,255,.035);
+  color: #c5ced5;
+  font: 600 12px/1.2 inherit;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.lab-creator-close > span:first-child { color: #f4f6f8; font-size: 20px; line-height: .8; }
+.lab-creator-close:hover {
+  border-color: rgba(220, 232, 240, .34);
+  background: rgba(255,255,255,.075);
+  color: #fff;
+}
+.lab-creator-close:focus-visible {
+  outline: 2px solid #8fd9ff;
+  outline-offset: 4px;
+}
+.lab-creator-message {
+  width: min(100%, 760px);
+  text-align: center;
+  transform: translateY(12px);
+  transition: transform .38s cubic-bezier(.2,.75,.25,1);
+}
+.lab-creator-screen.is-active .lab-creator-message { transform: translateY(0); }
+.lab-creator-kicker {
+  margin: 0 0 24px;
+  color: #71808c;
+  font: 750 10px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .2em;
+}
+.lab-creator-message h2 {
+  margin: 0;
+  color: #f4f6f8;
+  font-size: clamp(27px, 5vw, 54px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+.lab-creator-signature {
+  margin: 22px 0 0;
+  color: #7f8b95;
+  font: 500 13px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .025em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-secret-trigger, .lab-creator-screen, .lab-creator-close, .lab-creator-message {
+    transition-duration: .01ms !important;
+  }
+}
