@@ -430,8 +430,8 @@ async function loadDevices() {
     }
 
     const data = await response.json();
-    if (!Array.isArray(data.devices) || data.devices.length !== 100) {
-      throw new Error("The device list did not pass its 100-entry integrity check.");
+    if (!Array.isArray(data.devices) || data.devices.length !== 200) {
+      throw new Error("The device list did not pass its 200-entry integrity check.");
     }
 
     const numbers = data.devices.map((device) => device.number);
