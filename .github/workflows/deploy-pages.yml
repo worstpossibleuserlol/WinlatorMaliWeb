@@ -96,6 +96,8 @@ jobs:
               "lab-log-analyzer", "lab-log-input", "lab-log-analyze", "lab-log-results",
               "lab-test-checklist", "lab-checklist-items", "lab-checklist-export",
               "lab-benchmark-recorder", "lab-bench-app", "lab-bench-device", "lab-bench-config", "lab-bench-duration", "lab-bench-samples", "lab-bench-analyze", "lab-bench-save", "lab-bench-export", "lab-bench-baseline", "lab-bench-compare", "lab-bench-history",
+              "lab-bench-api", "lab-bench-translator", "lab-bench-driver", "lab-bench-guidance",
+              "lab-bench-clock", "lab-bench-run-status", "lab-bench-start", "lab-bench-stop", "lab-bench-live-fps", "lab-bench-add-sample",
               "lab-change-journal", "lab-journal-area", "lab-journal-setting", "lab-journal-before", "lab-journal-after", "lab-journal-result", "lab-journal-notes", "lab-journal-add", "lab-journal-search", "lab-journal-history", "lab-journal-export", "lab-journal-csv",
               "lab-issue-builder", "lab-issue-title", "lab-issue-frequency", "lab-issue-device", "lab-issue-app", "lab-issue-build", "lab-issue-runtime", "lab-issue-expected", "lab-issue-actual", "lab-issue-steps", "lab-issue-log", "lab-issue-redact", "lab-issue-generate", "lab-issue-copy", "lab-issue-download", "lab-issue-report",
           ]
@@ -134,6 +136,10 @@ jobs:
               ("function buildRecoveryPlan()", lab_recovery_javascript),
               ("Do not reset, delete, overwrite or reinstall", lab_recovery_javascript),
               ("function statsFor(samples)", lab_benchmark_javascript),
+              ("function getGuidance()", lab_benchmark_javascript),
+              ("function startTimedRun()", lab_benchmark_javascript),
+              ("function addLiveSample()", lab_benchmark_javascript),
+              ("Direct3D FPS test", lab_benchmark_javascript),
               ("winlator-mali-lab-benchmark-sessions-v1", lab_benchmark_javascript),
               ("function render()", lab_journal_javascript),
               ("winlator-mali-lab-change-journal-v1", lab_journal_javascript),
@@ -221,6 +227,8 @@ jobs:
               raise SystemExit("The updated site-owner secret message is missing.")
           if "winehq.org/about" not in html or "Box64" not in html or "Proton" not in html:
               raise SystemExit("Winlator Lab runtime fact cards are incomplete.")
+          if "github.com/doitsujin/dxvk" not in html or "github.com/HansKristian-Work/vkd3d-proton" not in html:
+              raise SystemExit("Direct3D FPS tester upstream references are missing.")
           if "function renderMiniChallenge()" not in javascript or "labQuestions.length !== 20" not in javascript or javascript.count("{ q:") != 20:
               raise SystemExit("Winlator Lab must contain exactly 20 challenge questions.")
           if 'id="lab-close"' not in html or 'id="lab-exit"' in html:
