@@ -1144,10 +1144,10 @@
   <section class="winlator-lab-screen" id="winlator-lab" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Winlator Lab">
     <div class="lab-background-grid" aria-hidden="true"></div>
     <header class="lab-topbar">
-      <div class="lab-topbar-label">
+      <button class="lab-topbar-label lab-secret-trigger" id="lab-secret-trigger" type="button" aria-label="Open creator message">
         <span class="lab-topbar-kicker">PRIVATE AREA</span>
         <span class="lab-topbar-title">WINLATOR LAB</span>
-      </div>
+      </button>
       <div class="lab-topbar-actions">
         <div class="lab-topbar-status">
           <span class="lab-status-dot"></span>
@@ -1158,6 +1158,17 @@
         </button>
       </div>
     </header>
+
+    <section class="lab-creator-screen" id="lab-creator-screen" hidden aria-hidden="true" aria-labelledby="lab-creator-title">
+      <button class="lab-creator-close" id="lab-creator-close" type="button" aria-label="Close creator message">
+        <span aria-hidden="true">×</span><span>Close</span>
+      </button>
+      <div class="lab-creator-message">
+        <p class="lab-creator-kicker">CREATOR MESSAGE</p>
+        <h2 id="lab-creator-title">nothing here, probably.</h2>
+        <p class="lab-creator-signature">-worstpossibleuserlol</p>
+      </div>
+    </section>
 
     <div class="lab-content">
       <section class="lab-hero">
