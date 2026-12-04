@@ -4055,14 +4055,14 @@
       "manufacturer": "Nothing",
       "recordType": "report",
       "sourceLabel": "Chipset/device database reference",
-      "soc": "MediaTek Dimensity 7200",
+      "soc": "MediaTek Dimensity 7200 Pro",
       "gpu": "Mali-G610 MC4",
       "defaultGraphicsDriver": "Android System",
-      "note": "A device-specification database associates this model with MediaTek Dimensity 7200. The GPU family is from the chipset manufacturer's specification. Hardware reference only; not a Winlator Mali compatibility test. Check the exact regional SKU and RAM before testing.",
+      "note": "Nothing identifies the custom Dimensity 7200 Pro in Phone (2a); third-party device specifications list Mali-G610 MC4. Hardware reference only; not a Winlator Mali compatibility test.",
       "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
       "sourceUrls": [
-        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-7200",
-        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7200"
+        "https://id.nothing.tech/products/phone-2a/",
+        "https://www.phonearena.com/phones/nothing-phone-2a_id12291"
       ]
     },
     {
@@ -4157,14 +4157,14 @@
       "manufacturer": "Xiaomi",
       "recordType": "report",
       "sourceLabel": "Chipset/device database reference",
-      "soc": "MediaTek Dimensity 7200",
+      "soc": "MediaTek Dimensity 7200-Ultra",
       "gpu": "Mali-G610 MC4",
       "defaultGraphicsDriver": "Android System",
-      "note": "A device-specification database associates this model with MediaTek Dimensity 7200. The GPU family is from the chipset manufacturer's specification. Hardware reference only; not a Winlator Mali compatibility test. Check the exact regional SKU and RAM before testing.",
+      "note": "Xiaomi's official specifications identify Dimensity 7200-Ultra and Mali-G610 MC4. Hardware reference only; not a Winlator Mali compatibility test.",
       "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
       "sourceUrls": [
-        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-7200",
-        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7200"
+        "https://www.mi.co.id/id/product/redmi-note-13-pro-plus-5g/specs/",
+        "https://www.mi.co.id/id/support/faq/details/KA-610552/"
       ]
     },
     {
@@ -6102,7 +6102,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6119,7 +6120,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6136,7 +6138,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6153,7 +6156,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6170,7 +6174,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6187,7 +6192,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6204,7 +6210,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6221,7 +6228,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
@@ -6238,7 +6246,8 @@
       "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
       "sourceUrls": [
         "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
-        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90",
+        "https://i.mediatek.com/g90series"
       ]
     },
     {
