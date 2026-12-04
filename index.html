@@ -1170,6 +1170,181 @@
         </div>
       </section>
 
+      <section class="lab-section lab-engineering-section" id="lab-engineering-bench" aria-labelledby="lab-engineering-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">01 / RUNTIME ENGINEERING BENCH</p>
+            <h2 id="lab-engineering-title">Build a setup. Understand a failure. Test it properly.</h2>
+            <p>Three local tools for planning runtime stacks, reading crash clues and keeping tests repeatable. Your inputs stay in this browser.</p>
+          </div>
+          <span class="lab-section-index">LOCAL TOOLS</span>
+        </div>
+
+        <article class="lab-engineering-card" id="lab-stack-planner">
+          <div class="lab-engineering-heading">
+            <span class="lab-engineering-number">01</span>
+            <div>
+              <p class="lab-tool-eyebrow">CONFIGURATION WORKBENCH</p>
+              <h3>Runtime stack planner</h3>
+              <p>Describe the app and your intended runtime path. The planner checks common mismatches and builds a cautious, repeatable test sheet.</p>
+            </div>
+          </div>
+          <div class="lab-stack-fields">
+            <label class="lab-engineering-label">Application or game
+              <input id="lab-stack-app" class="lab-engineering-input" type="text" maxlength="100" placeholder="e.g. Game or application name">
+            </label>
+            <label class="lab-engineering-label">Target Windows version
+              <select id="lab-stack-windows" class="lab-engineering-select">
+                <option value="Windows 7">Windows 7</option>
+                <option value="Windows XP">Windows XP</option>
+                <option value="Windows 8.1">Windows 8.1</option>
+                <option value="Windows 10">Windows 10</option>
+                <option value="Windows 11">Windows 11</option>
+                <option value="Not confirmed">Not confirmed</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">Application architecture
+              <select id="lab-stack-architecture" class="lab-engineering-select">
+                <option value="Not confirmed">Not confirmed</option>
+                <option value="x86 (32-bit)">x86 (32-bit)</option>
+                <option value="x86-64">x86-64</option>
+                <option value="ARM64">ARM64</option>
+                <option value="ARM64EC">ARM64EC</option>
+                <option value="Mixed / installer unknown">Mixed / installer unknown</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">Graphics API
+              <select id="lab-stack-api" class="lab-engineering-select">
+                <option value="Not confirmed">Not confirmed</option>
+                <option value="Direct3D 7">Direct3D 7</option>
+                <option value="Direct3D 8 / 9">Direct3D 8 / 9</option>
+                <option value="Direct3D 10 / 11">Direct3D 10 / 11</option>
+                <option value="Direct3D 12">Direct3D 12</option>
+                <option value="OpenGL">OpenGL</option>
+                <option value="Vulkan">Vulkan</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">Graphics translation
+              <select id="lab-stack-wrapper" class="lab-engineering-select">
+                <option value="Not selected">Not selected</option>
+                <option value="D7VK">D7VK</option>
+                <option value="DXVK">DXVK</option>
+                <option value="VKD3D / VKD3D-Proton">VKD3D / VKD3D-Proton</option>
+                <option value="WineD3D">WineD3D</option>
+                <option value="Host / no wrapper">Host / no wrapper</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">CPU translation component
+              <select id="lab-stack-cpu" class="lab-engineering-select">
+                <option value="Not confirmed">Not confirmed</option>
+                <option value="Box64">Box64</option>
+                <option value="FEXCore">FEXCore</option>
+                <option value="WOWBox64">WOWBox64</option>
+                <option value="Native ARM64 / no translator">Native ARM64 / no translator</option>
+                <option value="Other / build-specific">Other / build-specific</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">Graphics driver path
+              <select id="lab-stack-driver" class="lab-engineering-select">
+                <option value="Android System (baseline)">Android System (baseline)</option>
+                <option value="PanVK Job Manager community build">PanVK Job Manager community build</option>
+                <option value="PanVK CSF research path">PanVK CSF research path</option>
+                <option value="Vortek / VirGL / other wrapper">Vortek / VirGL / other wrapper</option>
+                <option value="Not confirmed">Not confirmed</option>
+              </select>
+            </label>
+            <label class="lab-engineering-label">Device / SoC / GPU
+              <input id="lab-stack-device" class="lab-engineering-input" type="text" maxlength="140" placeholder="e.g. phone, chipset and GPU">
+            </label>
+            <label class="lab-engineering-label lab-engineering-wide">Extra notes
+              <textarea id="lab-stack-notes" class="lab-engineering-textarea" rows="3" maxlength="1000" placeholder="Runtime versions, known requirements or anything you want to remember…"></textarea>
+            </label>
+          </div>
+          <div class="lab-engineering-actions">
+            <button class="lab-tool-button" id="lab-stack-generate" type="button">Generate setup plan</button>
+            <button class="lab-tool-button lab-tool-button-quiet" id="lab-stack-copy" type="button" disabled>Copy plan</button>
+            <button class="lab-tool-button lab-tool-button-quiet" id="lab-stack-download" type="button" disabled>Download .md</button>
+          </div>
+          <p class="lab-engineering-status" id="lab-stack-status" role="status" aria-live="polite">Choose only details you know. Unknown fields can stay unconfirmed.</p>
+          <div class="lab-stack-output" id="lab-stack-output" hidden>
+            <div class="lab-engineering-output-heading">
+              <strong>Generated configuration plan</strong>
+              <span id="lab-stack-assessment">REVIEW</span>
+            </div>
+            <div class="lab-stack-findings" id="lab-stack-findings" aria-live="polite"></div>
+            <textarea id="lab-stack-report" class="lab-engineering-textarea" rows="18" readonly spellcheck="false" aria-label="Generated runtime setup plan"></textarea>
+          </div>
+          <div class="lab-stack-saved">
+            <label class="lab-engineering-label" for="lab-stack-profile-name">Save this setup as
+              <input id="lab-stack-profile-name" class="lab-engineering-input" type="text" maxlength="40" placeholder="e.g. My DXVK baseline">
+            </label>
+            <div class="lab-engineering-actions">
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-stack-save" type="button">Save profile</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-stack-export" type="button">Export profiles</button>
+              <label class="lab-tool-button lab-tool-button-quiet lab-import-profile">Import profiles
+                <input id="lab-stack-import-file" type="file" accept=".json,application/json">
+              </label>
+            </div>
+            <div class="lab-stack-profile-list" id="lab-stack-profile-list" aria-live="polite">
+              <p class="lab-engineering-status">No saved setup profiles yet.</p>
+            </div>
+          </div>
+          <p class="lab-engineering-footnote">This is a planning and consistency check, not automatic compatibility detection. It does not certify a runtime, driver or game. Keep Android System graphics as a baseline before testing optional drivers.</p>
+        </article>
+
+        <div class="lab-engineering-grid">
+          <article class="lab-engineering-card" id="lab-log-analyzer">
+            <div class="lab-engineering-heading">
+              <span class="lab-engineering-number">02</span>
+              <div>
+                <p class="lab-tool-eyebrow">OFFLINE PATTERN MATCHER</p>
+                <h3>Launch log analyzer</h3>
+                <p>Paste a short error log. It checks for common Wine, Box64, Vulkan, DXVK, permissions and storage clues, then suggests what to inspect next.</p>
+              </div>
+            </div>
+            <label class="lab-engineering-label" for="lab-log-input">Paste log text
+              <textarea id="lab-log-input" class="lab-engineering-textarea" rows="9" maxlength="16000" spellcheck="false" placeholder="Paste the relevant error lines here…"></textarea>
+            </label>
+            <div class="lab-engineering-actions">
+              <button class="lab-tool-button" id="lab-log-analyze" type="button">Analyze log</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-log-clear" type="button">Clear</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-log-copy" type="button" disabled>Copy report</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-log-download" type="button" disabled>Download .md</button>
+            </div>
+            <p class="lab-engineering-status" id="lab-log-status" role="status" aria-live="polite">Analysis runs locally. Remove usernames, private paths and tokens before sharing logs.</p>
+            <div class="lab-log-results" id="lab-log-results" hidden aria-live="polite"></div>
+            <textarea id="lab-log-report" class="lab-engineering-textarea" rows="12" readonly hidden spellcheck="false" aria-label="Log analysis report"></textarea>
+          </article>
+
+          <article class="lab-engineering-card" id="lab-test-checklist">
+            <div class="lab-engineering-heading">
+              <span class="lab-engineering-number">03</span>
+              <div>
+                <p class="lab-tool-eyebrow">REPEATABLE TEST RUN</p>
+                <h3>Test execution checklist</h3>
+                <p>Keep a consistent order when testing a new runtime or driver. Progress and notes are saved only in this browser.</p>
+              </div>
+            </div>
+            <div class="lab-checklist-progress">
+              <div><strong id="lab-checklist-count">0 / 10 complete</strong><span id="lab-checklist-percent">0%</span></div>
+              <div class="lab-checklist-track"><span id="lab-checklist-bar"></span></div>
+            </div>
+            <div class="lab-checklist-items" id="lab-checklist-items">
+              <p class="lab-engineering-status">Loading checklist…</p>
+            </div>
+            <label class="lab-engineering-label" for="lab-checklist-notes">Run notes
+              <textarea id="lab-checklist-notes" class="lab-engineering-textarea" rows="4" maxlength="2000" placeholder="Device, app, build, what worked and what failed…"></textarea>
+            </label>
+            <div class="lab-engineering-actions">
+              <button class="lab-tool-button" id="lab-checklist-save" type="button">Save progress</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-checklist-export" type="button">Export run report</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-checklist-reset" type="button">Reset checklist</button>
+            </div>
+            <p class="lab-engineering-status" id="lab-checklist-status" role="status" aria-live="polite">Tick each step as you complete it. You can export a report at any time.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="lab-section" aria-labelledby="lab-facts-title">
         <div class="lab-section-heading">
           <div>
