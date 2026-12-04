@@ -1346,6 +1346,63 @@
         </div>
       </section>
 
+
+      <div class="lab-engineering-grid lab-engineering-extra-grid" aria-label="Additional Winlator Lab tools">
+        <article class="lab-engineering-card" id="lab-benchmark-recorder">
+          <div class="lab-engineering-heading"><span class="lab-engineering-number">04</span><div><p class="lab-tool-eyebrow">MANUAL PERFORMANCE RECORD</p><h3>FPS session recorder</h3><p>Enter FPS samples from a real test session. The Lab calculates statistics and compares saved runs; it does not read FPS from your device.</p></div></div>
+          <div class="lab-stack-fields">
+            <label class="lab-engineering-label" for="lab-bench-app">Application or game<input class="lab-engineering-input" id="lab-bench-app" type="text" maxlength="100" placeholder="e.g. Test application"></label>
+            <label class="lab-engineering-label" for="lab-bench-device">Device / SoC / GPU<input class="lab-engineering-input" id="lab-bench-device" type="text" maxlength="140" placeholder="e.g. phone, chipset and GPU"></label>
+            <label class="lab-engineering-label" for="lab-bench-config">Runtime / graphics configuration<input class="lab-engineering-input" id="lab-bench-config" type="text" maxlength="180" placeholder="e.g. Wine, Box64, DXVK, driver"></label>
+            <label class="lab-engineering-label" for="lab-bench-duration">Session duration (seconds)<input class="lab-engineering-input" id="lab-bench-duration" type="number" min="1" max="3600" value="60"></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-bench-samples">FPS samples<textarea class="lab-engineering-textarea" id="lab-bench-samples" rows="4" maxlength="12000" spellcheck="false" placeholder="Enter samples separated by commas, spaces or new lines. Example: 60, 58, 57.5, 54, 59"></textarea></label>
+          </div>
+          <div class="lab-engineering-actions"><button class="lab-tool-button" id="lab-bench-analyze" type="button">Analyze samples</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-save" type="button" disabled>Save session</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-export" type="button">Export CSV</button></div>
+          <p class="lab-engineering-status" id="lab-bench-status" role="status" aria-live="polite">Use samples from the same scene and sampling interval when comparing runs.</p>
+          <div class="lab-bench-summary" id="lab-bench-summary" hidden></div><pre class="lab-bench-report" id="lab-bench-report" hidden></pre>
+          <div class="lab-bench-compare"><label class="lab-engineering-label" for="lab-bench-baseline">Compare against saved session<select class="lab-engineering-select" id="lab-bench-baseline"><option value="">Select a saved session</option></select></label><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-compare" type="button">Compare runs</button><p class="lab-engineering-status" id="lab-bench-comparison" role="status" aria-live="polite">Save sessions to compare their recorded averages.</p></div>
+          <div class="lab-bench-history" id="lab-bench-history" aria-live="polite"><p class="lab-engineering-status">No saved performance sessions yet.</p></div>
+          <p class="lab-engineering-footnote">Statistics describe only the samples you enter. This tool does not measure device performance. Keep scene, resolution, settings and sampling interval consistent.</p>
+        </article>
+
+        <article class="lab-engineering-card" id="lab-change-journal">
+          <div class="lab-engineering-heading"><span class="lab-engineering-number">05</span><div><p class="lab-tool-eyebrow">ONE VARIABLE AT A TIME</p><h3>Configuration change journal</h3><p>Track what changed, why and what happened. Use the history to spot regressions and return to a known-good setup.</p></div></div>
+          <div class="lab-stack-fields">
+            <label class="lab-engineering-label" for="lab-journal-area">Configuration area<select class="lab-engineering-select" id="lab-journal-area"><option>Graphics wrapper</option><option>GPU driver</option><option>Wine / Proton</option><option>CPU translator</option><option>Container settings</option><option>Resolution / display</option><option>Input / audio</option><option>Storage / files</option><option>Other</option></select></label>
+            <label class="lab-engineering-label" for="lab-journal-setting">Setting changed<input class="lab-engineering-input" id="lab-journal-setting" type="text" maxlength="120" placeholder="e.g. DXVK version"></label>
+            <label class="lab-engineering-label" for="lab-journal-before">Previous value<input class="lab-engineering-input" id="lab-journal-before" type="text" maxlength="160" placeholder="e.g. baseline version"></label>
+            <label class="lab-engineering-label" for="lab-journal-after">New value<input class="lab-engineering-input" id="lab-journal-after" type="text" maxlength="160" placeholder="e.g. test version"></label>
+            <label class="lab-engineering-label" for="lab-journal-result">Observed result<select class="lab-engineering-select" id="lab-journal-result"><option value="Not tested">Not tested</option><option value="Improved">Improved</option><option value="No change">No change</option><option value="Regressed">Regressed</option><option value="Launch failure">Launch failure</option></select></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-journal-notes">Reason and observations<textarea class="lab-engineering-textarea" id="lab-journal-notes" rows="3" maxlength="1200" placeholder="Why did you change it? What happened during the test?"></textarea></label>
+          </div>
+          <div class="lab-engineering-actions"><button class="lab-tool-button" id="lab-journal-add" type="button">Add journal entry</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-journal-export" type="button">Export Markdown</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-journal-csv" type="button">Export CSV</button></div>
+          <label class="lab-engineering-label lab-journal-search-label" for="lab-journal-search">Search saved changes<input class="lab-engineering-input" id="lab-journal-search" type="search" placeholder="Filter by setting, result or notes…"></label>
+          <p class="lab-engineering-status" id="lab-journal-status" role="status" aria-live="polite">Entries stay in this browser. Up to 100 entries are kept.</p>
+          <div class="lab-journal-history" id="lab-journal-history" aria-live="polite"><p class="lab-engineering-status">No configuration changes recorded yet.</p></div>
+          <p class="lab-engineering-footnote">Record one meaningful change per entry. Results are only as reliable as the test conditions and notes you record.</p>
+        </article>
+
+        <article class="lab-engineering-card lab-issue-card" id="lab-issue-builder">
+          <div class="lab-engineering-heading"><span class="lab-engineering-number">06</span><div><p class="lab-tool-eyebrow">SHAREABLE REPRODUCTION NOTES</p><h3>Issue report builder</h3><p>Turn test details into a structured Markdown report. Nothing is submitted automatically.</p></div></div>
+          <div class="lab-stack-fields">
+            <label class="lab-engineering-label" for="lab-issue-title">Short issue title<input class="lab-engineering-input" id="lab-issue-title" type="text" maxlength="140" placeholder="e.g. App closes during first launch"></label>
+            <label class="lab-engineering-label" for="lab-issue-frequency">How often does it happen?<select class="lab-engineering-select" id="lab-issue-frequency"><option value="Not measured">Not measured</option><option value="Every attempt">Every attempt</option><option value="Often">Often</option><option value="Sometimes">Sometimes</option><option value="Once">Once</option></select></label>
+            <label class="lab-engineering-label" for="lab-issue-device">Device / SoC / GPU<input class="lab-engineering-input" id="lab-issue-device" type="text" maxlength="180" placeholder="Exact device variant, chipset and GPU"></label>
+            <label class="lab-engineering-label" for="lab-issue-app">Application and version<input class="lab-engineering-input" id="lab-issue-app" type="text" maxlength="180" placeholder="App/game name and version"></label>
+            <label class="lab-engineering-label" for="lab-issue-build">Winlator build / Android version<input class="lab-engineering-input" id="lab-issue-build" type="text" maxlength="180" placeholder="Build number and Android version"></label>
+            <label class="lab-engineering-label" for="lab-issue-runtime">Runtime / graphics stack<input class="lab-engineering-input" id="lab-issue-runtime" type="text" maxlength="240" placeholder="Wine, Box64, wrapper, driver and versions"></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-issue-expected">Expected behavior<textarea class="lab-engineering-textarea" id="lab-issue-expected" rows="2" maxlength="1200" placeholder="What did you expect?"></textarea></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-issue-actual">Actual behavior<textarea class="lab-engineering-textarea" id="lab-issue-actual" rows="3" maxlength="1600" placeholder="What happened instead?"></textarea></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-issue-steps">Steps to reproduce<textarea class="lab-engineering-textarea" id="lab-issue-steps" rows="4" maxlength="2400" placeholder="1. Start with…&#10;2. Open…&#10;3. Observe…"></textarea></label>
+            <label class="lab-engineering-label lab-engineering-wide" for="lab-issue-log">Relevant log excerpt (optional)<textarea class="lab-engineering-textarea" id="lab-issue-log" rows="5" maxlength="8000" spellcheck="false" placeholder="Paste relevant lines. Remove passwords, tokens, account names and private data."></textarea></label>
+          </div>
+          <label class="lab-journal-redact"><input type="checkbox" id="lab-issue-redact" checked><span>Mask common Android private storage path prefixes in the log excerpt</span></label>
+          <div class="lab-engineering-actions"><button class="lab-tool-button" id="lab-issue-generate" type="button">Generate issue report</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-issue-copy" type="button" disabled>Copy report</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-issue-download" type="button" disabled>Download .md</button></div>
+          <p class="lab-engineering-status" id="lab-issue-status" role="status" aria-live="polite">Review the report before posting. Path masking is limited and does not detect every secret or personal detail.</p>
+          <textarea class="lab-engineering-textarea lab-issue-output" id="lab-issue-report" rows="18" readonly hidden spellcheck="false" aria-label="Generated issue report"></textarea>
+        </article>
+      </div>
+
       <section class="lab-section" aria-labelledby="lab-facts-title">
         <div class="lab-section-heading">
           <div>
