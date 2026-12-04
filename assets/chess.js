@@ -36,7 +36,7 @@
     userClock: $("chess-user-clock"),
     bestRating: $("chess-best-rating"),
     games: $("chess-games-played"),
-    wins: $("chess-wins"),
+    record: $("chess-record"),
     result: $("chess-match-result"),
     matchHistory: $("chess-match-history"),
     profileName: $("chess-profile-name"),
@@ -140,7 +140,7 @@
     setText(ui.profileRating, profile.rating);
     setText(ui.bestRating, profile.bestRating);
     setText(ui.games, profile.games);
-    setText(ui.wins, profile.wins);
+    setText(ui.record, profile.wins + "-" + profile.losses + "-" + profile.draws);
     const initial = (profile.name || "Y").trim().charAt(0).toUpperCase() || "Y";
     setText(ui.userAvatar, initial);
     setText(ui.profileAvatar, initial);
@@ -683,9 +683,16 @@
       return;
     }
     if (line.startsWith("error ")) {
-      setText(ui.engine, "Engine error: " + line.slice(6));
+      const error = new Error(line.slice(6));
+      setText(ui.engine, "Engine error: " + error.message);
+      engineReady = false;
+      enginePromise = null;
+      if (engine) {
+        engine.terminate();
+        engine = null;
+      }
       if (engineInitReject) {
-        engineInitReject(new Error(line.slice(6)));
+        engineInitReject(error);
         engineInitReject = null;
       }
     }
@@ -709,8 +716,12 @@
         if (!engineReady) {
           engineInitReject = null;
           reject(new Error("Stockfish did not respond. Check the connection and reload the Lab."));
-          setText(ui.engine, "Engine did not start. Check the connection and reload.");
+          setText(ui.engine, "Engine did not start. Check the connection and retry.");
           enginePromise = null;
+          if (engine) {
+            engine.terminate();
+            engine = null;
+          }
         }
       }, 30000);
       engine.onmessage = (event) => {
@@ -728,6 +739,10 @@
         }
         enginePromise = null;
         engineReady = false;
+        if (engine) {
+          engine.terminate();
+          engine = null;
+        }
       };
       engine.postMessage("uci");
     });
@@ -937,6 +952,7 @@
     URL.revokeObjectURL(url);
   }
 
+  ui.newGame.disabled = true;
   ui.newGame.addEventListener("click", () => startNewGame(true));
   ui.botElo.addEventListener("change", updateBotProfile);
   ui.color.addEventListener("change", () => setStatus("Color changed. Start a new game to apply it."));
@@ -975,6 +991,7 @@
       const module = await import("https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm");
       Chess = module.Chess;
       game = new Chess();
+      ui.newGame.disabled = false;
       gameActive = false;
       humanColor = "w";
       clockConfig = readClockConfig();
