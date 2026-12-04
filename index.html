@@ -1397,20 +1397,70 @@
 
       <div class="lab-engineering-grid lab-engineering-extra-grid" aria-label="Additional Winlator Lab tools">
         <article class="lab-engineering-card" id="lab-benchmark-recorder">
-          <div class="lab-engineering-heading"><span class="lab-engineering-number">04</span><div><p class="lab-tool-eyebrow">MANUAL PERFORMANCE RECORD</p><h3>FPS session recorder</h3><p>Enter FPS samples from a real test session. The Lab calculates statistics and compares saved runs; it does not read FPS from your device.</p></div></div>
+          <div class="lab-engineering-heading"><span class="lab-engineering-number">04</span><div><p class="lab-tool-eyebrow">DIRECT3D PERFORMANCE TEST</p><h3>Direct3D FPS Tester</h3><p>Run a timed test in Winlator, enter readings from the game's real FPS counter, then analyze and save the results. The website cannot read FPS or access the container directly.</p></div></div>
+          <div class="lab-d3d-setup">
+            <p class="lab-d3d-setup-title">DIRECT3D TEST CONFIGURATION</p>
+            <div class="lab-stack-fields">
+              <label class="lab-engineering-label" for="lab-bench-api">Direct3D API
+                <select class="lab-engineering-select" id="lab-bench-api">
+                  <option value="d3d8">Direct3D 8</option>
+                  <option value="d3d9" selected>Direct3D 9</option>
+                  <option value="d3d10">Direct3D 10</option>
+                  <option value="d3d11">Direct3D 11</option>
+                  <option value="d3d12">Direct3D 12</option>
+                </select>
+              </label>
+              <label class="lab-engineering-label" for="lab-bench-translator">Translation layer
+                <select class="lab-engineering-select" id="lab-bench-translator">
+                  <option value="auto" selected>Automatic API pairing</option>
+                  <option value="dxvk">DXVK</option>
+                  <option value="vkd3d">VKD3D / VKD3D-Proton</option>
+                  <option value="wined3d">WineD3D (OpenGL)</option>
+                </select>
+              </label>
+              <label class="lab-engineering-label lab-engineering-wide" for="lab-bench-driver">Graphics driver path
+                <select class="lab-engineering-select" id="lab-bench-driver">
+                  <option value="unknown" selected>Not confirmed</option>
+                  <option value="android-vulkan">Android System · Vulkan</option>
+                  <option value="panvk">PanVK · Vulkan</option>
+                  <option value="wined3d-opengl">WineD3D · OpenGL</option>
+                </select>
+              </label>
+            </div>
+            <div class="lab-d3d-guidance" id="lab-bench-guidance" data-state="info" role="status" aria-live="polite">Direct3D 9 normally pairs with DXVK when using a compatible Vulkan path. This is a mapping hint, not a compatibility result.</div>
+            <div class="lab-d3d-sources">
+              <a href="https://github.com/doitsujin/dxvk" target="_blank" rel="noopener noreferrer">DXVK upstream ↗</a>
+              <a href="https://github.com/HansKristian-Work/vkd3d-proton" target="_blank" rel="noopener noreferrer">VKD3D-Proton upstream ↗</a>
+            </div>
+          </div>
           <div class="lab-stack-fields">
             <label class="lab-engineering-label" for="lab-bench-app">Application or game<input class="lab-engineering-input" id="lab-bench-app" type="text" maxlength="100" placeholder="e.g. Test application"></label>
             <label class="lab-engineering-label" for="lab-bench-device">Device / SoC / GPU<input class="lab-engineering-input" id="lab-bench-device" type="text" maxlength="140" placeholder="e.g. phone, chipset and GPU"></label>
-            <label class="lab-engineering-label" for="lab-bench-config">Runtime / graphics configuration<input class="lab-engineering-input" id="lab-bench-config" type="text" maxlength="180" placeholder="e.g. Wine, Box64, DXVK, driver"></label>
-            <label class="lab-engineering-label" for="lab-bench-duration">Session duration (seconds)<input class="lab-engineering-input" id="lab-bench-duration" type="number" min="1" max="3600" value="60"></label>
-            <label class="lab-engineering-label lab-engineering-wide" for="lab-bench-samples">FPS samples<textarea class="lab-engineering-textarea" id="lab-bench-samples" rows="4" maxlength="12000" spellcheck="false" placeholder="Enter samples separated by commas, spaces or new lines. Example: 60, 58, 57.5, 54, 59"></textarea></label>
+            <label class="lab-engineering-label" for="lab-bench-config">Wine / CPU translator / extra settings<input class="lab-engineering-input" id="lab-bench-config" type="text" maxlength="180" placeholder="e.g. Wine version, Box64 preset, resolution"></label>
+            <label class="lab-engineering-label" for="lab-bench-duration">Timed test (seconds)<input class="lab-engineering-input" id="lab-bench-duration" type="number" min="1" max="3600" value="60"></label>
           </div>
-          <div class="lab-engineering-actions"><button class="lab-tool-button" id="lab-bench-analyze" type="button">Analyze samples</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-save" type="button" disabled>Save session</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-export" type="button">Export CSV</button></div>
-          <p class="lab-engineering-status" id="lab-bench-status" role="status" aria-live="polite">Use samples from the same scene and sampling interval when comparing runs.</p>
+          <div class="lab-d3d-timer">
+            <div class="lab-d3d-timer-copy"><span class="lab-d3d-timer-label">TEST TIMER</span><strong id="lab-bench-clock">00:00 / 01:00</strong><small id="lab-bench-run-status" role="status" aria-live="polite">Ready. Start the game in Winlator before beginning the timed capture.</small></div>
+            <div class="lab-engineering-actions">
+              <button class="lab-tool-button" id="lab-bench-start" type="button">Start timed test</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-stop" type="button" disabled>Stop test</button>
+            </div>
+          </div>
+          <div class="lab-d3d-live-sample">
+            <label class="lab-engineering-label" for="lab-bench-live-fps">Current FPS reading
+              <input class="lab-engineering-input" id="lab-bench-live-fps" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal" placeholder="Read the FPS shown in Winlator">
+            </label>
+            <button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-add-sample" type="button" disabled>Add FPS sample</button>
+          </div>
+          <label class="lab-engineering-label lab-engineering-wide" for="lab-bench-samples">Captured FPS samples
+            <textarea class="lab-engineering-textarea" id="lab-bench-samples" rows="4" maxlength="12000" spellcheck="false" placeholder="Start the timer and add readings as you play, or enter samples manually. Example: 60, 58, 57.5, 54, 59"></textarea>
+          </label>
+          <div class="lab-engineering-actions"><button class="lab-tool-button" id="lab-bench-analyze" type="button">Analyze FPS results</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-save" type="button" disabled>Save session</button><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-export" type="button">Export CSV</button></div>
+          <p class="lab-engineering-status" id="lab-bench-status" role="status" aria-live="polite">For a fair comparison, use the same scene, resolution, graphics settings, test duration and sampling interval.</p>
           <div class="lab-bench-summary" id="lab-bench-summary" hidden></div><pre class="lab-bench-report" id="lab-bench-report" hidden></pre>
           <div class="lab-bench-compare"><label class="lab-engineering-label" for="lab-bench-baseline">Compare against saved session<select class="lab-engineering-select" id="lab-bench-baseline"><option value="">Select a saved session</option></select></label><button class="lab-tool-button lab-tool-button-quiet" id="lab-bench-compare" type="button">Compare runs</button><p class="lab-engineering-status" id="lab-bench-comparison" role="status" aria-live="polite">Save sessions to compare their recorded averages.</p></div>
           <div class="lab-bench-history" id="lab-bench-history" aria-live="polite"><p class="lab-engineering-status">No saved performance sessions yet.</p></div>
-          <p class="lab-engineering-footnote">Statistics describe only the samples you enter. This tool does not measure device performance. Keep scene, resolution, settings and sampling interval consistent.</p>
+          <p class="lab-engineering-footnote">The timer is automatic; FPS readings are entered manually from the real Winlator/game counter. This page does not launch Direct3D, measure your GPU, or certify a driver. DXVK covers Direct3D 8–11; Direct3D 12 uses a separate VKD3D path. Driver feature support still matters.</p>
         </article>
 
         <article class="lab-engineering-card" id="lab-change-journal">
