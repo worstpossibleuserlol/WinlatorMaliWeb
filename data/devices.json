@@ -1599,6 +1599,1706 @@
       "sourceUrls": [
         "https://en.wikipedia.org/wiki/List_of_UNISOC_systems_on_chips#4G_smartphone_and_tablet_processors"
       ]
+    },
+    {
+      "number": 101,
+      "id": "samsung-galaxy-a24",
+      "name": "Samsung Galaxy A24",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 102,
+      "id": "samsung-galaxy-a16",
+      "name": "Samsung Galaxy A16",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 103,
+      "id": "samsung-galaxy-tab-a9",
+      "name": "Samsung Galaxy Tab A9",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 104,
+      "id": "infinix-note-30",
+      "name": "Infinix NOTE 30",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 105,
+      "id": "infinix-note-30-pro",
+      "name": "Infinix NOTE 30 Pro",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 106,
+      "id": "infinix-hot-40-pro",
+      "name": "Infinix HOT 40 Pro",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 107,
+      "id": "infinix-zero-20",
+      "name": "Infinix ZERO 20",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 108,
+      "id": "infinix-zero-30-4g",
+      "name": "Infinix ZERO 30 4G",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 109,
+      "id": "infinix-note-12-2023",
+      "name": "Infinix NOTE 12 (2023)",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 110,
+      "id": "infinix-note-12-pro",
+      "name": "Infinix NOTE 12 Pro",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 111,
+      "id": "infinix-xpad",
+      "name": "Infinix XPAD",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 112,
+      "id": "tecno-camon-20",
+      "name": "TECNO CAMON 20",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 113,
+      "id": "tecno-camon-20-pro-4g",
+      "name": "TECNO CAMON 20 Pro (4G)",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 114,
+      "id": "tecno-spark-20-pro",
+      "name": "TECNO SPARK 20 Pro",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 115,
+      "id": "tecno-pova-5",
+      "name": "TECNO POVA 5",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 116,
+      "id": "tecno-pova-4",
+      "name": "TECNO POVA 4",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 117,
+      "id": "tecno-pova-4-pro",
+      "name": "TECNO POVA 4 Pro",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 118,
+      "id": "motorola-moto-g72",
+      "name": "Motorola moto g72",
+      "manufacturer": "Motorola",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 119,
+      "id": "vivo-v27e",
+      "name": "vivo V27e",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 120,
+      "id": "oppo-reno8-t",
+      "name": "OPPO Reno8 T",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Helio G99. MediaTek lists the GPU as Mali-G57 MC2. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 121,
+      "id": "tecno-pova-6",
+      "name": "TECNO POVA 6",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 122,
+      "id": "tecno-spark-20-pro-plus",
+      "name": "TECNO SPARK 20 Pro+",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 123,
+      "id": "infinix-note-40",
+      "name": "Infinix NOTE 40",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 124,
+      "id": "infinix-note-40-pro-4g",
+      "name": "Infinix NOTE 40 Pro 4G",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 125,
+      "id": "infinix-note-40s",
+      "name": "Infinix NOTE 40S",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 126,
+      "id": "itel-rs4",
+      "name": "itel RS4",
+      "manufacturer": "itel",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Helio G99 Ultimate",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the Helio G99 Ultimate variant. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/helio-g99-ultimate/",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g99"
+      ]
+    },
+    {
+      "number": 127,
+      "id": "samsung-galaxy-f15-5g",
+      "name": "Samsung Galaxy F15 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 128,
+      "id": "samsung-galaxy-m15-5g",
+      "name": "Samsung Galaxy M15 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 129,
+      "id": "samsung-galaxy-xcover7",
+      "name": "Samsung Galaxy XCover7",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 130,
+      "id": "poco-m6-5g",
+      "name": "POCO M6 5G",
+      "manufacturer": "POCO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 131,
+      "id": "xiaomi-redmi-13c-5g",
+      "name": "Xiaomi Redmi 13C 5G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 132,
+      "id": "realme-11x-5g",
+      "name": "realme 11x 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 133,
+      "id": "realme-12-5g",
+      "name": "realme 12 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 134,
+      "id": "realme-12x-5g",
+      "name": "realme 12x 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 135,
+      "id": "realme-c67-5g",
+      "name": "realme C67 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 136,
+      "id": "realme-narzo-60x-5g",
+      "name": "realme Narzo 60x 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 137,
+      "id": "realme-narzo-70x-5g",
+      "name": "realme Narzo 70x 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 138,
+      "id": "oukitel-wp33-pro",
+      "name": "OUKITEL WP33 Pro",
+      "manufacturer": "OUKITEL",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6100+",
+      "gpu": "Mali-G57 MP2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 6100+. The chipset reference lists Mali-G57 MP2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-6100-plus/",
+        "https://nanoreview.net/en/soc/mediatek-dimensity-6100-plus"
+      ]
+    },
+    {
+      "number": 139,
+      "id": "honor-x60i",
+      "name": "HONOR X60i",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 140,
+      "id": "itel-color-pro",
+      "name": "itel Color Pro",
+      "manufacturer": "itel",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 141,
+      "id": "tecno-spark-20-pro-5g",
+      "name": "TECNO Spark 20 Pro 5G",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 142,
+      "id": "honor-200-lite",
+      "name": "HONOR 200 Lite",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 143,
+      "id": "poco-x6-neo",
+      "name": "POCO X6 Neo",
+      "manufacturer": "POCO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 144,
+      "id": "tecno-pova-6-pro",
+      "name": "TECNO Pova 6 Pro",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 145,
+      "id": "xiaomi-redmi-note-13-5g",
+      "name": "Xiaomi Redmi Note 13 5G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 146,
+      "id": "xiaomi-redmi-note-13r-pro",
+      "name": "Xiaomi Redmi Note 13R Pro",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 147,
+      "id": "honor-x50i-plus",
+      "name": "HONOR X50i+",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 148,
+      "id": "honor-play-8t",
+      "name": "HONOR Play 8T",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 6080",
+      "gpu": "Mali-G57 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The chipset/device reference lists this model with the MediaTek Dimensity 6080 and Mali-G57 MC2 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-6080",
+        "https://android.gs/components/chipset/dimensity-6080"
+      ]
+    },
+    {
+      "number": 149,
+      "id": "samsung-galaxy-m32-5g",
+      "name": "Samsung Galaxy M32 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 150,
+      "id": "samsung-galaxy-a32-5g",
+      "name": "Samsung Galaxy A32 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 151,
+      "id": "vivo-s7e",
+      "name": "vivo S7e",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 152,
+      "id": "vivo-y73s",
+      "name": "vivo Y73s",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 153,
+      "id": "oppo-a53-5g",
+      "name": "OPPO A53 5G",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 154,
+      "id": "oppo-a72-5g",
+      "name": "OPPO A72 5G",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 155,
+      "id": "motorola-edge-20-lite",
+      "name": "Motorola Edge 20 Lite",
+      "manufacturer": "Motorola",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 720",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 720. MediaTek's product brief specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-720/",
+        "https://mediatek-marketing.files.svdcdn.com/production/documents/MediaTek-Dimensity-720-Product-Brief-PDFMD720PB-0720.pdf"
+      ]
+    },
+    {
+      "number": 156,
+      "id": "vivo-v21-5g",
+      "name": "vivo V21 5G",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 157,
+      "id": "oppo-a94-5g",
+      "name": "OPPO A94 5G",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 158,
+      "id": "oppo-a95-5g",
+      "name": "OPPO A95 5G",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 159,
+      "id": "oppo-reno6-z-5g",
+      "name": "OPPO Reno6 Z 5G",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 160,
+      "id": "realme-7-5g",
+      "name": "realme 7 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 161,
+      "id": "realme-narzo-30-pro-5g",
+      "name": "realme Narzo 30 Pro 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 162,
+      "id": "xiaomi-redmi-note-9t",
+      "name": "Xiaomi Redmi Note 9T",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 800U",
+      "gpu": "Mali-G57 MC3",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 800U. MediaTek specifies Mali-G57 MC3 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-800u/",
+        "https://i.mediatek.com/dimensity-800u"
+      ]
+    },
+    {
+      "number": 163,
+      "id": "vivo-s15-pro",
+      "name": "vivo S15 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 164,
+      "id": "realme-gt-neo-3-150w",
+      "name": "realme GT Neo 3 150W",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 165,
+      "id": "xiaomi-redmi-k50",
+      "name": "Xiaomi Redmi K50",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 166,
+      "id": "xiaomi-redmi-k50i",
+      "name": "Xiaomi Redmi K50i",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 167,
+      "id": "xiaomi-redmi-note-11t-pro",
+      "name": "Xiaomi Redmi Note 11T Pro",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 168,
+      "id": "poco-x4-gt",
+      "name": "POCO X4 GT",
+      "manufacturer": "POCO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8100",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8100. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8100/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8100"
+      ]
+    },
+    {
+      "number": 169,
+      "id": "oppo-reno11",
+      "name": "OPPO Reno11",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 170,
+      "id": "iqoo-neo7",
+      "name": "iQOO Neo7",
+      "manufacturer": "iQOO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 171,
+      "id": "vivo-s16-pro",
+      "name": "vivo S16 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 172,
+      "id": "vivo-s17-pro",
+      "name": "vivo S17 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 173,
+      "id": "vivo-v27-pro",
+      "name": "vivo V27 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 174,
+      "id": "vivo-v29-pro",
+      "name": "vivo V29 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 175,
+      "id": "vivo-v30-pro",
+      "name": "vivo V30 Pro",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 176,
+      "id": "xiaomi-redmi-k60e",
+      "name": "Xiaomi Redmi K60E",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 8200",
+      "gpu": "Mali-G610 MC6",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 8200. MediaTek specifies Mali-G610 MC6 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-8200/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
+      ]
+    },
+    {
+      "number": 177,
+      "id": "tecno-phantom-x2-5g",
+      "name": "TECNO PHANTOM X2 5G",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 9000",
+      "gpu": "Mali-G710 MC10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 9000. MediaTek specifies Mali-G710 MC10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-9000/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9000"
+      ]
+    },
+    {
+      "number": 178,
+      "id": "vivo-x80",
+      "name": "vivo X80",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 9000",
+      "gpu": "Mali-G710 MC10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 9000. MediaTek specifies Mali-G710 MC10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-9000/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9000"
+      ]
+    },
+    {
+      "number": 179,
+      "id": "oppo-find-x5-pro",
+      "name": "OPPO Find X5 Pro",
+      "manufacturer": "OPPO",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 9000",
+      "gpu": "Mali-G710 MC10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 9000. MediaTek specifies Mali-G710 MC10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-9000/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9000"
+      ]
+    },
+    {
+      "number": 180,
+      "id": "xiaomi-redmi-k50-pro",
+      "name": "Xiaomi Redmi K50 Pro",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 9000",
+      "gpu": "Mali-G710 MC10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 9000. MediaTek specifies Mali-G710 MC10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-9000/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9000"
+      ]
+    },
+    {
+      "number": 181,
+      "id": "oneplus-ace-2v",
+      "name": "OnePlus Ace 2V",
+      "manufacturer": "OnePlus",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "MediaTek Dimensity 9000",
+      "gpu": "Mali-G710 MC10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies this model with the MediaTek Dimensity 9000. MediaTek specifies Mali-G710 MC10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/mediatek/dimensity-9000/",
+        "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9000"
+      ]
+    },
+    {
+      "number": 182,
+      "id": "samsung-galaxy-a53-5g",
+      "name": "Samsung Galaxy A53 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1280",
+      "gpu": "Mali-G68 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies Samsung Exynos 1280. Samsung's specification lists a Mali-G68 GPU; the documented configuration is Mali-G68 MP4. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://android.gs/components/chipset/exynos-1280",
+        "https://download.semiconductor.samsung.com/resources/brochure/Exynos%201280.pdf"
+      ]
+    },
+    {
+      "number": 183,
+      "id": "samsung-galaxy-a33-5g",
+      "name": "Samsung Galaxy A33 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1280",
+      "gpu": "Mali-G68 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies Samsung Exynos 1280. Samsung's specification lists a Mali-G68 GPU; the documented configuration is Mali-G68 MP4. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://android.gs/components/chipset/exynos-1280",
+        "https://download.semiconductor.samsung.com/resources/brochure/Exynos%201280.pdf"
+      ]
+    },
+    {
+      "number": 184,
+      "id": "samsung-galaxy-a25-5g",
+      "name": "Samsung Galaxy A25 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1280",
+      "gpu": "Mali-G68 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies Samsung Exynos 1280. Samsung's specification lists a Mali-G68 GPU; the documented configuration is Mali-G68 MP4. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://android.gs/components/chipset/exynos-1280",
+        "https://download.semiconductor.samsung.com/resources/brochure/Exynos%201280.pdf"
+      ]
+    },
+    {
+      "number": 185,
+      "id": "samsung-galaxy-m34-5g",
+      "name": "Samsung Galaxy M34 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1280",
+      "gpu": "Mali-G68 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies Samsung Exynos 1280. Samsung's specification lists a Mali-G68 GPU; the documented configuration is Mali-G68 MP4. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://android.gs/components/chipset/exynos-1280",
+        "https://download.semiconductor.samsung.com/resources/brochure/Exynos%201280.pdf"
+      ]
+    },
+    {
+      "number": 186,
+      "id": "samsung-galaxy-f34",
+      "name": "Samsung Galaxy F34",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1280",
+      "gpu": "Mali-G68 MP4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies Samsung Exynos 1280. Samsung's specification lists a Mali-G68 GPU; the documented configuration is Mali-G68 MP4. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://android.gs/components/chipset/exynos-1280",
+        "https://download.semiconductor.samsung.com/resources/brochure/Exynos%201280.pdf"
+      ]
+    },
+    {
+      "number": 187,
+      "id": "samsung-galaxy-a35-5g",
+      "name": "Samsung Galaxy A35 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1380",
+      "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/GPU reference identifies Samsung Exynos 1380 and Mali-G68 MP5 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://devcheck.app/gpus/arm/mali-g68",
+        "https://nanoreview.net/en/soc/samsung-exynos-1380"
+      ]
+    },
+    {
+      "number": 188,
+      "id": "samsung-galaxy-m54-5g",
+      "name": "Samsung Galaxy M54 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1380",
+      "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/GPU reference identifies Samsung Exynos 1380 and Mali-G68 MP5 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://devcheck.app/gpus/arm/mali-g68",
+        "https://nanoreview.net/en/soc/samsung-exynos-1380"
+      ]
+    },
+    {
+      "number": 189,
+      "id": "samsung-galaxy-m35-5g",
+      "name": "Samsung Galaxy M35 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1380",
+      "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/GPU reference identifies Samsung Exynos 1380 and Mali-G68 MP5 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://devcheck.app/gpus/arm/mali-g68",
+        "https://nanoreview.net/en/soc/samsung-exynos-1380"
+      ]
+    },
+    {
+      "number": 190,
+      "id": "samsung-galaxy-m36-5g",
+      "name": "Samsung Galaxy M36 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1380",
+      "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/GPU reference identifies Samsung Exynos 1380 and Mali-G68 MP5 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://devcheck.app/gpus/arm/mali-g68",
+        "https://nanoreview.net/en/soc/samsung-exynos-1380"
+      ]
+    },
+    {
+      "number": 191,
+      "id": "samsung-galaxy-tab-s10-lite",
+      "name": "Samsung Galaxy Tab S10 Lite",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 1380",
+      "gpu": "Mali-G68 MP5",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/GPU reference identifies Samsung Exynos 1380 and Mali-G68 MP5 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://devcheck.app/gpus/arm/mali-g68",
+        "https://nanoreview.net/en/soc/samsung-exynos-1380"
+      ]
+    },
+    {
+      "number": 192,
+      "id": "samsung-galaxy-s21-plus-5g",
+      "name": "Samsung Galaxy S21+ 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 2100",
+      "gpu": "Mali-G78 MP14",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies Samsung Exynos 2100. Samsung specifies Mali-G78 MP14 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/samsung/exynos-2100/",
+        "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2100/exynos-2100-static/"
+      ]
+    },
+    {
+      "number": 193,
+      "id": "samsung-galaxy-s21-fe-5g",
+      "name": "Samsung Galaxy S21 FE 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 2100",
+      "gpu": "Mali-G78 MP14",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies Samsung Exynos 2100. Samsung specifies Mali-G78 MP14 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/samsung/exynos-2100/",
+        "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2100/exynos-2100-static/"
+      ]
+    },
+    {
+      "number": 194,
+      "id": "samsung-galaxy-s21-ultra-5g",
+      "name": "Samsung Galaxy S21 Ultra 5G",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "Samsung Exynos 2100",
+      "gpu": "Mali-G78 MP14",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device reference identifies Samsung Exynos 2100. Samsung specifies Mali-G78 MP14 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://www.deviceinfo.app/soc/samsung/exynos-2100/",
+        "https://semiconductor.samsung.com/processor/mobile-processor/exynos-2100/exynos-2100-static/"
+      ]
+    },
+    {
+      "number": 195,
+      "id": "huawei-p30-pro",
+      "name": "Huawei P30 Pro",
+      "manufacturer": "Huawei",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
+    },
+    {
+      "number": 196,
+      "id": "huawei-mate-20-pro",
+      "name": "Huawei Mate 20 Pro",
+      "manufacturer": "Huawei",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
+    },
+    {
+      "number": 197,
+      "id": "huawei-nova-5t",
+      "name": "Huawei nova 5T",
+      "manufacturer": "Huawei",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
+    },
+    {
+      "number": 198,
+      "id": "honor-20-pro",
+      "name": "HONOR 20 Pro",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
+    },
+    {
+      "number": 199,
+      "id": "honor-view-20",
+      "name": "HONOR View 20",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
+    },
+    {
+      "number": 200,
+      "id": "huawei-mate-20-x",
+      "name": "Huawei Mate 20 X",
+      "manufacturer": "Huawei",
+      "recordType": "report",
+      "sourceLabel": "Chipset hardware reference",
+      "soc": "HiSilicon Kirin 980",
+      "gpu": "Mali-G76 MP10",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device/chipset reference identifies HiSilicon Kirin 980; the platform reference lists ARM Mali-G76 MP10 graphics. Hardware reference only; not a Winlator Mali test. Verify the exact regional SKU before testing.",
+      "panvkStatus": "Not tested on this exact device in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/kirin-980",
+        "https://en.wikipedia.org/wiki/HiSilicon"
+      ]
     }
   ]
 }
