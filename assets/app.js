@@ -1708,10 +1708,41 @@ const labReturnHome = document.getElementById("lab-return-home");
 const labSecretTrigger = document.getElementById("lab-secret-trigger");
 const labCreatorScreen = document.getElementById("lab-creator-screen");
 const labCreatorClose = document.getElementById("lab-creator-close");
+const labCreatorNext = document.getElementById("lab-creator-next");
+const labCreatorTitle = document.getElementById("lab-creator-title");
+const labCreatorKicker = labCreatorScreen?.querySelector(".lab-creator-kicker");
+const labCreatorSignature = labCreatorScreen?.querySelector(".lab-creator-signature");
 let labCloseTimer = null;
 let labReturnFocus = null;
 let labCreatorCloseTimer = null;
 let labCreatorPreviousScroll = 0;
+let labCreatorMessageIndex = 0;
+const labCreatorMessages = [
+  {
+    kicker: "CREATOR MESSAGE",
+    title: "nothing here, probably.",
+    signature: "-worstpossibleuserlol"
+  },
+  {
+    kicker: "ANOTHER CREATOR MESSAGE",
+    title: "seriously man there's NOTHING HERE.",
+    signature: "-worstpossibleuserlol"
+  }
+];
+
+function renderLabCreatorMessage() {
+  const message = labCreatorMessages[labCreatorMessageIndex];
+  if (!message || !labCreatorTitle || !labCreatorKicker || !labCreatorSignature) return;
+  labCreatorKicker.textContent = message.kicker;
+  labCreatorTitle.textContent = message.title;
+  labCreatorSignature.textContent = message.signature;
+}
+
+function toggleLabCreatorMessage() {
+  if (!labCreatorScreen || labCreatorScreen.hidden || labCreatorCloseTimer) return;
+  labCreatorMessageIndex = (labCreatorMessageIndex + 1) % labCreatorMessages.length;
+  renderLabCreatorMessage();
+}
 
 function enterWinlatorLab() {
   if (!winlatorLab || !labEntry || winlatorLab.classList.contains("is-active")) return;
@@ -1734,6 +1765,8 @@ function enterWinlatorLab() {
 function openLabCreatorMessage() {
   if (!labCreatorScreen || !labSecretTrigger || labCreatorCloseTimer || !labCreatorScreen.hidden) return;
   if (!winlatorLab || !winlatorLab.classList.contains("is-active")) return;
+  labCreatorMessageIndex = 0;
+  renderLabCreatorMessage();
   labCreatorPreviousScroll = winlatorLab.scrollTop;
   winlatorLab.classList.add("has-creator-message");
   winlatorLab.setAttribute("aria-hidden", "true");
@@ -1786,6 +1819,7 @@ labEntry.addEventListener("click", enterWinlatorLab);
 labClose.addEventListener("click", exitWinlatorLab);
 labReturnHome.addEventListener("click", exitWinlatorLab);
 labSecretTrigger.addEventListener("click", openLabCreatorMessage);
+labCreatorNext.addEventListener("click", toggleLabCreatorMessage);
 labCreatorClose.addEventListener("click", closeLabCreatorMessage);
 
 document.addEventListener("keydown", (event) => {
@@ -1799,8 +1833,19 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "Tab" && !winlatorLab.hidden) {
     if (labCreatorScreen && !labCreatorScreen.hidden && labCreatorScreen.classList.contains("is-active")) {
-      event.preventDefault();
-      labCreatorClose.focus();
+      const creatorFocusable = [labCreatorNext, labCreatorClose].filter((node) => node && !node.disabled);
+      const firstCreatorControl = creatorFocusable[0];
+      const lastCreatorControl = creatorFocusable[creatorFocusable.length - 1];
+      if (event.shiftKey && document.activeElement === firstCreatorControl) {
+        event.preventDefault();
+        lastCreatorControl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastCreatorControl) {
+        event.preventDefault();
+        firstCreatorControl.focus();
+      } else if (!creatorFocusable.includes(document.activeElement)) {
+        event.preventDefault();
+        firstCreatorControl.focus();
+      }
       return;
     }
     const focusable = [...winlatorLab.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary')];
