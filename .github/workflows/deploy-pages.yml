@@ -134,8 +134,14 @@ jobs:
               raise SystemExit("The updated site-owner secret message is missing.")
           if "winehq.org/about" not in html or "Box64" not in html or "Proton" not in html:
               raise SystemExit("Winlator Lab runtime fact cards are incomplete.")
-          if "function renderMiniChallenge()" not in javascript or "labQuestions.length !== 20" not in javascript:
-              raise SystemExit("Winlator Lab 20-question challenge is missing.")
+          if "function renderMiniChallenge()" not in javascript or "labQuestions.length !== 20" not in javascript or javascript.count("{ q:") != 20:
+              raise SystemExit("Winlator Lab must contain exactly 20 challenge questions.")
+          if 'id="lab-close"' not in html or 'id="lab-exit"' in html:
+              raise SystemExit("The Lab must use the Close button instead of a logo exit.")
+          if 'id="lab-api-select"' not in html or 'id="lab-glossary-search"' not in html or 'id="lab-roulette-next"' not in html or 'id="lab-notebook"' not in html:
+              raise SystemExit("Winlator Lab's new toolkit controls are incomplete.")
+          if ".summary-total { gap: 10px; column-gap: 10px; }" not in stylesheet or "font-kerning: normal;" not in stylesheet:
+              raise SystemExit("The compact hero count spacing rule is missing.")
           print("Website validation passed: 100 device entries, 14 runtime components, workbench, Winlator Lab tools and 20-question challenge.")
           PY
 
