@@ -446,3 +446,73 @@ body.creator-message-open {
   .lab-creator-trigger { top: 14px; left: 14px; }
   .lab-creator-close { top: 14px; right: 14px; }
 }
+
+
+/* Winlator Lab: Direct3D FPS test workflow */
+.lab-d3d-setup {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+  padding: 14px;
+  border: 1px solid rgba(105,191,235,.2);
+  border-radius: 9px;
+  background: rgba(7,14,21,.58);
+}
+.lab-d3d-setup-title,.lab-d3d-timer-label {
+  margin: 0;
+  color: #8ba8bc;
+  font: 800 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing: .1em;
+}
+.lab-d3d-guidance {
+  display: grid;
+  gap: 6px;
+  padding: 11px 12px;
+  border: 1px solid rgba(105,191,235,.18);
+  border-radius: 7px;
+  background: rgba(14,31,44,.55);
+  color: #9fb5c5;
+  font-size: 9px;
+  line-height: 1.65;
+}
+.lab-d3d-guidance strong { color: #c4e8fa; font-size: 10px; }
+.lab-d3d-guidance[data-state="caution"] {
+  border-color: rgba(221,171,99,.3);
+  background: rgba(75,51,23,.2);
+  color: #e5c69a;
+}
+.lab-d3d-guidance[data-state="caution"] strong { color: #f2d4a7; }
+.lab-d3d-sources { display:flex; flex-wrap:wrap; gap:12px; }
+.lab-d3d-sources a { color:#81c8ed; font-size:9px; font-weight:750; }
+.lab-d3d-timer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:12px 0;
+  padding:13px;
+  border:1px solid rgba(105,191,235,.2);
+  border-radius:8px;
+  background:rgba(7,14,21,.62);
+}
+.lab-d3d-timer-copy { display:grid; gap:5px; min-width:0; }
+.lab-d3d-timer-copy strong {
+  color:#edf7fd;
+  font:800 24px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+}
+.lab-d3d-timer-copy small { color:#8298aa; font-size:9px; line-height:1.55; }
+.lab-d3d-live-sample {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:12px;
+  margin:12px 0;
+}
+.lab-d3d-live-sample .lab-tool-button { min-height:42px; }
+@media(max-width:620px) {
+  .lab-d3d-timer { align-items:stretch; flex-direction:column; }
+  .lab-d3d-timer .lab-engineering-actions { width:100%; }
+  .lab-d3d-live-sample { grid-template-columns:1fr; }
+  .lab-d3d-live-sample .lab-tool-button { justify-self:start; }
+}
