@@ -449,14 +449,16 @@
       finishMatch(winner === humanColor ? "win" : "loss", "Checkmate.");
       return true;
     }
-    if (game.isDraw()) {
-      const reason = game.isStalemate() ? "Stalemate." :
-        game.isThreefoldRepetition() ? "Draw by repetition." :
-        (typeof game.isDrawByFiftyMoves === "function" && game.isDrawByFiftyMoves()) ? "Draw by the 50-move rule." :
-        game.isInsufficientMaterial() ? "Draw by insufficient material." : "Draw.";
-      finishMatch("draw", reason);
+    if (game.isStalemate()) {
+      finishMatch("draw", "Stalemate.");
       return true;
     }
+    if (game.isInsufficientMaterial()) {
+      finishMatch("draw", "Draw by insufficient material.");
+      return true;
+    }
+    // Threefold repetition and the 50-move rule are claimable, not automatic.
+    // Keep the game active so the player can use the Claim draw control.
     return false;
   }
 
