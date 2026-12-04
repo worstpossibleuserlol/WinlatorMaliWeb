@@ -6,8 +6,8 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 
 ## What is on the site
 
-- A single numbered 200-entry device directory: the Winlator Mali NOTE Edge target first, 20 upstream PanVK community reports, and 179 device/SoC hardware references across UNISOC, MediaTek, Samsung Exynos and HiSilicon Kirin platforms.
-- A clearly separated 382-profile catalogue research target: 200 entries are currently indexed and 182 are still planned. This is a catalogue goal, not 382 verified or compatible devices.
+- A single numbered 323-entry device directory: the Winlator Mali NOTE Edge target first, 20 upstream PanVK community reports, and 302 device/SoC hardware references across UNISOC, MediaTek, Samsung Exynos and HiSilicon Kirin platforms.
+- A clearly separated 382-profile catalogue research target: 323 entries are currently indexed and 59 are still planned. This is a catalogue goal, not 382 verified or compatible devices.
 - A Runtime Center covering Wine, Proton, Box64, WOWBox64, FEXCore, Direct3D translation layers and Mali graphics paths, with 17 direct community package links, catalog-source links, architecture notes and compatibility caveats.
 - Search across device model, manufacturer, chipset, Mali GPU and notes.
 - GPU-family and manufacturer filters generated from the current device data.
@@ -34,7 +34,7 @@ The site is built with semantic HTML, custom CSS and plain JavaScript. It has no
 - An expanded FAQ explaining the device-list categories, Android System graphics baseline, PanVK limitations and why FPS claims need exact test conditions.
 - Keyboard support: press `/` to focus device search, and use Escape to close the mobile navigation or a dialog.
 
-The directory contains exactly 200 numbered device records: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–200 are hardware-reference records based on chipset/device and manufacturer specifications. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 179 hardware-reference entries identify devices, SoCs and GPU families; they do not claim Winlator or PanVK compatibility. The directory is a searchable reference catalogue, not automatic hardware detection or a guarantee that the app has been tested on every listed phone. The site's 382-profile figure is a long-term research target; 182 profiles have not yet been added. It must not be read as automatic device recognition, Winlator testing, or compatibility certification.
+The directory contains exactly 323 numbered device records: #1 is the Infinix NOTE Edge project target, #2–21 are device/GPU combinations reported by the upstream PanVK community, and #22–323 are hardware-reference records based on chipset/device and manufacturer specifications. The 20 PanVK entries are upstream community reports, not independent Winlator Mali handset tests. The 302 hardware-reference entries identify devices, SoCs and GPU families; they do not claim Winlator or PanVK compatibility. The directory is a searchable reference catalogue, not automatic hardware detection or a guarantee that the app has been tested on every listed phone. The site's 382-profile figure is a long-term research target; 59 profiles have not yet been added. It must not be read as automatic device recognition, Winlator testing, or compatibility certification.
 
 ## Design and upstream references
 
@@ -61,7 +61,7 @@ These are design references, not copied application components or runtime depend
 - `assets/lab-engineering.css` — responsive styling for the Lab engineering tools, OS simulation game launch card and viewport-fixed creator-message overlay.
 - `assets/winlator-logo.svg` — the original Winlator logo, embedded unchanged.
 - `assets/favicon.svg` — a small browser icon based on the Winlator mark.
-- `data/devices.json` — the 200-entry numbered device reference directory.
+- `data/devices.json` — the 323-entry numbered device reference directory.
 - `data/runtimes.json` — mirror of the Winlator Mali source branch runtime and graphics matrix.
 - `.github/workflows/deploy-pages.yml` — catalogue validation and GitHub Pages deployment.
 
@@ -77,7 +77,7 @@ Open `http://localhost:8000`. Use a local web server instead of opening the HTML
 
 ## Publishing
 
-GitHub Pages deploys through `.github/workflows/deploy-pages.yml`. A push to `main` validates the 200 consecutive device numbers and their source information, builds the static site artifact, then deploys it in a separate job.
+GitHub Pages deploys through `.github/workflows/deploy-pages.yml`. A push to `main` validates the 323 consecutive device numbers and their source information, builds the static site artifact, then deploys it in a separate job.
 
 ## Updating device information
 
