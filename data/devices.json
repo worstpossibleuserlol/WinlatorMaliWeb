@@ -5390,6 +5390,1009 @@
         "https://ds.gtgroup.dev/chipset/mediatek-dimensity-8200",
         "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8200"
       ]
+    },
+    {
+      "number": 324,
+      "id": "lenovo-tab-m11",
+      "name": "Lenovo Tab M11",
+      "manufacturer": "Lenovo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 325,
+      "id": "infinix-hot-40",
+      "name": "Infinix HOT 40",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 326,
+      "id": "tcl-40-nxtpaper",
+      "name": "TCL 40 NXTPAPER",
+      "manufacturer": "TCL",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 327,
+      "id": "xiaomi-redmi-12-4g",
+      "name": "Xiaomi Redmi 12 4G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 328,
+      "id": "realme-narzo-n55",
+      "name": "realme Narzo N55",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 329,
+      "id": "infinix-hot-30",
+      "name": "Infinix HOT 30",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 330,
+      "id": "realme-c55",
+      "name": "realme C55",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 331,
+      "id": "tecno-spark-10-pro",
+      "name": "TECNO SPARK 10 Pro",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 332,
+      "id": "honor-x8a",
+      "name": "HONOR X8a",
+      "manufacturer": "HONOR",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 333,
+      "id": "tecno-pova-3",
+      "name": "TECNO POVA 3",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 334,
+      "id": "xiaomi-redmi-10-prime-2022",
+      "name": "Xiaomi Redmi 10 Prime 2022",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 335,
+      "id": "infinix-note-12",
+      "name": "Infinix NOTE 12",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 336,
+      "id": "infinix-hot-11s-nfc",
+      "name": "Infinix HOT 11S NFC",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 337,
+      "id": "xiaomi-redmi-10-2022",
+      "name": "Xiaomi Redmi 10 2022",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 338,
+      "id": "motorola-moto-g-stylus-2022",
+      "name": "Motorola Moto G Stylus (2022)",
+      "manufacturer": "Motorola",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 339,
+      "id": "xiaomi-redmi-note-11-4g",
+      "name": "Xiaomi Redmi Note 11 4G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 340,
+      "id": "infinix-note-11",
+      "name": "Infinix NOTE 11",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 341,
+      "id": "tecno-camon-18",
+      "name": "TECNO CAMON 18",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 342,
+      "id": "infinix-hot-11s",
+      "name": "Infinix HOT 11S",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 343,
+      "id": "xiaomi-redmi-10-prime-2021",
+      "name": "Xiaomi Redmi 10 Prime (2021)",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 344,
+      "id": "xiaomi-redmi-10-2021",
+      "name": "Xiaomi Redmi 10 (2021)",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G88",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G88. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769h-helio-g88",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g88"
+      ]
+    },
+    {
+      "number": 345,
+      "id": "samsung-galaxy-m22",
+      "name": "Samsung Galaxy M22",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 346,
+      "id": "samsung-galaxy-a13-sm-a137",
+      "name": "Samsung Galaxy A13 (SM-A137)",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 347,
+      "id": "vivo-y33",
+      "name": "vivo Y33",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 348,
+      "id": "vivo-y21s",
+      "name": "vivo Y21s",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 349,
+      "id": "samsung-galaxy-f22",
+      "name": "Samsung Galaxy F22",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 350,
+      "id": "samsung-galaxy-m32",
+      "name": "Samsung Galaxy M32",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 351,
+      "id": "vivo-iqoo-u3x-standard",
+      "name": "vivo iQOO U3x Standard",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 352,
+      "id": "samsung-galaxy-a22",
+      "name": "Samsung Galaxy A22",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 353,
+      "id": "realme-narzo-10",
+      "name": "realme Narzo 10",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 354,
+      "id": "tecno-spark-7-pro",
+      "name": "TECNO SPARK 7 Pro",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 355,
+      "id": "xiaomi-poco-m2-reloaded",
+      "name": "Xiaomi POCO M2 Reloaded",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 356,
+      "id": "vivo-y20s-g",
+      "name": "vivo Y20s [G]",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 357,
+      "id": "micromax-in-1",
+      "name": "Micromax IN 1",
+      "manufacturer": "Micromax",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 358,
+      "id": "samsung-galaxy-a32",
+      "name": "Samsung Galaxy A32",
+      "manufacturer": "Samsung",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 359,
+      "id": "vivo-y20g",
+      "name": "vivo Y20g",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 360,
+      "id": "infinix-note-8",
+      "name": "Infinix NOTE 8",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 361,
+      "id": "infinix-note-8i",
+      "name": "Infinix NOTE 8i",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 362,
+      "id": "tecno-pova",
+      "name": "TECNO POVA",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 363,
+      "id": "xiaomi-poco-m2",
+      "name": "Xiaomi POCO M2",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 364,
+      "id": "huawei-y9a",
+      "name": "Huawei Y9a",
+      "manufacturer": "Huawei",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G80",
+      "gpu": "Arm Mali-G52 MC2",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G80. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G52 MC2. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6769v-cu-helio-g80",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g80"
+      ]
+    },
+    {
+      "number": 365,
+      "id": "motorola-moto-tab-g70",
+      "name": "Motorola Moto Tab G70",
+      "manufacturer": "Motorola",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 366,
+      "id": "lenovo-tab-p11-plus",
+      "name": "Lenovo Tab P11 Plus",
+      "manufacturer": "Lenovo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 367,
+      "id": "lenovo-yoga-tab-11",
+      "name": "Lenovo Yoga Tab 11",
+      "manufacturer": "Lenovo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 368,
+      "id": "infinix-zero-8i",
+      "name": "Infinix ZERO 8i",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 369,
+      "id": "tecno-camon-16-premier",
+      "name": "TECNO CAMON 16 Premier",
+      "manufacturer": "TECNO",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 370,
+      "id": "infinix-zero-8",
+      "name": "Infinix ZERO 8",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 371,
+      "id": "realme-6i-india",
+      "name": "realme 6i (India)",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 372,
+      "id": "realme-6s",
+      "name": "realme 6S",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 373,
+      "id": "realme-6",
+      "name": "realme 6",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Helio G90T",
+      "gpu": "Arm Mali-G76 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Helio G90T. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G76 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-mt6785-helio-g90t",
+        "https://www.mediatek.com/products/smartphones/mediatek-helio-g90"
+      ]
+    },
+    {
+      "number": 374,
+      "id": "vivo-iqoo-z7",
+      "name": "vivo iQOO Z7",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 375,
+      "id": "infinix-zero-ultra",
+      "name": "Infinix ZERO Ultra",
+      "manufacturer": "Infinix",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 376,
+      "id": "realme-narzo-50-pro-5g",
+      "name": "realme Narzo 50 Pro 5G",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 377,
+      "id": "realme-9-pro",
+      "name": "realme 9 Pro+",
+      "manufacturer": "realme",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 378,
+      "id": "xiaomi-11i",
+      "name": "Xiaomi 11i",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 379,
+      "id": "xiaomi-11i-hypercharge-5g",
+      "name": "Xiaomi 11i HyperCharge 5G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 380,
+      "id": "vivo-v23-5g",
+      "name": "vivo V23 5G",
+      "manufacturer": "vivo",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 381,
+      "id": "xiaomi-redmi-note-11-pro-china",
+      "name": "Xiaomi Redmi Note 11 Pro (China)",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
+    },
+    {
+      "number": 382,
+      "id": "xiaomi-redmi-note-11-pro-5g",
+      "name": "Xiaomi Redmi Note 11 Pro+ 5G",
+      "manufacturer": "Xiaomi",
+      "recordType": "report",
+      "sourceLabel": "Chipset/device database reference",
+      "soc": "MediaTek Dimensity 920",
+      "gpu": "Arm Mali-G68 MC4",
+      "defaultGraphicsDriver": "Android System",
+      "note": "The device database lists this model with MediaTek Dimensity 920. MediaTek's chipset specification identifies the integrated GPU as Arm Mali-G68 MC4. Hardware reference only: Winlator Mali and PanVK have not been independently tested on this exact model. Check the regional variant and available RAM before testing.",
+      "panvkStatus": "Not independently tested in Winlator Mali; hardware reference only",
+      "sourceUrls": [
+        "https://ds.gtgroup.dev/chipset/mediatek-dimensity-920",
+        "https://i.mediatek.com/dimensity-920"
+      ]
     }
   ]
 }
