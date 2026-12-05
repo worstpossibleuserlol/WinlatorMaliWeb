@@ -399,30 +399,45 @@
   renderRunbook();
 })();
 
-// Winlator Lab: phone hardware comparison, backed by the public TechAPI catalogue.
+// Winlator Lab: searchable phone comparison, backed by the public TechAPI catalogue.
 (() => {
   "use strict";
   const root = document.getElementById("lab-phone-comparator");
   if (!root) return;
 
   const API_ROOT = "https://gettechapi.github.io/TechAPI/v1";
-  const QUICK_LIST_LIMIT = 2238;
+  const QUICK_LIST_TARGET = 2238;
   const $ = (id) => document.getElementById(id);
   const loadButton = $("lab-phone-load");
   const compareButton = $("lab-phone-compare");
   const resetButton = $("lab-phone-reset");
-  const searchInput = $("lab-phone-search");
-  const phoneA = $("lab-phone-a");
-  const phoneB = $("lab-phone-b");
   const status = $("lab-phone-status");
   const resultBox = $("lab-phone-results");
   const tableWrap = $("lab-phone-table-wrap");
   const sourceBox = $("lab-phone-sources");
   const countLabel = $("lab-phone-count");
 
+  const pickers = {
+    a: {
+      input: $("lab-phone-a"),
+      results: $("lab-phone-a-results"),
+      selected: $("lab-phone-a-selected"),
+      chosen: null,
+      matches: [],
+      activeIndex: -1
+    },
+    b: {
+      input: $("lab-phone-b"),
+      results: $("lab-phone-b-results"),
+      selected: $("lab-phone-b-selected"),
+      chosen: null,
+      matches: [],
+      activeIndex: -1
+    }
+  };
+
   let allPhones = [];
-  let quickPhones = [];
-  let detailCache = new Map();
+  const detailCache = new Map();
   let loaded = false;
 
   function setStatus(message, state) {
@@ -430,72 +445,156 @@
     if (state) status.dataset.state = state;
     else delete status.dataset.state;
   }
+
   function pretty(value, suffix) {
     if (value === null || value === undefined || value === "") return "Not listed";
     if (Array.isArray(value)) return value.length ? value.join(", ") : "Not listed";
     return String(value) + (suffix || "");
   }
-  function selectSample(records, amount) {
-    if (records.length <= amount) return records.slice();
-    const picked = [];
-    const seen = new Set();
-    for (let i = 0; i < amount; i += 1) {
-      const index = Math.round(i * (records.length - 1) / (amount - 1));
-      const item = records[index];
-      if (item && !seen.has(item.slug)) {
-        seen.add(item.slug);
-        picked.push(item);
-      }
-    }
-    // Fill any rounding gaps without duplicating a model.
-    for (const item of records) {
-      if (picked.length >= amount) break;
-      if (item && !seen.has(item.slug)) {
-        seen.add(item.slug);
-        picked.push(item);
-      }
-    }
-    return picked;
+
+  function updateCompareButton() {
+    const a = pickers.a.chosen;
+    const b = pickers.b.chosen;
+    compareButton.disabled = !a || !b || a.slug === b.slug;
   }
-  function currentSearchResults() {
-    const query = searchInput.value.trim().toLocaleLowerCase();
-    const source = query.length >= 2 ? allPhones : quickPhones;
-    if (!query) return quickPhones;
-    return source.filter((phone) =>
-      String(phone.name || "").toLocaleLowerCase().includes(query) ||
-      String(phone.slug || "").toLocaleLowerCase().includes(query)
-    ).slice(0, 120);
+
+  function closeSuggestions(picker) {
+    picker.results.hidden = true;
+    picker.input.setAttribute("aria-expanded", "false");
+    picker.input.removeAttribute("aria-activedescendant");
+    picker.activeIndex = -1;
   }
-  function populateSelect(select, keepValue) {
-    const previous = keepValue || select.value;
-    const records = currentSearchResults();
-    select.replaceChildren();
-    const placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = records.length
-      ? "Select a phone model…"
-      : "No matching models in the catalogue";
-    select.append(placeholder);
-    records.forEach((phone) => {
-      const option = document.createElement("option");
-      option.value = phone.slug;
-      option.textContent = phone.name || phone.slug;
-      select.append(option);
+
+  function choosePhone(picker, phone) {
+    picker.chosen = { slug: phone.slug, name: phone.name };
+    picker.input.value = phone.name;
+    picker.selected.textContent = "Selected: " + phone.name;
+    picker.selected.dataset.state = "selected";
+    closeSuggestions(picker);
+    updateCompareButton();
+    const other = picker === pickers.a ? pickers.b.chosen : pickers.a.chosen;
+    if (other && other.slug === phone.slug) {
+      setStatus("Both slots contain the same phone. Search for a different model in Phone B.", "error");
+    } else {
+      setStatus(phone.name + " selected. Search for another phone to compare.", "success");
+    }
+  }
+
+  function scoreMatch(phone, query) {
+    const name = String(phone.name || "").toLocaleLowerCase();
+    const slug = String(phone.slug || "").replace(/-/g, " ").toLocaleLowerCase();
+    if (name === query) return 0;
+    if (name.startsWith(query)) return 1;
+    if (name.split(/\s+/).some((part) => part.startsWith(query))) return 2;
+    if (name.includes(query)) return 3;
+    if (slug.includes(query)) return 4;
+    return 99;
+  }
+
+  function searchPhones(query) {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (normalized.length < 2) return [];
+    return allPhones
+      .map((phone) => ({ phone, score: scoreMatch(phone, normalized) }))
+      .filter((entry) => entry.score < 99)
+      .sort((left, right) => left.score - right.score || left.phone.name.localeCompare(right.phone.name))
+      .slice(0, 14)
+      .map((entry) => entry.phone);
+  }
+
+  function renderSuggestions(picker) {
+    const query = picker.input.value.trim();
+    picker.results.replaceChildren();
+    picker.matches = [];
+    picker.activeIndex = -1;
+
+    if (!loaded || query.length < 2 || (picker.chosen && query === picker.chosen.name)) {
+      closeSuggestions(picker);
+      return;
+    }
+
+    picker.matches = searchPhones(query);
+    if (!picker.matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "lab-phone-suggestion-empty";
+      empty.textContent = "No matching phone models. Try another spelling.";
+      picker.results.append(empty);
+      picker.results.hidden = false;
+      picker.input.setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    picker.matches.forEach((phone, index) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "lab-phone-suggestion";
+      option.id = "lab-phone-" + (picker === pickers.a ? "a" : "b") + "-option-" + index;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", "false");
+
+      const name = document.createElement("strong");
+      name.textContent = phone.name;
+      const slug = document.createElement("span");
+      slug.textContent = phone.slug.replace(/-/g, " ");
+      option.append(name, slug);
+      option.addEventListener("click", () => choosePhone(picker, phone));
+      picker.results.append(option);
     });
-    if (previous && records.some((phone) => phone.slug === previous)) select.value = previous;
+
+    picker.results.hidden = false;
+    picker.input.setAttribute("aria-expanded", "true");
   }
-  function populateBoth() {
-    const a = phoneA.value;
-    const b = phoneB.value;
-    populateSelect(phoneA, a);
-    populateSelect(phoneB, b);
-    countLabel.textContent = loaded ? QUICK_LIST_LIMIT.toLocaleString() : "2,238";
+
+  function setActiveSuggestion(picker, nextIndex) {
+    const buttons = Array.from(picker.results.querySelectorAll(".lab-phone-suggestion"));
+    if (!buttons.length) return;
+    picker.activeIndex = (nextIndex + buttons.length) % buttons.length;
+    buttons.forEach((button, index) => {
+      const active = index === picker.activeIndex;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    picker.input.setAttribute("aria-activedescendant", buttons[picker.activeIndex].id);
+    buttons[picker.activeIndex].scrollIntoView({ block: "nearest" });
   }
+
+  function bindPicker(picker) {
+    picker.input.addEventListener("input", () => {
+      if (!loaded) return;
+      if (picker.chosen && picker.input.value !== picker.chosen.name) {
+        picker.chosen = null;
+        picker.selected.textContent = "Choose a result from the suggestions";
+        picker.selected.dataset.state = "empty";
+        updateCompareButton();
+      }
+      renderSuggestions(picker);
+    });
+
+    picker.input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" && !picker.results.hidden) {
+        event.preventDefault();
+        setActiveSuggestion(picker, picker.activeIndex + 1);
+      } else if (event.key === "ArrowUp" && !picker.results.hidden) {
+        event.preventDefault();
+        setActiveSuggestion(picker, picker.activeIndex < 0 ? picker.matches.length - 1 : picker.activeIndex - 1);
+      } else if (event.key === "Enter" && !picker.results.hidden && picker.matches.length) {
+        event.preventDefault();
+        choosePhone(picker, picker.matches[picker.activeIndex < 0 ? 0 : picker.activeIndex]);
+      } else if (event.key === "Escape") {
+        closeSuggestions(picker);
+      }
+    });
+
+    picker.input.addEventListener("focus", () => {
+      if (loaded && picker.input.value.trim().length >= 2 && !picker.chosen) renderSuggestions(picker);
+    });
+  }
+
   async function loadCatalogue() {
     if (loaded) return;
     loadButton.disabled = true;
     loadButton.textContent = "Loading catalogue…";
-    setStatus("Connecting to TechAPI and reading the phone index…");
+    setStatus("Connecting to TechAPI and loading the complete phone index…");
     try {
       const response = await fetch(API_ROOT + "/smartphones/index.json", { cache: "force-cache" });
       if (!response.ok) throw new Error("Phone catalogue request returned HTTP " + response.status);
@@ -507,23 +606,20 @@
         phone && typeof phone.slug === "string" && typeof phone.name === "string"
       );
       if (!allPhones.length) throw new Error("No usable phone records were found.");
-      quickPhones = selectSample(allPhones, QUICK_LIST_LIMIT);
       loaded = true;
-      searchInput.disabled = false;
-      phoneA.disabled = false;
-      phoneB.disabled = false;
+      Object.values(pickers).forEach((picker) => {
+        picker.input.disabled = false;
+        picker.selected.textContent = "No phone selected";
+        picker.selected.dataset.state = "empty";
+      });
       resetButton.disabled = false;
-      populateBoth();
-      if (quickPhones.length > 0) phoneA.value = quickPhones[0].slug;
-      if (quickPhones.length > 1) phoneB.value = quickPhones[1].slug;
-      compareButton.disabled = !(phoneA.value && phoneB.value);
       loadButton.textContent = "Catalogue loaded";
       const sourceCount = Number.isFinite(Number(payload.count)) ? Number(payload.count) : allPhones.length;
+      countLabel.textContent = sourceCount.toLocaleString();
       setStatus(
-        quickPhones.length.toLocaleString() + " phones are in the quick-browse set. " +
-        "The full source index contains " + sourceCount.toLocaleString() +
-        " records; type at least two characters to search beyond the quick list. " +
-        "Individual specifications load only when you compare models."
+        sourceCount.toLocaleString() + " phone records loaded from the full catalogue. " +
+        "Search any brand or model name, including Apple, Samsung, Xiaomi, Nothing, Infinix and TECNO. " +
+        "Type at least two characters to see matching models."
       );
     } catch (error) {
       loadButton.disabled = false;
@@ -531,6 +627,7 @@
       setStatus("Could not load the phone catalogue: " + (error && error.message ? error.message : "network error") + ". Check your connection and try again.", "error");
     }
   }
+
   async function getPhoneDetail(slug) {
     if (detailCache.has(slug)) return detailCache.get(slug);
     const promise = fetch(API_ROOT + "/smartphones/" + encodeURIComponent(slug) + "/index.json", { cache: "force-cache" })
@@ -549,6 +646,7 @@
     detailCache.set(slug, promise);
     return promise;
   }
+
   function valueFor(phone, key) {
     switch (key) {
       case "brand": return phone.brand && phone.brand.name ? phone.brand.name : phone.brand;
@@ -575,12 +673,13 @@
       default: return null;
     }
   }
-  function makeCell(tag, text, className) {
+
+  function makeCell(tag, text) {
     const cell = document.createElement(tag);
     cell.textContent = text;
-    if (className) cell.className = className;
     return cell;
   }
+
   function renderComparison(a, b) {
     const rows = [
       "brand", "chipset", "chip maker", "GPU", "process", "RAM",
@@ -592,21 +691,13 @@
     table.className = "lab-phone-table";
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
-    headRow.append(
-      makeCell("th", "SPECIFICATION"),
-      makeCell("th", a.name),
-      makeCell("th", b.name)
-    );
+    headRow.append(makeCell("th", "SPECIFICATION"), makeCell("th", a.name), makeCell("th", b.name));
     head.append(headRow);
     table.append(head);
     const body = document.createElement("tbody");
     rows.forEach((key) => {
       const row = document.createElement("tr");
-      row.append(
-        makeCell("th", key.toUpperCase()),
-        makeCell("td", pretty(valueFor(a, key))),
-        makeCell("td", pretty(valueFor(b, key)))
-      );
+      row.append(makeCell("th", key.toUpperCase()), makeCell("td", pretty(valueFor(a, key))), makeCell("td", pretty(valueFor(b, key))));
       body.append(row);
     });
     table.append(body);
@@ -623,16 +714,19 @@
       sourceBox.append(link);
     });
     resultBox.hidden = false;
-    $("lab-phone-result-meta").textContent = (a.verified && b.verified) ? "BOTH RECORDS MARKED VERIFIED BY SOURCE" : "CHECK EACH RECORD'S VERIFICATION STATUS";
+    $("lab-phone-result-meta").textContent = (a.verified && b.verified)
+      ? "BOTH RECORDS MARKED VERIFIED BY SOURCE"
+      : "CHECK EACH RECORD'S VERIFICATION STATUS";
   }
+
   async function compare() {
-    const aSlug = phoneA.value;
-    const bSlug = phoneB.value;
-    if (!aSlug || !bSlug) {
-      setStatus("Choose two phone models before comparing.", "error");
+    const aSelection = pickers.a.chosen;
+    const bSelection = pickers.b.chosen;
+    if (!aSelection || !bSelection) {
+      setStatus("Search for and select two phone models first.", "error");
       return;
     }
-    if (aSlug === bSlug) {
+    if (aSelection.slug === bSelection.slug) {
       setStatus("Choose two different phone models.", "error");
       return;
     }
@@ -641,39 +735,48 @@
     resultBox.hidden = true;
     setStatus("Loading chipset, GPU, RAM and other specifications for both phones…");
     try {
-      const [a, b] = await Promise.all([getPhoneDetail(aSlug), getPhoneDetail(bSlug)]);
+      const [a, b] = await Promise.all([
+        getPhoneDetail(aSelection.slug),
+        getPhoneDetail(bSelection.slug)
+      ]);
       renderComparison(a, b);
-      setStatus("Comparison ready. Values come from the linked source records; missing details remain unfilled.", "success");
+      setStatus("Comparison ready. Values come from linked source records; missing details remain marked as not listed.", "success");
     } catch (error) {
       setStatus("Could not complete this comparison: " + (error && error.message ? error.message : "network error"), "error");
     } finally {
-      compareButton.disabled = false;
       compareButton.textContent = "Compare phones";
+      updateCompareButton();
     }
   }
+
   function resetComparison() {
-    searchInput.value = "";
-    populateBoth();
+    Object.values(pickers).forEach((picker) => {
+      picker.chosen = null;
+      picker.input.value = "";
+      picker.selected.textContent = "No phone selected";
+      picker.selected.dataset.state = "empty";
+      picker.results.replaceChildren();
+      closeSuggestions(picker);
+    });
     resultBox.hidden = true;
     tableWrap.replaceChildren();
     sourceBox.replaceChildren();
-    setStatus("Search reset. The 2,238-phone quick list is ready.");
+    updateCompareButton();
+    setStatus("Selections cleared. Search any phone brand or model to start a new comparison.");
   }
 
+  bindPicker(pickers.a);
+  bindPicker(pickers.b);
   loadButton.addEventListener("click", loadCatalogue);
   compareButton.addEventListener("click", compare);
   resetButton.addEventListener("click", resetComparison);
-  searchInput.addEventListener("input", () => {
-    if (!loaded) return;
-    const a = phoneA.value;
-    const b = phoneB.value;
-    populateSelect(phoneA, a);
-    populateSelect(phoneB, b);
+
+  document.addEventListener("click", (event) => {
+    Object.values(pickers).forEach((picker) => {
+      if (!picker.results.contains(event.target) && event.target !== picker.input) closeSuggestions(picker);
+    });
   });
-  phoneA.addEventListener("change", () => {
-    compareButton.disabled = !phoneA.value || !phoneB.value || phoneA.value === phoneB.value;
-  });
-  phoneB.addEventListener("change", () => {
-    compareButton.disabled = !phoneA.value || !phoneB.value || phoneA.value === phoneB.value;
-  });
+
+  // Keep the original 2,238 target visible until the full source count loads.
+  countLabel.textContent = QUICK_LIST_TARGET.toLocaleString();
 })();
