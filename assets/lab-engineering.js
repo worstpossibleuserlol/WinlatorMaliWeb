@@ -406,6 +406,7 @@
   if (!root) return;
 
   const API_ROOT = "https://gettechapi.github.io/TechAPI/v1";
+  const SOURCE_REPO_API = "https://api.github.com/repos/GetTechAPI/TechAPI";
   const QUICK_LIST_TARGET = 2238;
   const $ = (id) => document.getElementById(id);
   const loadButton = $("lab-phone-load");
@@ -437,6 +438,8 @@
   };
 
   let allPhones = [];
+  let phoneBrandDirectories = [];
+  const brandPhoneSlugCache = new Map();
   const detailCache = new Map();
   let loaded = false;
 
@@ -466,9 +469,10 @@
   }
 
   function choosePhone(picker, phone) {
-    picker.chosen = { slug: phone.slug, name: phone.name };
-    picker.input.value = phone.name;
-    picker.selected.textContent = "Selected: " + phone.name;
+    const displayName = phone.displayName || phone.name;
+    picker.chosen = { slug: phone.slug, name: displayName };
+    picker.input.value = displayName;
+    picker.selected.textContent = "Selected: " + displayName;
     picker.selected.dataset.state = "selected";
     closeSuggestions(picker);
     updateCompareButton();
@@ -491,19 +495,89 @@
     return 99;
   }
 
-  function searchPhones(query) {
-    const normalized = query.trim().toLocaleLowerCase();
-    if (normalized.length < 2) return [];
-    return allPhones
-      .map((phone) => ({ phone, score: scoreMatch(phone, normalized) }))
-      .filter((entry) => entry.score < 99)
-      .sort((left, right) => left.score - right.score || left.phone.name.localeCompare(right.phone.name))
-      .slice(0, 14)
-      .map((entry) => entry.phone);
+  function humanizeBrand(slug) {
+    return String(slug || "")
+      .replace(/-/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
   }
 
-  function renderSuggestions(picker) {
+  function matchingBrandDirectories(query) {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (normalized.length < 3) return [];
+    return phoneBrandDirectories
+      .filter((brand) => {
+        const slug = String(brand.name || "").toLocaleLowerCase();
+        return slug.startsWith(normalized) || normalized.startsWith(slug + " ");
+      })
+      .sort((left, right) => left.name.length - right.name.length)
+      .slice(0, 3);
+  }
+
+  async function getBrandPhoneSlugs(brand) {
+    if (brandPhoneSlugCache.has(brand.name)) return brandPhoneSlugCache.get(brand.name);
+    const request = fetch(
+      SOURCE_REPO_API + "/git/trees/" + encodeURIComponent(brand.sha) + "?recursive=1",
+      { cache: "force-cache" }
+    ).then(async (response) => {
+      if (!response.ok) throw new Error("Could not load the " + humanizeBrand(brand.name) + " model index (HTTP " + response.status + ")");
+      const payload = await response.json();
+      if (!payload || !Array.isArray(payload.tree)) throw new Error("Invalid brand index for " + brand.name);
+      const slugs = new Set();
+      payload.tree.forEach((entry) => {
+        if (entry.type !== "blob" || !String(entry.path || "").endsWith(".json")) return;
+        const basename = entry.path.split("/").pop();
+        if (basename && basename !== "index.json") slugs.add(basename.slice(0, -5));
+      });
+      return slugs;
+    }).catch((error) => {
+      brandPhoneSlugCache.delete(brand.name);
+      throw error;
+    });
+    brandPhoneSlugCache.set(brand.name, request);
+    return request;
+  }
+
+  function rankPhoneResults(records, query, brandSlug) {
+    const normalized = query.trim().toLocaleLowerCase();
+    const ranked = [];
+    records.forEach((phone) => {
+      const score = normalized ? scoreMatch(phone, normalized) : 0;
+      if (!normalized || score < 99) {
+        const brandName = brandSlug ? humanizeBrand(brandSlug) : "";
+        const displayName = brandName && !String(phone.name).toLocaleLowerCase().startsWith(brandName.toLocaleLowerCase())
+          ? brandName + " " + phone.name
+          : phone.name;
+        ranked.push({ phone: { ...phone, displayName }, score });
+      }
+    });
+    ranked.sort((left, right) => left.score - right.score || left.phone.displayName.localeCompare(right.phone.displayName));
+    return ranked.slice(0, 14).map((entry) => entry.phone);
+  }
+
+  async function searchPhones(query) {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (normalized.length < 2) return [];
+
+    const matchingBrands = matchingBrandDirectories(normalized);
+    if (matchingBrands.length) {
+      const brandResults = await Promise.all(matchingBrands.map(async (brand) => {
+        const slugs = await getBrandPhoneSlugs(brand);
+        const slug = brand.name.toLocaleLowerCase();
+        let remainder = normalized;
+        if (remainder.startsWith(slug)) remainder = remainder.slice(slug.length).trim();
+        const records = allPhones.filter((phone) => slugs.has(phone.slug));
+        return rankPhoneResults(records, remainder, brand.name);
+      }));
+      return brandResults.flat().slice(0, 14);
+    }
+
+    return rankPhoneResults(allPhones, normalized, null);
+  }
+
+  async function renderSuggestions(picker) {
     const query = picker.input.value.trim();
+    const requestId = (picker.searchRequestId || 0) + 1;
+    picker.searchRequestId = requestId;
     picker.results.replaceChildren();
     picker.matches = [];
     picker.activeIndex = -1;
@@ -513,11 +587,31 @@
       return;
     }
 
-    picker.matches = searchPhones(query);
+    const loading = document.createElement("p");
+    loading.className = "lab-phone-suggestion-empty";
+    loading.textContent = "Searching phone models…";
+    picker.results.append(loading);
+    picker.results.hidden = false;
+    picker.input.setAttribute("aria-expanded", "true");
+
+    try {
+      picker.matches = await searchPhones(query);
+    } catch (error) {
+      if (requestId !== picker.searchRequestId) return;
+      const failed = document.createElement("p");
+      failed.className = "lab-phone-suggestion-empty";
+      failed.textContent = "Could not load brand matches. Try searching by the phone model name.";
+      picker.results.replaceChildren(failed);
+      setStatus(error && error.message ? error.message : "Could not load brand search data.", "error");
+      return;
+    }
+
+    if (requestId !== picker.searchRequestId || picker.input.value.trim() !== query) return;
+    picker.results.replaceChildren();
     if (!picker.matches.length) {
       const empty = document.createElement("p");
       empty.className = "lab-phone-suggestion-empty";
-      empty.textContent = "No matching phone models. Try another spelling.";
+      empty.textContent = "No matching phone models. Try another spelling or search by model name.";
       picker.results.append(empty);
       picker.results.hidden = false;
       picker.input.setAttribute("aria-expanded", "true");
@@ -533,7 +627,7 @@
       option.setAttribute("aria-selected", "false");
 
       const name = document.createElement("strong");
-      name.textContent = phone.name;
+      name.textContent = phone.displayName || phone.name;
       const slug = document.createElement("span");
       slug.textContent = phone.slug.replace(/-/g, " ");
       option.append(name, slug);
@@ -596,9 +690,20 @@
     loadButton.textContent = "Loading catalogue…";
     setStatus("Connecting to TechAPI and loading the complete phone index…");
     try {
-      const response = await fetch(API_ROOT + "/smartphones/index.json", { cache: "force-cache" });
+      const [response, brandResponse] = await Promise.all([
+        fetch(API_ROOT + "/smartphones/index.json", { cache: "force-cache" }),
+        fetch(SOURCE_REPO_API + "/contents/data/smartphone?ref=main", { cache: "force-cache" })
+      ]);
       if (!response.ok) throw new Error("Phone catalogue request returned HTTP " + response.status);
       const payload = await response.json();
+      if (brandResponse.ok) {
+        const brandFolders = await brandResponse.json();
+        phoneBrandDirectories = Array.isArray(brandFolders)
+          ? brandFolders.filter((entry) => entry && entry.type === "dir" && entry.name && entry.sha)
+          : [];
+      } else {
+        phoneBrandDirectories = [];
+      }
       if (!payload || !Array.isArray(payload.results) || !payload.results.length) {
         throw new Error("The phone catalogue returned an unexpected format.");
       }
@@ -618,8 +723,8 @@
       countLabel.textContent = sourceCount.toLocaleString();
       setStatus(
         sourceCount.toLocaleString() + " phone records loaded from the full catalogue. " +
-        "Search any brand or model name, including Apple, Samsung, Xiaomi, Nothing, Infinix and TECNO. " +
-        "Type at least two characters to see matching models."
+        "Search any phone model, or type a brand name to browse its models. " +
+        (phoneBrandDirectories.length ? phoneBrandDirectories.length + " brand indexes are available." : "Brand search is unavailable; model-name search is still available.")
       );
     } catch (error) {
       loadButton.disabled = false;
