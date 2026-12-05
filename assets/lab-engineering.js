@@ -398,3 +398,282 @@
   });
   renderRunbook();
 })();
+
+// Winlator Lab: phone hardware comparison, backed by the public TechAPI catalogue.
+(() => {
+  "use strict";
+  const root = document.getElementById("lab-phone-comparator");
+  if (!root) return;
+
+  const API_ROOT = "https://gettechapi.github.io/TechAPI/v1";
+  const QUICK_LIST_LIMIT = 2238;
+  const $ = (id) => document.getElementById(id);
+  const loadButton = $("lab-phone-load");
+  const compareButton = $("lab-phone-compare");
+  const resetButton = $("lab-phone-reset");
+  const searchInput = $("lab-phone-search");
+  const phoneA = $("lab-phone-a");
+  const phoneB = $("lab-phone-b");
+  const status = $("lab-phone-status");
+  const resultBox = $("lab-phone-results");
+  const tableWrap = $("lab-phone-table-wrap");
+  const sourceBox = $("lab-phone-sources");
+  const countLabel = $("lab-phone-count");
+
+  let allPhones = [];
+  let quickPhones = [];
+  let detailCache = new Map();
+  let loaded = false;
+
+  function setStatus(message, state) {
+    status.textContent = message;
+    if (state) status.dataset.state = state;
+    else delete status.dataset.state;
+  }
+  function pretty(value, suffix) {
+    if (value === null || value === undefined || value === "") return "Not listed";
+    if (Array.isArray(value)) return value.length ? value.join(", ") : "Not listed";
+    return String(value) + (suffix || "");
+  }
+  function selectSample(records, amount) {
+    if (records.length <= amount) return records.slice();
+    const picked = [];
+    const seen = new Set();
+    for (let i = 0; i < amount; i += 1) {
+      const index = Math.round(i * (records.length - 1) / (amount - 1));
+      const item = records[index];
+      if (item && !seen.has(item.slug)) {
+        seen.add(item.slug);
+        picked.push(item);
+      }
+    }
+    // Fill any rounding gaps without duplicating a model.
+    for (const item of records) {
+      if (picked.length >= amount) break;
+      if (item && !seen.has(item.slug)) {
+        seen.add(item.slug);
+        picked.push(item);
+      }
+    }
+    return picked;
+  }
+  function currentSearchResults() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    const source = query.length >= 2 ? allPhones : quickPhones;
+    if (!query) return quickPhones;
+    return source.filter((phone) =>
+      String(phone.name || "").toLocaleLowerCase().includes(query) ||
+      String(phone.slug || "").toLocaleLowerCase().includes(query)
+    ).slice(0, 120);
+  }
+  function populateSelect(select, keepValue) {
+    const previous = keepValue || select.value;
+    const records = currentSearchResults();
+    select.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = records.length
+      ? "Select a phone model…"
+      : "No matching models in the catalogue";
+    select.append(placeholder);
+    records.forEach((phone) => {
+      const option = document.createElement("option");
+      option.value = phone.slug;
+      option.textContent = phone.name || phone.slug;
+      select.append(option);
+    });
+    if (previous && records.some((phone) => phone.slug === previous)) select.value = previous;
+  }
+  function populateBoth() {
+    const a = phoneA.value;
+    const b = phoneB.value;
+    populateSelect(phoneA, a);
+    populateSelect(phoneB, b);
+    countLabel.textContent = loaded ? QUICK_LIST_LIMIT.toLocaleString() : "2,238";
+  }
+  async function loadCatalogue() {
+    if (loaded) return;
+    loadButton.disabled = true;
+    loadButton.textContent = "Loading catalogue…";
+    setStatus("Connecting to TechAPI and reading the phone index…");
+    try {
+      const response = await fetch(API_ROOT + "/smartphones/index.json", { cache: "force-cache" });
+      if (!response.ok) throw new Error("Phone catalogue request returned HTTP " + response.status);
+      const payload = await response.json();
+      if (!payload || !Array.isArray(payload.results) || !payload.results.length) {
+        throw new Error("The phone catalogue returned an unexpected format.");
+      }
+      allPhones = payload.results.filter((phone) =>
+        phone && typeof phone.slug === "string" && typeof phone.name === "string"
+      );
+      if (!allPhones.length) throw new Error("No usable phone records were found.");
+      quickPhones = selectSample(allPhones, QUICK_LIST_LIMIT);
+      loaded = true;
+      searchInput.disabled = false;
+      phoneA.disabled = false;
+      phoneB.disabled = false;
+      resetButton.disabled = false;
+      populateBoth();
+      if (quickPhones.length > 0) phoneA.value = quickPhones[0].slug;
+      if (quickPhones.length > 1) phoneB.value = quickPhones[1].slug;
+      compareButton.disabled = !(phoneA.value && phoneB.value);
+      loadButton.textContent = "Catalogue loaded";
+      const sourceCount = Number.isFinite(Number(payload.count)) ? Number(payload.count) : allPhones.length;
+      setStatus(
+        quickPhones.length.toLocaleString() + " phones are in the quick-browse set. " +
+        "The full source index contains " + sourceCount.toLocaleString() +
+        " records; type at least two characters to search beyond the quick list. " +
+        "Individual specifications load only when you compare models."
+      );
+    } catch (error) {
+      loadButton.disabled = false;
+      loadButton.textContent = "Try loading again";
+      setStatus("Could not load the phone catalogue: " + (error && error.message ? error.message : "network error") + ". Check your connection and try again.", "error");
+    }
+  }
+  async function getPhoneDetail(slug) {
+    if (detailCache.has(slug)) return detailCache.get(slug);
+    const promise = fetch(API_ROOT + "/smartphones/" + encodeURIComponent(slug) + "/index.json", { cache: "force-cache" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load " + slug + " (HTTP " + response.status + ")");
+        return response.json();
+      })
+      .then((record) => {
+        if (!record || typeof record !== "object" || !record.name) throw new Error("Invalid specification record for " + slug);
+        return record;
+      })
+      .catch((error) => {
+        detailCache.delete(slug);
+        throw error;
+      });
+    detailCache.set(slug, promise);
+    return promise;
+  }
+  function valueFor(phone, key) {
+    switch (key) {
+      case "brand": return phone.brand && phone.brand.name ? phone.brand.name : phone.brand;
+      case "chipset": return phone.soc ? phone.soc.name : null;
+      case "chip maker": return phone.soc && phone.soc.manufacturer ? phone.soc.manufacturer.name : null;
+      case "GPU": return phone.soc ? phone.soc.gpu_name : null;
+      case "process": return phone.soc ? pretty(phone.soc.process_nm, " nm") : null;
+      case "RAM": return pretty(phone.ram_gb, " GB");
+      case "storage options": return Array.isArray(phone.storage_options_gb) ? phone.storage_options_gb.map((n) => n + " GB") : null;
+      case "display": return phone.display ? pretty(phone.display.size_inch, '"') : null;
+      case "resolution": return phone.display ? phone.display.resolution : null;
+      case "refresh rate": return phone.display ? pretty(phone.display.refresh_hz, " Hz") : null;
+      case "display type": return phone.display ? phone.display.type : null;
+      case "battery": return pretty(phone.battery_mah, " mAh");
+      case "wired charging": return pretty(phone.charging_wired_w, " W");
+      case "main camera": {
+        const main = Array.isArray(phone.cameras) ? phone.cameras.find((camera) => camera && camera.type === "main") : null;
+        return main ? pretty(main.mp, " MP") : null;
+      }
+      case "operating system": return phone.os ? phone.os + (phone.os_version ? " " + phone.os_version : "") : null;
+      case "release date": return phone.release_date;
+      case "MSRP (USD)": return pretty(phone.msrp_usd, " USD");
+      case "verified record": return phone.verified === true ? "Yes" : phone.verified === false ? "No" : "Not listed";
+      default: return null;
+    }
+  }
+  function makeCell(tag, text, className) {
+    const cell = document.createElement(tag);
+    cell.textContent = text;
+    if (className) cell.className = className;
+    return cell;
+  }
+  function renderComparison(a, b) {
+    const rows = [
+      "brand", "chipset", "chip maker", "GPU", "process", "RAM",
+      "storage options", "display", "resolution", "refresh rate",
+      "display type", "battery", "wired charging", "main camera",
+      "operating system", "release date", "MSRP (USD)", "verified record"
+    ];
+    const table = document.createElement("table");
+    table.className = "lab-phone-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    headRow.append(
+      makeCell("th", "SPECIFICATION"),
+      makeCell("th", a.name),
+      makeCell("th", b.name)
+    );
+    head.append(headRow);
+    table.append(head);
+    const body = document.createElement("tbody");
+    rows.forEach((key) => {
+      const row = document.createElement("tr");
+      row.append(
+        makeCell("th", key.toUpperCase()),
+        makeCell("td", pretty(valueFor(a, key))),
+        makeCell("td", pretty(valueFor(b, key)))
+      );
+      body.append(row);
+    });
+    table.append(body);
+    tableWrap.replaceChildren(table);
+    sourceBox.replaceChildren();
+    [a, b].forEach((phone) => {
+      const url = Array.isArray(phone.source_urls) ? phone.source_urls.find((item) => typeof item === "string" && /^https:\/\//i.test(item)) : null;
+      if (!url) return;
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Source: " + phone.name;
+      sourceBox.append(link);
+    });
+    resultBox.hidden = false;
+    $("lab-phone-result-meta").textContent = (a.verified && b.verified) ? "BOTH RECORDS MARKED VERIFIED BY SOURCE" : "CHECK EACH RECORD'S VERIFICATION STATUS";
+  }
+  async function compare() {
+    const aSlug = phoneA.value;
+    const bSlug = phoneB.value;
+    if (!aSlug || !bSlug) {
+      setStatus("Choose two phone models before comparing.", "error");
+      return;
+    }
+    if (aSlug === bSlug) {
+      setStatus("Choose two different phone models.", "error");
+      return;
+    }
+    compareButton.disabled = true;
+    compareButton.textContent = "Loading specs…";
+    resultBox.hidden = true;
+    setStatus("Loading chipset, GPU, RAM and other specifications for both phones…");
+    try {
+      const [a, b] = await Promise.all([getPhoneDetail(aSlug), getPhoneDetail(bSlug)]);
+      renderComparison(a, b);
+      setStatus("Comparison ready. Values come from the linked source records; missing details remain unfilled.", "success");
+    } catch (error) {
+      setStatus("Could not complete this comparison: " + (error && error.message ? error.message : "network error"), "error");
+    } finally {
+      compareButton.disabled = false;
+      compareButton.textContent = "Compare phones";
+    }
+  }
+  function resetComparison() {
+    searchInput.value = "";
+    populateBoth();
+    resultBox.hidden = true;
+    tableWrap.replaceChildren();
+    sourceBox.replaceChildren();
+    setStatus("Search reset. The 2,238-phone quick list is ready.");
+  }
+
+  loadButton.addEventListener("click", loadCatalogue);
+  compareButton.addEventListener("click", compare);
+  resetButton.addEventListener("click", resetComparison);
+  searchInput.addEventListener("input", () => {
+    if (!loaded) return;
+    const a = phoneA.value;
+    const b = phoneB.value;
+    populateSelect(phoneA, a);
+    populateSelect(phoneB, b);
+  });
+  phoneA.addEventListener("change", () => {
+    compareButton.disabled = !phoneA.value || !phoneB.value || phoneA.value === phoneB.value;
+  });
+  phoneB.addEventListener("change", () => {
+    compareButton.disabled = !phoneA.value || !phoneB.value || phoneA.value === phoneB.value;
+  });
+})();
