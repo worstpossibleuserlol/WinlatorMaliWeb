@@ -1687,20 +1687,21 @@
           </div>
 
           <div class="lab-phone-controls">
-            <label class="lab-engineering-label lab-phone-search-label" for="lab-phone-search">Search the phone catalogue
-              <input class="lab-engineering-input" id="lab-phone-search" type="search" maxlength="100" placeholder="Search iPhone, Galaxy, Redmi, Nothing Phone, Infinix…" autocomplete="off" disabled>
-            </label>
-            <div class="lab-phone-select-grid">
-              <label class="lab-engineering-label" for="lab-phone-a">Phone A
-                <select class="lab-engineering-select" id="lab-phone-a" disabled>
-                  <option value="">Load the phone catalogue first</option>
-                </select>
-              </label>
-              <label class="lab-engineering-label" for="lab-phone-b">Phone B
-                <select class="lab-engineering-select" id="lab-phone-b" disabled>
-                  <option value="">Load the phone catalogue first</option>
-                </select>
-              </label>
+            <div class="lab-phone-picker-grid">
+              <div class="lab-phone-picker">
+                <label class="lab-engineering-label" for="lab-phone-a">Search phone A
+                  <input class="lab-engineering-input lab-phone-picker-input" id="lab-phone-a" type="search" maxlength="100" placeholder="Search a model, e.g. Infinix Note 50…" autocomplete="off" aria-autocomplete="list" aria-controls="lab-phone-a-results" aria-expanded="false" disabled>
+                </label>
+                <div class="lab-phone-suggestions" id="lab-phone-a-results" role="listbox" aria-label="Phone A search results" hidden></div>
+                <p class="lab-phone-selection" id="lab-phone-a-selected" aria-live="polite">No phone selected</p>
+              </div>
+              <div class="lab-phone-picker">
+                <label class="lab-engineering-label" for="lab-phone-b">Search phone B
+                  <input class="lab-engineering-input lab-phone-picker-input" id="lab-phone-b" type="search" maxlength="100" placeholder="Search another model, e.g. Galaxy S25…" autocomplete="off" aria-autocomplete="list" aria-controls="lab-phone-b-results" aria-expanded="false" disabled>
+                </label>
+                <div class="lab-phone-suggestions" id="lab-phone-b-results" role="listbox" aria-label="Phone B search results" hidden></div>
+                <p class="lab-phone-selection" id="lab-phone-b-selected" aria-live="polite">No phone selected</p>
+              </div>
             </div>
             <div class="lab-engineering-actions lab-phone-actions">
               <button class="lab-tool-button" id="lab-phone-load" type="button">Load 2,238 phones</button>
