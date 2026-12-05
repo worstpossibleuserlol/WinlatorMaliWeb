@@ -1663,6 +1663,65 @@
         </article>
       </section>
 
+      <section class="lab-section lab-phone-section" id="lab-phone-comparator" aria-labelledby="lab-phone-title">
+        <div class="lab-section-heading">
+          <div>
+            <p class="lab-section-kicker">06 / DEVICE HARDWARE DATABASE</p>
+            <h2 id="lab-phone-title">Phone Comparator</h2>
+            <p>Compare phone chipsets, GPUs, RAM, storage, screens and batteries. Browse a 2,238-phone quick list or search the wider TechAPI catalogue.</p>
+          </div>
+          <span class="lab-section-index">2,238 PHONES</span>
+        </div>
+
+        <article class="lab-engineering-card lab-phone-card">
+          <div class="lab-phone-intro">
+            <div>
+              <p class="lab-tool-eyebrow">HARDWARE COMPARISON TOOL</p>
+              <h3>Two phones. One clear spec comparison.</h3>
+              <p>Choose two models to compare their published specifications side by side. This is a hardware reference tool, not a Winlator compatibility certification.</p>
+            </div>
+            <div class="lab-phone-count" aria-live="polite">
+              <strong id="lab-phone-count">2,238</strong>
+              <span>quick-list slots</span>
+            </div>
+          </div>
+
+          <div class="lab-phone-controls">
+            <label class="lab-engineering-label lab-phone-search-label" for="lab-phone-search">Search the phone catalogue
+              <input class="lab-engineering-input" id="lab-phone-search" type="search" maxlength="100" placeholder="Search iPhone, Galaxy, Redmi, Nothing Phone, Infinix…" autocomplete="off" disabled>
+            </label>
+            <div class="lab-phone-select-grid">
+              <label class="lab-engineering-label" for="lab-phone-a">Phone A
+                <select class="lab-engineering-select" id="lab-phone-a" disabled>
+                  <option value="">Load the phone catalogue first</option>
+                </select>
+              </label>
+              <label class="lab-engineering-label" for="lab-phone-b">Phone B
+                <select class="lab-engineering-select" id="lab-phone-b" disabled>
+                  <option value="">Load the phone catalogue first</option>
+                </select>
+              </label>
+            </div>
+            <div class="lab-engineering-actions lab-phone-actions">
+              <button class="lab-tool-button" id="lab-phone-load" type="button">Load 2,238 phones</button>
+              <button class="lab-tool-button" id="lab-phone-compare" type="button" disabled>Compare phones</button>
+              <button class="lab-tool-button lab-tool-button-quiet" id="lab-phone-reset" type="button" disabled>Reset</button>
+            </div>
+            <p class="lab-engineering-status" id="lab-phone-status" role="status" aria-live="polite">The phone list loads only when you open it. An internet connection is required for catalogue and specification data.</p>
+          </div>
+
+          <div class="lab-phone-results" id="lab-phone-results" hidden>
+            <div class="lab-phone-result-heading">
+              <h4>Comparison results</h4>
+              <span id="lab-phone-result-meta">SOURCE SPECS</span>
+            </div>
+            <div class="lab-phone-table-wrap" id="lab-phone-table-wrap"></div>
+            <div class="lab-phone-sources" id="lab-phone-sources"></div>
+          </div>
+          <p class="lab-phone-attribution">Phone specifications: <a href="https://github.com/GetTechAPI/TechAPI" target="_blank" rel="noopener noreferrer">GetTechAPI / TechAPI</a>. Data is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Missing values are shown as “Not listed”; model variants may be separate records.</p>
+        </article>
+      </section>
+
       <section class="lab-section" aria-labelledby="lab-facts-title">
         <div class="lab-section-heading">
           <div>
